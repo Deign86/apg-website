@@ -2,6 +2,7 @@ import { Helmet } from 'react-helmet-async';
 import { ENTERPRISES } from '../data/enterprises';
 import { ROOT_DOMAIN, enterpriseOrigin } from '../lib/enterpriseHost';
 import { VO_FALLBACK_PACKAGES } from '../data/virtualOffice';
+import { ENTERPRISE_CONFIGS } from '../data/enterpriseConfig';
 
 // Single source of per-page head metadata (title, description, canonical, Open Graph,
 // Twitter, robots, JSON-LD). Canonicals are absolute and fixed per page: apex pages use
@@ -81,7 +82,7 @@ const ENTERPRISE_META: Record<EnterpriseSlug, EnterpriseMeta> = {
     routed: ['services', 'blogs', 'careers', 'inquire'],
     schemaType: 'RealEstateAgent',
     sameAs: REALTY_SOCIALS,
-    broker: { name: 'Nasser A. Dugasan', prcRegNo: '0017620' },
+    broker: ENTERPRISE_CONFIGS.realty.broker,
   },
   'luxe-prime': {
     title: 'Luxe Prime Realty | Luxury Estates & Residences',

@@ -144,6 +144,8 @@ export const ENTERPRISE_CONFIGS = {
   'realty': {
     slug: 'realty',
     name: 'Alpha Premier Realty',
+    // Licensed broker of record: shown in the footer and as a PRC credential in the JSON-LD (Seo.tsx).
+    broker: { name: 'Nasser A. Dugasan', prcRegNo: '0017620' },
     botTitle: 'Alpha Realty AI',
     accentColor: '#C5A85C',
     logoSrc: '/images/realty-banner-logo.webp',

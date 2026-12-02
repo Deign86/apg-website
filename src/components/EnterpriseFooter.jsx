@@ -37,6 +37,11 @@ export default function EnterpriseFooter() {
             <img src={footer.logoSrc} alt={footer.logoAlt} loading="lazy" decoding="async" />
           </div>
           <p className="enterprise-footer-blurb">{footer.blurb}</p>
+          {config.broker && (
+            <p className="enterprise-footer-license">
+              Licensed Real Estate Broker: {config.broker.name}, PRC Reg. No. {config.broker.prcRegNo}
+            </p>
+          )}
           <button
             type="button"
             className="enterprise-footer-inquire"

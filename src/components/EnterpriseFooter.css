@@ -57,6 +57,13 @@
   margin: 0;
 }
 
+.enterprise-footer-license {
+  color: rgba(245, 240, 232, 0.6);
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+  margin: 0;
+}
+
 .enterprise-footer-inquire {
   border: 1px solid var(--enterprise-accent, #C49A2A);
   background: #000;
