@@ -16,7 +16,7 @@ Rule for the assistant: listings, prices and availability change often. Always s
 - Email: contact@alphapremiergroup.com (all enterprises, including 88 Prime).
 - Realty / property listings: realty@alphapremiergroup.com; 0927 555 5803 / 0915 888 9482 / 0921 217 4555.
 - Hiring / HR: HR@alphapremiergroup.com.
-- Brokerage commission (for property owners): typically one month's rent for leases and 3–5% for sales.
+- Brokerage commission is paid by the property owner; tenants pay no commission. Leases: 1 month's rent for each year of the lease, charged again for each renewal year. Sales: typically 3–5%.
 - Office hours: Monday to Friday 8:30 AM to 5:30 PM; Saturday 9:00 AM to 1:00 PM.
 - Website pages: Inquire form (/inquire) for formal consultation requests, Careers (/careers), Properties (/properties), Virtual Office (/virtual-office), Contact (/contact), Blogs (/blogs), Pay Online (/pay).
 - Payments: clients pay at alphapremiergroup.com/pay — choose GCash, Maya or bank transfer, scan the QR code shown there, then submit the proof of payment (screenshot or PDF) with the amount and reference number on the same page. The team verifies it and emails an acknowledgement within one business day. Never quote account numbers from memory; point to the page.

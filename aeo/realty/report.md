@@ -84,7 +84,7 @@ Cushman & Wakefield, Dot Property, OfficePro, Carousell, KMC Savills, Trovit, Ho
 - p23 how much advance and deposit do landlords ask for office rentals
 
 All three are answered from law-firm and tax blogs (respicio.ph, lawyer-philippines.com, tfa.ph). Your knowledge base already has the facts:
-- the owner pays commission (one month's rent for leases, 3–5% for sales)
+- the owner pays the commission: 1 month's rent per year of lease, again on each renewal year (3–5% for sales); tenants pay nothing
 - 2 months advance + 2 months deposit, 3 + 3 in some large buildings
 - post-dated cheques, VAT, CUSA
 
