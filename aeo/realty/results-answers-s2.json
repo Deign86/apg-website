@@ -1,0 +1,534 @@
+{
+  "brand": "Alpha Premier Realty",
+  "summary": {
+    "answers": 10,
+    "brand_named": "0/10",
+    "own_site_cited": "0/10",
+    "named_first": "0/10",
+    "by_engine": {
+      "claude": {
+        "named": "0/10",
+        "own_site_cited": "0/10"
+      }
+    },
+    "by_type": {
+      "alternatives": {
+        "named": "0/4",
+        "own_site_cited": "0/4"
+      },
+      "price": {
+        "named": "0/3",
+        "own_site_cited": "0/3"
+      },
+      "vs": {
+        "named": "0/3",
+        "own_site_cited": "0/3"
+      }
+    },
+    "by_words": {
+      "buyer": {
+        "named": "0/3",
+        "own_site_cited": "0/3"
+      },
+      "category": {
+        "named": "0/7",
+        "own_site_cited": "0/7"
+      }
+    },
+    "times_named_per_brand": {
+      "Colliers": 10,
+      "Santos Knight Frank": 7,
+      "Leechiu Property Consultants": 6,
+      "CBRE": 5,
+      "JLL": 3,
+      "Lamudi": 3
+    },
+    "top_cited_third_party_domains": [
+      [
+        "cushmanwakefield.com",
+        5
+      ],
+      [
+        "officepro.ph",
+        4
+      ],
+      [
+        "mb.com.ph",
+        4
+      ],
+      [
+        "homes.trovit.ph",
+        3
+      ],
+      [
+        "mktgdocs.cbre.com",
+        3
+      ],
+      [
+        "bworldonline.com",
+        2
+      ],
+      [
+        "carousell.ph",
+        2
+      ],
+      [
+        "clutch.co",
+        2
+      ],
+      [
+        "philippines.cbre.com",
+        2
+      ],
+      [
+        "lawyer-philippines.com",
+        2
+      ],
+      [
+        "respicio.ph",
+        2
+      ],
+      [
+        "pro.edgex.exchange",
+        2
+      ],
+      [
+        "ccap.ph",
+        1
+      ],
+      [
+        "cw-prod-apacgws-a-cd.cushwake.com",
+        1
+      ],
+      [
+        "insiderph.com",
+        1
+      ]
+    ],
+    "answers_naming_no_tracked_brand": [],
+    "recommended_names_matching_no_tracked_brand": {},
+    "recommended_lists_filled": "0/10",
+    "skipped_files": []
+  },
+  "answers": [
+    {
+      "engine": "claude",
+      "id": "p11",
+      "prompt": "alternatives to Colliers for office leasing in Manila",
+      "type": "alternatives",
+      "words": "category",
+      "named_in_order": [
+        "Colliers",
+        "JLL",
+        "Santos Knight Frank",
+        "Leechiu Property Consultants",
+        "Lamudi"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "ccap.ph",
+        "cushmanwakefield.com",
+        "cw-prod-apacgws-a-cd.cushwake.com",
+        "insiderph.com",
+        "jll.com",
+        "lamudi.com.ph",
+        "officeleasingph.colliers.com",
+        "officepro.ph",
+        "santosknightfrank.com"
+      ],
+      "cited_urls": [
+        "https://ccap.ph/wp-content/uploads/2020/05/KMC-MM-OFFICE-BRIEFING-1Q2020.pdf",
+        "https://cw-prod-apacgws-a-cd.cushwake.com/en/philippines/industries/office",
+        "https://insiderph.com/tenants-flock-to-makati-bargains-but-expansion-plans-favor-bgc",
+        "https://officeleasingph.colliers.com",
+        "https://santosknightfrank.com/commercial",
+        "https://www.cushmanwakefield.com/en/philippines/people/troy-legaspi",
+        "https://www.jll.com/en-sea/insights/metro-manila-office-market-shows-strong-2025-performance",
+        "https://www.lamudi.com.ph/rent/metro-manila/makati/commercial/offices/",
+        "https://www.officepro.ph/search"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": null,
+      "label": null
+    },
+    {
+      "engine": "claude",
+      "id": "p12",
+      "prompt": "smaller brokers than JLL or CBRE for an office search in Ortigas",
+      "type": "alternatives",
+      "words": "buyer",
+      "named_in_order": [
+        "JLL",
+        "CBRE",
+        "Santos Knight Frank",
+        "Colliers",
+        "Leechiu Property Consultants"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "bworldonline.com",
+        "cushmanwakefield.com",
+        "mb.com.ph",
+        "officeleasingph.colliers.com",
+        "officepro.ph",
+        "santosknightfrank.com"
+      ],
+      "cited_urls": [
+        "https://mb.com.ph/2026/08/06/metro-manila-office-recovery-stalls-amid-middle-east-crisis",
+        "https://officeleasingph.colliers.com",
+        "https://officeleasingph.colliers.com/ortigas-center-office-spaces-for-lease",
+        "https://santosknightfrank.com/?p=4402",
+        "https://santosknightfrank.com/?p=4440",
+        "https://santosknightfrank.com/?p=4474",
+        "https://www.bworldonline.com/corporate/2025/09/25/700738/landlords-urged-to-improve-offices-offer-concessions-in-tenant-leaning-market",
+        "https://www.cushmanwakefield.com/en/philippines/news/2026/06/strengthens-tenant-advisory-leadership-in-the-philippines",
+        "https://www.officepro.ph/buildings/ortigas-building",
+        "https://www.officepro.ph/buildings/prestige"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": null,
+      "label": null
+    },
+    {
+      "engine": "claude",
+      "id": "p13",
+      "prompt": "alternatives to Lamudi for finding commercial property for lease",
+      "type": "alternatives",
+      "words": "category",
+      "named_in_order": [
+        "Lamudi",
+        "Colliers",
+        "Santos Knight Frank"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "carousell.ph",
+        "compstak.com",
+        "g2.com",
+        "homes.trovit.ph",
+        "innago.com",
+        "latterly.org",
+        "officeleasingph.colliers.com",
+        "officepro.ph",
+        "reonomy.com",
+        "santosknightfrank.com"
+      ],
+      "cited_urls": [
+        "https://compstak.com/blog/commercial-real-estate-listing-sites-2020",
+        "https://homes.trovit.ph/publisher/a69ffc3b-a2fc-454e-a6f7-2e43eafafb22/rent/12",
+        "https://innago.com/best-rental-listing-sites-for-commercial-properties/",
+        "https://officeleasingph.colliers.com",
+        "https://santosknightfrank.com/commercial",
+        "https://www.carousell.ph/property-for-rent/commercial-space/",
+        "https://www.carousell.ph/property/commercial/small-commercial-space-for-rent/q-2023/",
+        "https://www.g2.com/products/crexi/competitors/alternatives/small-business",
+        "https://www.latterly.org/loopnet-competitors/",
+        "https://www.officepro.ph/search",
+        "https://www.reonomy.com/resources/guide-to-the-best-commercial-real-estate-listings-platforms/"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": null,
+      "label": null
+    },
+    {
+      "engine": "claude",
+      "id": "p14",
+      "prompt": "alternatives to Santos Knight Frank for warehouse leasing",
+      "type": "alternatives",
+      "words": "category",
+      "named_in_order": [
+        "Santos Knight Frank",
+        "CBRE",
+        "Colliers",
+        "JLL",
+        "Leechiu Property Consultants"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "clutch.co",
+        "cushmanwakefield.com",
+        "mb.com.ph",
+        "mktgdocs.cbre.com",
+        "philippines.cbre.com",
+        "santosknightfrank.com",
+        "themanifest.com"
+      ],
+      "cited_urls": [
+        "https://clutch.co/ph/real-estate/commercial-brokerage",
+        "https://mb.com.ph/2026/02/23/developers-urged-to-modernize-expand-peza-accredited-facilities-as-industrial-sector-set-for-sustained-growth",
+        "https://mktgdocs.cbre.com/2299/0fc61e89-9ad7-40e5-b447-ef22d998b97d-1240401349/Philippines_Industrial___Logis.pdf",
+        "https://philippines.cbre.com/services/plan-lease-and-occupy/transaction-services/tenant-representation",
+        "https://santosknightfrank.com/blogs/choosing-a-commercial-real-estate-broker-in-the-philippines-in-2026-what-businesses-should-know/",
+        "https://themanifest.com/ph/real-estate/commercial-brokerage/companies",
+        "https://www.cushmanwakefield.com/en/philippines/industries/logistics-and-industrial",
+        "https://www.cushmanwakefield.com/en/philippines/news/2026/11/philippine-real-estate-market-shows-selective-resilience-in-q3-2026"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": null,
+      "label": null
+    },
+    {
+      "engine": "claude",
+      "id": "p15",
+      "prompt": "Colliers vs Leechiu for office leasing in the Philippines",
+      "type": "vs",
+      "words": "category",
+      "named_in_order": [
+        "Colliers",
+        "Leechiu Property Consultants",
+        "CBRE"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "bworldonline.com",
+        "careers.colliers.com",
+        "clutch.co",
+        "devex.com",
+        "mb.com.ph",
+        "officeleasingph.colliers.com",
+        "philippinen.ahk.de",
+        "philstar.com"
+      ],
+      "cited_urls": [
+        "https://careers.colliers.com/job/manager-office-services-tenant-representation-in-makati-philippines-jid-182",
+        "https://clutch.co/ph/real-estate/commercial-brokerage",
+        "https://mb.com.ph/2024/12/10/leechiu-office-space-demand-grew-despite-pogo-ban",
+        "https://mb.com.ph/2025/07/10/philippine-office-leasing-surges-as-metro-manila-condo-oversupply-deepens-in-h1",
+        "https://mb.com.ph/2026/02/27/philippine-office-market-regains-momentum-amid-stronger-leasing-demandcolliers",
+        "https://mb.com.ph/2026/06/25/firms-hold-office-space-as-buyers-shoppers-turn-cautiouscolliers-philippines",
+        "https://officeleasingph.colliers.com",
+        "https://philippinen.ahk.de/en/membership/members-directory/leechiu-property-consultants-inc",
+        "https://www.bworldonline.com/?p=684604",
+        "https://www.bworldonline.com/corporate/2025/09/25/700738/landlords-urged-to-improve-offices-offer-concessions-in-tenant-leaning-market",
+        "https://www.devex.com/organizations/leechiu-property-consultants-inc-124081",
+        "https://www.philstar.com/business/2017/01/30/1666722/leechiu-cbre-team-real-estate-services"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": null,
+      "label": null
+    },
+    {
+      "engine": "claude",
+      "id": "p16",
+      "prompt": "Santos Knight Frank vs Colliers for tenant representation in Manila",
+      "type": "vs",
+      "words": "category",
+      "named_in_order": [
+        "Santos Knight Frank",
+        "Colliers"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "careers.colliers.com",
+        "mb.com.ph",
+        "officeleasingph.colliers.com",
+        "santosknightfrank.com",
+        "sg.news.yahoo.com"
+      ],
+      "cited_urls": [
+        "https://careers.colliers.com/job/associate-director-tenant-representation-in-manila-philippines-jid-135",
+        "https://careers.colliers.com/job/manager-office-services-tenant-representation-in-makati-philippines-jid-182",
+        "https://mb.com.ph/tag/Santos-Knight-Frank?page=1",
+        "https://officeleasingph.colliers.com",
+        "https://officeleasingph.colliers.com/bonifacio-global-city-office-spaces-for-lease",
+        "https://santosknightfrank.com/?p=220",
+        "https://santosknightfrank.com/about-us/",
+        "https://sg.news.yahoo.com/knight-frank-partners-santos-philippines-021807229.html"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": null,
+      "label": null
+    },
+    {
+      "engine": "claude",
+      "id": "p17",
+      "prompt": "Lamudi vs going through a broker for renting an office in Manila",
+      "type": "vs",
+      "words": "buyer",
+      "named_in_order": [
+        "Lamudi",
+        "Colliers",
+        "Santos Knight Frank"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "ceosuite.com",
+        "homes.trovit.ph",
+        "lamudi.com.ph",
+        "lawyer-philippines.com",
+        "moveandstay.com",
+        "officeleasingph.colliers.com",
+        "resourcehub.bakermckenzie.com",
+        "respicio.ph",
+        "santosknightfrank.com"
+      ],
+      "cited_urls": [
+        "https://homes.trovit.ph/publisher/77265761-66db-4976-a2fb-966c2d0418f5/rent/72",
+        "https://moveandstay.com/serviced-offices/manila",
+        "https://officeleasingph.colliers.com",
+        "https://resourcehub.bakermckenzie.com/en/resources/global-corporate-real-estate-guide/asia-pacific/philippines/topics/leases",
+        "https://santosknightfrank.com/commercial",
+        "https://www.ceosuite.com/newsletter/guide-to-finding-an-office-space-for-rent-in-metro-manila.pdf",
+        "https://www.lamudi.com.ph/property/41032-73-dc3f7fcd6e35-46dc-1a0223f-ae4e-7a57",
+        "https://www.lamudi.com.ph/rent/commercial/offices/",
+        "https://www.lamudi.com.ph/rent/metro-manila/makati/urdaneta-2/commercial/",
+        "https://www.lawyer-philippines.com/articles/brokers-commission-for-commercial-lease-contracts-in-the-philippines",
+        "https://www.respicio.ph/commentaries/commission-clawback-liability-when-tenant-breaks-lease-philippines",
+        "https://www.respicio.ph/commentaries/real-estate-brokers-commission-in-the-philippines-typical-rates-and-what-the-contract-should-say"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": null,
+      "label": null
+    },
+    {
+      "engine": "claude",
+      "id": "p18",
+      "prompt": "how much is office rent per sqm in Ortigas",
+      "type": "price",
+      "words": "category",
+      "named_in_order": [
+        "CBRE",
+        "Santos Knight Frank",
+        "Colliers",
+        "Leechiu Property Consultants"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "content.cushmanwakefield.com",
+        "context.ph",
+        "cushmanwakefield.com",
+        "mktgdocs.cbre.com",
+        "officepro.ph",
+        "pro.edgex.exchange",
+        "santosknightfrank.com",
+        "tfa.ph"
+      ],
+      "cited_urls": [
+        "https://content.cushmanwakefield.com/api/public/content/3257fbce47dd4c31b7ea7adf3f6c1bb0",
+        "https://context.ph/2026/10/07/metro-manila-office-demand-eases-in-q3-tenants-shift-to-knowledge-health-sectors/",
+        "https://mktgdocs.cbre.com/2299/a22bb66d-590f-44b7-8333-43f3ece00f95-1110299183/Philippines_Office_Figures_Q2_.pdf",
+        "https://pro.edgex.exchange/en-US/news/article/ortigas-office-take-up-q2-surge",
+        "https://santosknightfrank.com/wp-content/uploads/2025/11/MMOR-Q325-v2.pdf",
+        "https://tfa.ph/news_feed/savills-ortigas-office-take-up-jumped-fivefold-in-q2/",
+        "https://www.cushmanwakefield.com/en/philippines/news/2026/11/philippine-real-estate-market-shows-selective-resilience-in-q3-2026",
+        "https://www.officepro.ph/officespaces/cyberscape-alpha/18th",
+        "https://www.officepro.ph/officespaces/exquadra-tower/10th-floor-unit-2"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": null,
+      "label": null
+    },
+    {
+      "engine": "claude",
+      "id": "p19",
+      "prompt": "warehouse lease rate per sqm in Pasig 2026",
+      "type": "price",
+      "words": "category",
+      "named_in_order": [
+        "Colliers",
+        "Leechiu Property Consultants",
+        "CBRE"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "carousell.ph",
+        "cushmanwakefield.com",
+        "dotproperty.com.ph",
+        "homes.trovit.ph",
+        "housal.com",
+        "lamudi.com.ph",
+        "mktgdocs.cbre.com",
+        "pro.edgex.exchange",
+        "realestateasia.com"
+      ],
+      "cited_urls": [
+        "https://homes.trovit.ph/for-rent-warehouse-pasig",
+        "https://mktgdocs.cbre.com/2299/c67dd545-1a4a-4149-8a81-647d1c3cedd8-1436914854/Philippines_Industrial___Logis.pdf",
+        "https://pro.edgex.exchange/en-US/news/article/philippine-industrial-modern-warehouse-rents-h1-2026",
+        "https://realestateasia.com/industrial/news/philippine-industrial-market-shows-wide-rent-range-across-regions",
+        "https://www.carousell.ph/property/commercial/warehouse-for-lease-in-pasig/q-2023/",
+        "https://www.cushmanwakefield.com/en/philippines/news/2026/11/philippine-real-estate-market-shows-selective-resilience-in-q3-2026",
+        "https://www.dotproperty.com.ph/ads/warehouse-factory-for-rent-in-kalawaan-metro-manila_3feb74639489-6c1f-0742-e207-9f0ca089",
+        "https://www.housal.com/properties/dela-paz-1000sqm-warehouse-for-rent-in-pasig-city-dr88-002754",
+        "https://www.housal.com/warehouse-for-rent/pasig",
+        "https://www.lamudi.com.ph/rent/metro-manila/commercial/warehouse/",
+        "https://www.lamudi.com.ph/rent/metro-manila/pasig/commercial/warehouse/under-2000000/"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": null,
+      "label": null
+    },
+    {
+      "engine": "claude",
+      "id": "p20",
+      "prompt": "do tenants pay broker commission when leasing an office in the philippines",
+      "type": "price",
+      "words": "buyer",
+      "named_in_order": [
+        "Colliers"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "cw-prod-amrgws-a-cd.cushwake.com",
+        "knowledge-leader.colliers.com",
+        "lawyer-philippines.com",
+        "nolo.com",
+        "philippines.cbre.com",
+        "respicio.ph"
+      ],
+      "cited_urls": [
+        "https://cw-prod-amrgws-a-cd.cushwake.com/en/philippines/services/tenant-representation",
+        "https://knowledge-leader.colliers.com/coy-davidson/i-dont-work-for-free/",
+        "https://philippines.cbre.com/services/plan-lease-and-occupy/transaction-services/tenant-representation",
+        "https://www.lawyer-philippines.com/articles/brokers-commission-for-commercial-lease-contracts-in-the-philippines",
+        "https://www.nolo.com/legal-encyclopedia/clb-how-commercial-real-estate-brokers-work.html",
+        "https://www.respicio.ph/commentaries/commission-clawback-liability-when-tenant-breaks-lease-philippines",
+        "https://www.respicio.ph/commentaries/commission-on-warehouse-rental-in-the-philippines",
+        "https://www.respicio.ph/commentaries/real-estate-brokers-commission-in-the-philippines-typical-rates-and-what-the-contract-should-say"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": null,
+      "label": null
+    }
+  ]
+}

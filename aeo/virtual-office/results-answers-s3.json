@@ -1,0 +1,481 @@
+{
+  "brand": "Alpha Premier Group Virtual Office",
+  "summary": {
+    "answers": 10,
+    "brand_named": "0/10",
+    "own_site_cited": "0/10",
+    "named_first": "0/10",
+    "by_engine": {
+      "claude": {
+        "named": "0/10",
+        "own_site_cited": "0/10"
+      }
+    },
+    "by_type": {
+      "alternatives": {
+        "named": "0/4",
+        "own_site_cited": "0/4"
+      },
+      "price": {
+        "named": "0/3",
+        "own_site_cited": "0/3"
+      },
+      "vs": {
+        "named": "0/3",
+        "own_site_cited": "0/3"
+      }
+    },
+    "by_words": {
+      "buyer": {
+        "named": "0/3",
+        "own_site_cited": "0/3"
+      },
+      "category": {
+        "named": "0/7",
+        "own_site_cited": "0/7"
+      }
+    },
+    "times_named_per_brand": {
+      "Regus": 9,
+      "The Executive Centre": 5,
+      "Servcorp": 3,
+      "KMC Solutions": 3,
+      "Acceler8": 1
+    },
+    "top_cited_third_party_domains": [
+      [
+        "office-hub.com",
+        5
+      ],
+      [
+        "manilaofficespace.com",
+        4
+      ],
+      [
+        "workin.space",
+        2
+      ],
+      [
+        "scmp.com",
+        2
+      ],
+      [
+        "spacesworks.com",
+        2
+      ],
+      [
+        "form.jotform.com",
+        1
+      ],
+      [
+        "appointment.sec.gov.ph",
+        1
+      ],
+      [
+        "bworldonline.com",
+        1
+      ],
+      [
+        "clutch.co",
+        1
+      ],
+      [
+        "jur.ph",
+        1
+      ],
+      [
+        "philjobnet.gov.ph",
+        1
+      ],
+      [
+        "savills.com",
+        1
+      ],
+      [
+        "sec.gov.ph",
+        1
+      ],
+      [
+        "servcorp.com.au",
+        1
+      ],
+      [
+        "lgoconnects.com",
+        1
+      ]
+    ],
+    "answers_naming_no_tracked_brand": [],
+    "recommended_names_matching_no_tracked_brand": {},
+    "recommended_lists_filled": "0/10",
+    "skipped_files": []
+  },
+  "answers": [
+    {
+      "engine": "claude",
+      "id": "p11",
+      "prompt": "alternatives to Regus virtual office in Manila",
+      "type": "alternatives",
+      "words": "category",
+      "named_in_order": [
+        "Regus",
+        "The Executive Centre",
+        "Servcorp",
+        "Acceler8"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "executivecentre.com",
+        "form.jotform.com",
+        "regus.com",
+        "workin.space"
+      ],
+      "cited_urls": [
+        "https://form.jotform.com/211711291869459",
+        "https://form.jotform.com/242724220715449",
+        "https://workin.space/en/virtual-office/philippines/makati-city",
+        "https://workin.space/en/virtual-office/philippines/manila",
+        "https://www.executivecentre.com/en-cn/locations/manila/virtual-offices-in-manila",
+        "https://www.regus.com/en-us/philippines/makati/virtual-offices",
+        "https://www.regus.com/en/ph/manila/manila/virtual-offices",
+        "https://www.regus.com/en/ph/virtual-offices"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": null,
+      "label": null
+    },
+    {
+      "engine": "claude",
+      "id": "p12",
+      "prompt": "cheaper alternative to KMC virtual office",
+      "type": "alternatives",
+      "words": "buyer",
+      "named_in_order": [
+        "Regus",
+        "KMC Solutions"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "kmc.solutions",
+        "manilaofficespace.com",
+        "regus.com",
+        "spaces.kmc.solutions"
+      ],
+      "cited_urls": [
+        "https://kmc.solutions/virtual-offices",
+        "https://manilaofficespace.com/business-centers",
+        "https://manilaofficespace.com/workspaces/virtual-offices/cebu",
+        "https://spaces.kmc.solutions/faq",
+        "https://www.regus.com/en/ph/cebu/kambio-os/virtual-offices",
+        "https://www.regus.com/en/ph/iloilo/molo/virtual-offices",
+        "https://www.regus.com/en/ph/virtual-offices"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": null,
+      "label": null
+    },
+    {
+      "engine": "claude",
+      "id": "p13",
+      "prompt": "alternatives to Servcorp virtual office philippines",
+      "type": "alternatives",
+      "words": "category",
+      "named_in_order": [
+        "Regus",
+        "The Executive Centre",
+        "Servcorp"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "executivecentre.com",
+        "regus.com",
+        "scmp.com",
+        "spacesworks.com"
+      ],
+      "cited_urls": [
+        "https://regus.com/en-gb/philippines/makati",
+        "https://www.executivecentre.com/locations/manila/virtual-offices-in-manila",
+        "https://www.regus.com/en-gb/philippines/makati/legazpi-village/virtual-offices",
+        "https://www.regus.com/en-us/philippines/makati/virtual-offices",
+        "https://www.regus.com/en/ph/manila/manila/virtual-offices",
+        "https://www.regus.com/en/ph/virtual-offices",
+        "https://www.scmp.com/article/976044/servcorp-philippines",
+        "https://www.spacesworks.com/en/ph/manila/manila/virtual-offices",
+        "https://www.spacesworks.com/en/ph/virtual-offices"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": null,
+      "label": null
+    },
+    {
+      "engine": "claude",
+      "id": "p14",
+      "prompt": "something like The Executive Centre but more affordable for a small business address in manila",
+      "type": "alternatives",
+      "words": "buyer",
+      "named_in_order": [
+        "The Executive Centre",
+        "Regus"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "executivecentre.com",
+        "office-hub.com",
+        "regus.com"
+      ],
+      "cited_urls": [
+        "https://executivecentre.com/locations/manila/virtual-offices-in-manila",
+        "https://regus.com/en-gb/philippines/pasig/virtual-offices",
+        "https://www.executivecentre.com/en-hk/locations/manila",
+        "https://www.office-hub.com/ph/listings/1-person-virtual-office-cor-paseo-de-roxas-corner-makati-avenue-ncr-1209-a0t3m00000PjgmoAAB",
+        "https://www.regus.com/en-gb/philippines/makati/virtual-offices",
+        "https://www.regus.com/en-gb/philippines/manila/virtual-offices",
+        "https://www.regus.com/en/ph/manila/intramuros/virtual-offices"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": null,
+      "label": null
+    },
+    {
+      "engine": "claude",
+      "id": "p15",
+      "prompt": "Regus vs KMC virtual office for SEC registration",
+      "type": "vs",
+      "words": "category",
+      "named_in_order": [
+        "Regus",
+        "KMC Solutions"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "appointment.sec.gov.ph",
+        "bworldonline.com",
+        "clutch.co",
+        "jur.ph",
+        "kmc.solutions",
+        "philjobnet.gov.ph",
+        "regus.com",
+        "savills.com",
+        "sec.gov.ph",
+        "spaces.kmc.solutions",
+        "workin.space"
+      ],
+      "cited_urls": [
+        "https://appointment.sec.gov.ph/sec-issuances/memorandum-circulars/by-category/",
+        "https://clutch.co/profile/kmc-savills",
+        "https://jur.ph/law/facts/principal-office-address-of-corporations-and-partnerships",
+        "https://jur.ph/law/summary/principal-office-address-of-corporations-and-partnerships",
+        "https://kmc.solutions/ph/blogs/business-in-the-philippines/choose-virtual-office-provider-philippines",
+        "https://kmc.solutions/ph/blogs/business-in-the-philippines/virtual-offices-in-the-philippines-affordable-professional-address-with-kmc-solutions",
+        "https://kmc.solutions/virtual-offices",
+        "https://philjobnet.gov.ph/job-vacancies/company/kmc-savills-inc-377471",
+        "https://spaces.kmc.solutions/faq",
+        "https://workin.space/en/virtual-office/philippines/manila",
+        "https://www.bworldonline.com/?p=137844",
+        "https://www.regus.com/en/ph/virtual-offices",
+        "https://www.regus.com/offices/philippines/virtual-office",
+        "https://www.savills.com/countries/philippines.aspx",
+        "https://www.sec.gov.ph/wp-content/uploads/2020/10/2020MCNo28.pdf"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": null,
+      "label": null
+    },
+    {
+      "engine": "claude",
+      "id": "p16",
+      "prompt": "Regus vs Servcorp virtual office in Ortigas",
+      "type": "vs",
+      "words": "category",
+      "named_in_order": [
+        "Regus",
+        "Servcorp"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "office-hub.com",
+        "regus.com",
+        "scmp.com",
+        "servcorp.com.au"
+      ],
+      "cited_urls": [
+        "https://regus.com/en-gb/philippines/pasig/virtual-offices",
+        "https://servcorp.com.au/en/virtual-offices/packages",
+        "https://www.office-hub.com/ph/listings/1-person-virtual-office-adb-ave-ortigas-center-metro-manila-pasig-city-1605-a0tQg00000lEpUPIA0",
+        "https://www.office-hub.com/ph/listings/1-person-virtual-office-ortigas-avenue-greenhills-san-juan-1502-a0tQg00000WTXxlIAH",
+        "https://www.regus.com/en-gb/philippines/pasig/ortigas-center",
+        "https://www.regus.com/en-us/philippines/pasig/ortigas-center",
+        "https://www.regus.com/en-us/philippines/pasig/virtual-offices",
+        "https://www.scmp.com/article/734469/servcorp",
+        "https://www.scmp.com/article/976044/servcorp-philippines"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": null,
+      "label": null
+    },
+    {
+      "engine": "claude",
+      "id": "p17",
+      "prompt": "KMC vs The Executive Centre for a business address in Metro Manila",
+      "type": "vs",
+      "words": "category",
+      "named_in_order": [
+        "KMC Solutions",
+        "The Executive Centre"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "executivecentre.com",
+        "kmc.solutions",
+        "manilaofficespace.com",
+        "office-hub.com"
+      ],
+      "cited_urls": [
+        "https://executivecentre.com/locations/manila/virtual-offices-in-manila",
+        "https://kmc.solutions/ph/blogs/business-in-the-philippines/choose-virtual-office-provider-philippines",
+        "https://kmc.solutions/virtual-offices",
+        "https://manilaofficespace.com/workspaces/virtual-offices/mandaluyong",
+        "https://manilaofficespace.com/workspaces/virtual-offices/quezon-city/zeta-tower",
+        "https://www.manilaofficespace.com/workspaces/virtual-offices/ortigas/rockwell-business-center-tower-3/",
+        "https://www.office-hub.com/ph/listings/1-person-virtual-office-cor-paseo-de-roxas-corner-makati-avenue-ncr-1209-a0t3m00000PjgmoAAB",
+        "https://www.office-hub.com/ph/workspaces/the-executive-centre-0013m00002958biAAA"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": null,
+      "label": null
+    },
+    {
+      "engine": "claude",
+      "id": "p18",
+      "prompt": "cheapest virtual office in Ortigas Center",
+      "type": "price",
+      "words": "category",
+      "named_in_order": [
+        "Regus"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "lgoconnects.com",
+        "manilaofficespace.com",
+        "office-hub.com",
+        "regus.com.ph",
+        "virspacio.com"
+      ],
+      "cited_urls": [
+        "https://lgoconnects.com/blog/where-can-i-find-the-cheapest-virtual-office-in-the-philippines",
+        "https://manilaofficespace.com/workspaces/virtual-offices/ortigas/cyberscape-gamma/",
+        "https://virspacio.com/virtual-office/",
+        "https://www.office-hub.com/ph/areas/virtual-office-in-ortigas-manila-philippines-a33Qg000002k14tIAA",
+        "https://www.office-hub.com/ph/listings/1-person-virtual-office-edsa-ortigas-ortigas-center-mandaluyong-metro-manila-a0tQg00000Am6tNIAR",
+        "https://www.office-hub.com/ph/listings/1-person-virtual-office-julia-vargas-san-antonio-ortigas-center-pasig-city-metro-manila-1605-a0tQg000008U6xqIAC",
+        "https://www.office-hub.com/ph/listings/1-person-virtual-office-ortigas-sapphire-rd-ortigas-center-pasig-1605-a0tQg00000efUPnIAM",
+        "https://www.regus.com.ph/offices/philippines/metro-manila/pasig/ortigas-center/virtual-office"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": null,
+      "label": null
+    },
+    {
+      "engine": "claude",
+      "id": "p19",
+      "prompt": "how much is a virtual office in the philippines per month",
+      "type": "price",
+      "words": "category",
+      "named_in_order": [
+        "Regus",
+        "The Executive Centre"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "executivecentre.com",
+        "old.regus.com",
+        "regus.com"
+      ],
+      "cited_urls": [
+        "https://old.regus.com/offices/philippines/metro-manila/manila/virtual-office",
+        "https://old.regus.com/s/offices/philippines/metro-manila/manila/virtual-office",
+        "https://regus.com/en-gb/philippines/makati/poblacion/virtual-offices",
+        "https://regus.com/en-gb/philippines/pasay/virtual-offices",
+        "https://regus.com/en-gb/philippines/pasig/virtual-offices",
+        "https://regus.com/en-us/philippines/pasig/virtual-offices",
+        "https://regus.com/en-us/philippines/virtual-offices",
+        "https://www.executivecentre.com/en-ae/locations/manila/virtual-offices-in-manila/",
+        "https://www.regus.com/en-gb/philippines/virtual-offices",
+        "https://www.regus.com/en-us/philippines/makati/virtual-offices",
+        "https://www.regus.com/en-us/philippines/muntinlupa/virtual-offices"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": null,
+      "label": null
+    },
+    {
+      "engine": "claude",
+      "id": "p20",
+      "prompt": "affordable business address in pasig under 3000 pesos a month",
+      "type": "price",
+      "words": "buyer",
+      "named_in_order": [
+        "Regus"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "manilaofficespace.com",
+        "office-hub.com",
+        "regus.com",
+        "spacesworks.com"
+      ],
+      "cited_urls": [
+        "https://office-hub.com/ph/listings/1-person-virtual-office-sapphire-road-pasig-manila-1000-a0t3m00000QAhRrAAL",
+        "https://regus.com/en-gb/philippines/pasig/virtual-offices",
+        "https://www.manilaofficespace.com/workspaces/virtual-offices/ortigas/rockwell-business-center-tower-3/",
+        "https://www.office-hub.com/ph/areas/virtual-office-in-pasig-metro-manila-philippines-a33Qg000004GLXuIAO",
+        "https://www.regus.com/en/ph/pasig/pasig-city/virtual-offices",
+        "https://www.regus.com/en/ph/pasig/sagad/virtual-offices",
+        "https://www.spacesworks.com/en/ph/pasig/pasig-city/virtual-offices",
+        "https://www.spacesworks.com/en/ph/pasig/virtual-offices"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": null,
+      "label": null
+    }
+  ]
+}

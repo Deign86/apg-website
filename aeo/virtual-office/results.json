@@ -1,0 +1,1186 @@
+{
+  "brand": "Alpha Premier Group Virtual Office",
+  "summary": {
+    "answers": 24,
+    "brand_named": "0/24",
+    "own_site_cited": "0/24",
+    "named_first": "0/24",
+    "by_engine": {
+      "claude": {
+        "named": "0/24",
+        "own_site_cited": "0/24"
+      }
+    },
+    "by_type": {
+      "alternatives": {
+        "named": "0/4",
+        "own_site_cited": "0/4"
+      },
+      "best": {
+        "named": "0/6",
+        "own_site_cited": "0/6"
+      },
+      "howto": {
+        "named": "0/4",
+        "own_site_cited": "0/4"
+      },
+      "persona": {
+        "named": "0/4",
+        "own_site_cited": "0/4"
+      },
+      "price": {
+        "named": "0/3",
+        "own_site_cited": "0/3"
+      },
+      "vs": {
+        "named": "0/3",
+        "own_site_cited": "0/3"
+      }
+    },
+    "by_words": {
+      "buyer": {
+        "named": "0/11",
+        "own_site_cited": "0/11"
+      },
+      "category": {
+        "named": "0/13",
+        "own_site_cited": "0/13"
+      }
+    },
+    "times_named_per_brand": {
+      "Regus": 18,
+      "The Executive Centre": 5,
+      "Servcorp": 5,
+      "KMC Solutions": 5
+    },
+    "top_cited_third_party_domains": [
+      [
+        "manilaofficespace.com",
+        8
+      ],
+      [
+        "emerhub.com",
+        7
+      ],
+      [
+        "tripleiconsulting.com",
+        7
+      ],
+      [
+        "workin.space",
+        6
+      ],
+      [
+        "office-hub.com",
+        6
+      ],
+      [
+        "spacesworks.com",
+        5
+      ],
+      [
+        "sec.gov.ph",
+        4
+      ],
+      [
+        "lgoconnects.com",
+        3
+      ],
+      [
+        "scribd.com",
+        3
+      ],
+      [
+        "commenda.io",
+        3
+      ],
+      [
+        "jur.ph",
+        3
+      ],
+      [
+        "respicio.ph",
+        3
+      ],
+      [
+        "form.jotform.com",
+        2
+      ],
+      [
+        "kittelsoncarpo.com",
+        2
+      ],
+      [
+        "davincivirtual.com",
+        2
+      ]
+    ],
+    "answers_naming_no_tracked_brand": [
+      "claude/p06",
+      "claude/p07",
+      "claude/p21",
+      "claude/p22",
+      "claude/p23"
+    ],
+    "recommended_names_matching_no_tracked_brand": {},
+    "recommended_lists_filled": "0/24",
+    "skipped_files": []
+  },
+  "answers": [
+    {
+      "engine": "claude",
+      "id": "b01",
+      "prompt": "what is Alpha Premier Group virtual office",
+      "type": "branded",
+      "words": "category",
+      "named_in_order": [
+        "Alpha Premier Group Virtual Office"
+      ],
+      "brand_named": true,
+      "brand_position_among_named": 1,
+      "own_site_cited": false,
+      "cited_domains": [
+        "alliancevirtualoffices.com",
+        "en.wikipedia.com",
+        "premierworkspaces.com"
+      ],
+      "cited_urls": [
+        "https://alliancevirtualoffices.com/virtual-office-blog/understanding-virtual-offices-and-putting-a-stop-to-shills",
+        "https://en.wikipedia.com/wiki/Virtual_office",
+        "https://premierworkspaces.com/?p=457"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": null,
+      "label": null
+    },
+    {
+      "engine": "claude",
+      "id": "b02",
+      "prompt": "how much does Alpha Premier Group virtual office cost",
+      "type": "branded",
+      "words": "category",
+      "named_in_order": [
+        "Alpha Premier Group Virtual Office",
+        "Regus"
+      ],
+      "brand_named": true,
+      "brand_position_among_named": 1,
+      "own_site_cited": false,
+      "cited_domains": [
+        "alliancevirtualoffices.com",
+        "consumeraffairs.com",
+        "premierworkspaces.com",
+        "regus.com"
+      ],
+      "cited_urls": [
+        "https://premierworkspaces.com/virtual-office",
+        "https://www.alliancevirtualoffices.com/virtual-office-blog/virtual-office-cost-how-much-is-a-virtual-business-address/",
+        "https://www.alliancevirtualoffices.com/virtual-office-blog/virtual-office-costs/",
+        "https://www.consumeraffairs.com/business/alliance-virtual-offices.html?page=1",
+        "https://www.regus.com/en/us/georgia/alpharetta/virtual-offices"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": null,
+      "label": null
+    },
+    {
+      "engine": "claude",
+      "id": "b03",
+      "prompt": "does Alpha Premier Group virtual office include a notarized lease for SEC registration",
+      "type": "branded",
+      "words": "category",
+      "named_in_order": [
+        "Alpha Premier Group Virtual Office"
+      ],
+      "brand_named": true,
+      "brand_position_among_named": 1,
+      "own_site_cited": false,
+      "cited_domains": [
+        "alliancevirtualoffices.com",
+        "corpsignals.uk",
+        "sec.gov"
+      ],
+      "cited_urls": [
+        "https://corpsignals.uk/companies/uk/alpha-premier-ltd-15648159.html",
+        "https://www.alliancevirtualoffices.com/virtual-office-blog/virtual-office-compliance-for-professional-services/",
+        "https://www.sec.gov/enforcement-litigation/public-alerts-unregistered-soliciting-entities/alpha-consulting-group",
+        "https://www.sec.gov/enforcement-litigation/public-alerts-unregistered-soliciting-entities/morgan-premier-group"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": null,
+      "label": null
+    },
+    {
+      "engine": "claude",
+      "id": "b04",
+      "prompt": "Alpha Premier Group virtual office vs Regus Ortigas",
+      "type": "branded",
+      "words": "category",
+      "named_in_order": [
+        "Alpha Premier Group Virtual Office",
+        "Regus"
+      ],
+      "brand_named": true,
+      "brand_position_among_named": 1,
+      "own_site_cited": false,
+      "cited_domains": [
+        "office-hub.com",
+        "regus.com"
+      ],
+      "cited_urls": [
+        "https://regus.com/en-us/philippines/pasig/ortigas-center/coworking",
+        "https://www.office-hub.com/ph/listings/1-person-virtual-office-ortigas-avenue-greenhills-san-juan-1502-a0tQg00000WTXxlIAH",
+        "https://www.regus.com/en-gb/philippines/virtual-offices",
+        "https://www.regus.com/en-us/philippines/pasig/ortigas-center",
+        "https://www.regus.com/en-us/philippines/pasig/virtual-offices",
+        "https://www.regus.com/en/ph/manila/manila/virtual-offices",
+        "https://www.regus.com/en/ph/muntinlupa/alabang/virtual-offices",
+        "https://www.regus.com/offices/philippines/virtual-office"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": null,
+      "label": null
+    },
+    {
+      "engine": "claude",
+      "id": "b05",
+      "prompt": "is Alpha Premier Group virtual office good for registering a startup in Pasig",
+      "type": "branded",
+      "words": "category",
+      "named_in_order": [
+        "Alpha Premier Group Virtual Office",
+        "Regus"
+      ],
+      "brand_named": true,
+      "brand_position_among_named": 1,
+      "own_site_cited": false,
+      "cited_domains": [
+        "commenda.io",
+        "davincivirtual.com",
+        "emerhub.com",
+        "old.regus.com",
+        "regus.com",
+        "spacesworks.com",
+        "tripleiconsulting.com"
+      ],
+      "cited_urls": [
+        "https://davincivirtual.com/loc/philippines/pasig-virtual-offices",
+        "https://emerhub.com/philippines/virtual-office-manila/",
+        "https://old.regus.com/s/offices/philippines/metro-manila/pasig/virtual-office",
+        "https://www.commenda.io/philippines/virtual-business-address",
+        "https://www.regus.com/en/ph/pasig/pasig-city/virtual-offices",
+        "https://www.spacesworks.com/en/ph/pasig/pasig-city/virtual-offices",
+        "https://www.tripleiconsulting.com/?p=7288",
+        "https://www.tripleiconsulting.com/business-address-philippines/",
+        "https://www.tripleiconsulting.com/how-secure-business-address-virtual-office-philippines/"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": null,
+      "label": null
+    },
+    {
+      "engine": "claude",
+      "id": "p01",
+      "prompt": "best virtual office in Ortigas for SEC registration",
+      "type": "best",
+      "words": "category",
+      "named_in_order": [
+        "Regus"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "emerhub.com",
+        "lgoconnects.com",
+        "ndvlaw.com",
+        "regus.com",
+        "scribd.com",
+        "sec.gov.ph",
+        "tripleiconsulting.com",
+        "workin.space"
+      ],
+      "cited_urls": [
+        "https://emerhub.com/philippines/virtual-office-manila/",
+        "https://lgoconnects.com/get-a-virtual-office-for-your-business-registration-thats-government-compliant",
+        "https://ndvlaw.com/principal-office-transfer-in-the-philippines/",
+        "https://workin.space/en/virtual-office/philippines/manila",
+        "https://www.regus.com/en/ph/pasig/virtual-offices",
+        "https://www.regus.com/uk-ua/philippines/pasig/ortigas-center/virtual-offices",
+        "https://www.scribd.com/document/507882776/2016MCno06",
+        "https://www.sec.gov.ph/?p=167",
+        "https://www.tripleiconsulting.com/business-address-philippines/",
+        "https://www.tripleiconsulting.com/how-secure-business-address-virtual-office-philippines/"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": null,
+      "label": null
+    },
+    {
+      "engine": "claude",
+      "id": "p02",
+      "prompt": "best virtual office providers in Metro Manila",
+      "type": "best",
+      "words": "category",
+      "named_in_order": [
+        "The Executive Centre",
+        "Regus",
+        "Servcorp",
+        "KMC Solutions"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "executivecentre.com",
+        "kmc.solutions",
+        "regus.com"
+      ],
+      "cited_urls": [
+        "https://kmc.solutions/ph/blogs/business-in-the-philippines/choose-virtual-office-provider-philippines",
+        "https://www.executivecentre.com/locations/manila/virtual-offices-in-manila",
+        "https://www.regus.com/en/ph/makati/fort-bonifacio/virtual-offices",
+        "https://www.regus.com/en/ph/pasig/pasig-city/virtual-offices",
+        "https://www.regus.com/en/ph/virtual-offices",
+        "https://www.regus.com/offices/philippines/metro-manila/makati/virtual-office",
+        "https://www.regus.com/offices/philippines/metro-manila/manila/virtual-office"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": null,
+      "label": null
+    },
+    {
+      "engine": "claude",
+      "id": "p03",
+      "prompt": "recommended virtual office in Pasig City with mail handling",
+      "type": "best",
+      "words": "category",
+      "named_in_order": [
+        "Regus"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "manilaofficespace.com",
+        "office-hub.com",
+        "old.regus.com",
+        "regus.com",
+        "spacesworks.com"
+      ],
+      "cited_urls": [
+        "https://manilaofficespace.com/workspaces/virtual-offices/ortigas/rockwell-business-center-tower-1",
+        "https://office-hub.com/ph/listings/1-person-virtual-office-julia-vargas-san-antonio-ortigas-center-pasig-city-metro-manila-1605-a0tQg000008U6xqIAC",
+        "https://office-hub.com/ph/listings/1-person-virtual-office-sapphire-road-pasig-manila-1000-a0t3m00000QAhRrAAL",
+        "https://old.regus.com/offices/philippines/pasig-city/virtual-office",
+        "https://old.regus.com/s/offices/philippines/metro-manila/pasig/virtual-office",
+        "https://www.manilaofficespace.com/workspaces/virtual-offices/ortigas/rockwell-business-center-tower-3/",
+        "https://www.regus.com/en/ph/pasig/buayang-bato/virtual-offices",
+        "https://www.regus.com/en/ph/pasig/pasig-city/virtual-offices",
+        "https://www.regus.com/en/ph/pasig/virtual-offices",
+        "https://www.regus.com/ja-jp/philippines/pasig/ortigas-center/virtual-offices",
+        "https://www.spacesworks.com/en/ph/pasig/caniogan/virtual-offices",
+        "https://www.spacesworks.com/en/ph/pasig/kapasigan/virtual-offices"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": null,
+      "label": null
+    },
+    {
+      "engine": "claude",
+      "id": "p04",
+      "prompt": "i work from home but need a business address for my DTI registration, where can i get one in manila",
+      "type": "best",
+      "words": "buyer",
+      "named_in_order": [
+        "Regus"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "bnrs.dti.gov.ph",
+        "dti.gov.ph",
+        "emerhub.com",
+        "globe.com.ph",
+        "manilaofficespace.com",
+        "paymongo.com",
+        "regus.com",
+        "tripleiconsulting.com"
+      ],
+      "cited_urls": [
+        "https://bnrs.dti.gov.ph/index.php/faq",
+        "https://emerhub.com/philippines/how-to-secure-a-business-address-in-the-philippines/",
+        "https://emerhub.com/philippines/virtual-office-manila/",
+        "https://manilaofficespace.com/virtual-office-space",
+        "https://www.bnrs.dti.gov.ph/resources/registration-guide",
+        "https://www.dti.gov.ph/negosyo/business-registration-and-permits",
+        "https://www.globe.com.ph/blog/dti-business-name-registration-guide",
+        "https://www.paymongo.com/dti-registration",
+        "https://www.regus.com/en/ph/manila/manila/virtual-offices",
+        "https://www.tripleiconsulting.com/?p=7288"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": null,
+      "label": null
+    },
+    {
+      "engine": "claude",
+      "id": "p05",
+      "prompt": "where can i get a legit office address for my small business in metro manila without renting a whole office",
+      "type": "best",
+      "words": "buyer",
+      "named_in_order": [
+        "Regus",
+        "KMC Solutions"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "commenda.io",
+        "emerhub.com",
+        "form.jotform.com",
+        "kmc.solutions",
+        "regus.com",
+        "tripleiconsulting.com",
+        "workin.space"
+      ],
+      "cited_urls": [
+        "https://emerhub.com/philippines/how-to-secure-a-business-address-in-the-philippines/",
+        "https://emerhub.com/philippines/virtual-office-manila/",
+        "https://form.jotform.com/242724220715449",
+        "https://kmc.solutions/ph/blogs/business-in-the-philippines/virtual-office-expansion",
+        "https://workin.space/en/virtual-office/philippines/manila",
+        "https://www.commenda.io/?p=1265312",
+        "https://www.regus.com/en/ph/makati/fort-bonifacio/virtual-offices",
+        "https://www.regus.com/en/ph/virtual-offices",
+        "https://www.regus.com/offices/philippines/metro-manila/manila/virtual-office",
+        "https://www.tripleiconsulting.com/?p=7288",
+        "https://www.tripleiconsulting.com/how-secure-business-address-virtual-office-philippines/"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": null,
+      "label": null
+    },
+    {
+      "engine": "claude",
+      "id": "p06",
+      "prompt": "can i use my condo address to register my corporation with SEC or do i need a commercial address",
+      "type": "best",
+      "words": "buyer",
+      "named_in_order": [],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "jur.ph",
+        "scribd.com",
+        "sec.gov.ph"
+      ],
+      "cited_urls": [
+        "https://jur.ph/law/summary/amendment-of-the-principal-office-address",
+        "https://jur.ph/law/summary/principal-office-address-of-corporations-and-partnerships",
+        "https://sec.gov.ph/contact-us",
+        "https://www.scribd.com/document/207200131/Sec-Registration-Requirements",
+        "https://www.scribd.com/document/507882776/2016MCno06",
+        "https://www.sec.gov.ph/?p=167"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": true,
+      "recommended": null,
+      "label": null
+    },
+    {
+      "engine": "claude",
+      "id": "p07",
+      "prompt": "business address for a freelancer registering with BIR in pasig, any recommendations",
+      "type": "persona",
+      "words": "buyer",
+      "named_in_order": [],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "intercom.help",
+        "jobbers.io",
+        "kalibrr.com",
+        "lawyer-philippines.com",
+        "payoneer.com",
+        "philstarlife.com",
+        "rappler.com",
+        "respicio.ph"
+      ],
+      "cited_urls": [
+        "https://intercom.help/taxumo-inc/en/articles/2532472-i-am-a-freelancer-and-i-want-to-get-registered-what-do-i-need-to-do",
+        "https://philstarlife.com/amp/article/848990-how-to-register-freelancer-bir-philippines-2026",
+        "https://www.jobbers.io/bir-registration-for-filipino-freelancers-complete-step-by-step-guide-2025/",
+        "https://www.kalibrr.com/blog/the-freelancers-guide-to-bir-registration",
+        "https://www.lawyer-philippines.com/articles/nsrh385alawuxg9y5cydau0dw2tdsf",
+        "https://www.payoneer.com/resources/business/start-a-virtual-assistant-agency-in-the-philippines-and-get-paid-with-payoneer/",
+        "https://www.rappler.com/business/53578-self-employed-how-to-register-bir",
+        "https://www.respicio.ph/commentaries/bir-registration-address-for-professionals-in-the-philippines",
+        "https://www.respicio.ph/commentaries/freelancer-bir-registration-requirements-in-the-philippines",
+        "https://www.respicio.ph/commentaries/how-to-register-as-freelancer-with-bir-in-the-philippines-step-by-step-process",
+        "https://www.respicio.ph/commentaries/which-bir-rdo-should-you-register-with-how-to-identify-your-correct-revenue-district-office-philippines"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": true,
+      "recommended": null,
+      "label": null
+    },
+    {
+      "engine": "claude",
+      "id": "p08",
+      "prompt": "foreign company setting up in the philippines, where can we get a registered address in manila before we hire",
+      "type": "persona",
+      "words": "buyer",
+      "named_in_order": [
+        "Regus"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "commenda.io",
+        "emerhub.com",
+        "kittelsoncarpo.com",
+        "lawyerphilippines.org",
+        "regus.com",
+        "sec.gov.ph",
+        "tripleiconsulting.com",
+        "workin.space"
+      ],
+      "cited_urls": [
+        "https://emerhub.com/philippines/how-to-secure-a-business-address-in-the-philippines/",
+        "https://emerhub.com/philippines/virtual-office-manila/",
+        "https://kittelsoncarpo.com/business-registration/branch/",
+        "https://lawyerphilippines.org/?p=14153",
+        "https://workin.space/en/virtual-office/philippines/manila",
+        "https://www.commenda.io/philippines/virtual-business-address",
+        "https://www.regus.com/en/ph/manila/manila/virtual-offices",
+        "https://www.sec.gov.ph/?p=167",
+        "https://www.tripleiconsulting.com/?p=7288",
+        "https://www.tripleiconsulting.com/business-address-philippines/",
+        "https://www.tripleiconsulting.com/how-secure-business-address-virtual-office-philippines/"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": null,
+      "label": null
+    },
+    {
+      "engine": "claude",
+      "id": "p09",
+      "prompt": "virtual office for a one person corporation (OPC) in Ortigas",
+      "type": "persona",
+      "words": "category",
+      "named_in_order": [
+        "Regus"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "emerhub.com",
+        "kittelsoncarpo.com",
+        "manilaofficespace.com",
+        "office-hub.com",
+        "regus.com",
+        "respicio.ph",
+        "tripleiconsulting.com"
+      ],
+      "cited_urls": [
+        "https://emerhub.com/philippines/how-to-secure-a-business-address-in-the-philippines/",
+        "https://emerhub.com/philippines/virtual-office-manila/",
+        "https://kittelsoncarpo.com/complete-guide-on-how-to-register-a-business-in-the-philippines/",
+        "https://www.manilaofficespace.com/workspaces/virtual-offices/ortigas/rockwell-business-center-tower-3/",
+        "https://www.office-hub.com/ph/areas/virtual-office-in-ortigas-manila-philippines-a33Qg000002k14tIAA",
+        "https://www.office-hub.com/ph/listings/1-person-virtual-office-edsa-ortigas-ortigas-center-mandaluyong-metro-manila-a0tQg00000M1ouCIAR",
+        "https://www.regus.com/en-us/philippines/pasig/ortigas-center",
+        "https://www.regus.com/en-us/philippines/pasig/virtual-offices",
+        "https://www.respicio.ph/commentaries/can-sister-companies-share-the-same-office-address-sec-and-bir-compliance-considerations-in-the-philippines",
+        "https://www.tripleiconsulting.com/?p=7288",
+        "https://www.tripleiconsulting.com/how-secure-business-address-virtual-office-philippines/"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": null,
+      "label": null
+    },
+    {
+      "engine": "claude",
+      "id": "p10",
+      "prompt": "small startup needs a meeting room a couple times a month plus a business address in ortigas, what are my options",
+      "type": "persona",
+      "words": "buyer",
+      "named_in_order": [
+        "Regus"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "davincivirtual.com",
+        "manilaofficespace.com",
+        "old.regus.com",
+        "regus.com"
+      ],
+      "cited_urls": [
+        "https://davincivirtual.com/loc/philippines/pasig-virtual-offices/facility-5729",
+        "https://old.regus.com/offices/philippines/metro-manila/pasig/ortigas-center/meeting-rooms",
+        "https://old.regus.com/s/offices/philippines/metro-manila/pasig/virtual-office",
+        "https://regus.com/en-gb/philippines/pasig/ortigas-center/coworking",
+        "https://www.manilaofficespace.com/workspaces/virtual-offices/ortigas/rockwell-business-center-tower-3/",
+        "https://www.regus.com/en-gb/philippines/pasig/meeting-rooms",
+        "https://www.regus.com/en-us/philippines/pasig/ortigas-center",
+        "https://www.regus.com/en-us/philippines/pasig/ortigas-center/meeting-rooms",
+        "https://www.regus.com/en/ph/pasig/pasig-city/virtual-offices"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": null,
+      "label": null
+    },
+    {
+      "engine": "claude",
+      "id": "p11",
+      "prompt": "alternatives to Regus virtual office in Manila",
+      "type": "alternatives",
+      "words": "category",
+      "named_in_order": [
+        "Regus",
+        "The Executive Centre",
+        "Servcorp"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "executivecentre.com",
+        "manilaofficespace.com",
+        "regus.com",
+        "scmp.com",
+        "spacesworks.com",
+        "syg.ma"
+      ],
+      "cited_urls": [
+        "https://manilaofficespace.com/virtual-office-space",
+        "https://syg.ma/@lgoconnects/virtual-office-bgc-a-practical-guide-to-building-business-credibility-without-a-physical-lease",
+        "https://www.executivecentre.com:443/locations/manila/virtual-offices-in-manila",
+        "https://www.regus.com/en/ph/manila/manila/virtual-offices",
+        "https://www.regus.com/en/ph/virtual-offices",
+        "https://www.scmp.com/print/article/734469/servcorp",
+        "https://www.spacesworks.com/en/ph/manila/manila/virtual-offices"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": null,
+      "label": null
+    },
+    {
+      "engine": "claude",
+      "id": "p12",
+      "prompt": "cheaper alternative to KMC virtual office",
+      "type": "alternatives",
+      "words": "buyer",
+      "named_in_order": [
+        "KMC Solutions"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "alliancevirtualoffices.com",
+        "fitsmallbusiness.com",
+        "kmc.solutions",
+        "manilaofficespace.com",
+        "spaces.kmc.solutions",
+        "stealthagents.com"
+      ],
+      "cited_urls": [
+        "https://fitsmallbusiness.com/best-virtual-office/",
+        "https://kmc.solutions/virtual-offices",
+        "https://manilaofficespace.com/workspaces/virtual-offices/mandaluyong",
+        "https://spaces.kmc.solutions/faq",
+        "https://stealthagents.com/alternatives/kmc-solutions-alternatives",
+        "https://www.alliancevirtualoffices.com/virtual-office-blog/cheap-virtual-office/",
+        "https://www.alliancevirtualoffices.com/virtual-office-blog/cheapest-virtual-office/",
+        "https://www.manilaofficespace.com/workspaces/virtual-offices/bgc/fourneo/"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": null,
+      "label": null
+    },
+    {
+      "engine": "claude",
+      "id": "p13",
+      "prompt": "alternatives to Servcorp virtual office philippines",
+      "type": "alternatives",
+      "words": "category",
+      "named_in_order": [
+        "Servcorp",
+        "Regus",
+        "The Executive Centre"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "dev-v2.chat-bot.office-hub.com",
+        "executivecentre.com",
+        "office-hub.com",
+        "regus.com",
+        "servcorp.com.au",
+        "spacesworks.com"
+      ],
+      "cited_urls": [
+        "https://dev-v2.chat-bot.office-hub.com/ph/workspaces/servcorp-philippines-0011N00001RbVWmQAN",
+        "https://executivecentre.com/locations/manila/virtual-offices-in-manila",
+        "https://servcorp.com.au/en/virtual-offices/services",
+        "https://servcorp.com.au/en/virtual-offices/virtual-office-package",
+        "https://www.office-hub.com/ph/areas/virtual-office-in-makati-ncr-philippines-a33Qg000004G1L1IAK",
+        "https://www.office-hub.com/ph/areas/virtual-office-in-taguig-city-bonifacio-global-city-philippines-a33Qg000002juIFIAY",
+        "https://www.regus.com/en-us/philippines/makati/virtual-offices",
+        "https://www.regus.com/en-us/philippines/taguig/bonifacio-global-city/virtual-offices",
+        "https://www.regus.com/en/ph/virtual-offices",
+        "https://www.regus.com/offices/philippines/metro-manila/manila/virtual-office",
+        "https://www.spacesworks.com/en/ph/virtual-offices"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": null,
+      "label": null
+    },
+    {
+      "engine": "claude",
+      "id": "p14",
+      "prompt": "something like The Executive Centre but more affordable for a small business address in manila",
+      "type": "alternatives",
+      "words": "buyer",
+      "named_in_order": [
+        "The Executive Centre",
+        "Regus",
+        "Servcorp"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "executivecentre.com",
+        "old.regus.com",
+        "regus.com",
+        "workin.space"
+      ],
+      "cited_urls": [
+        "https://old.regus.com/offices/philippines/metro-manila/manila/virtual-office",
+        "https://workin.space/en/virtual-office/philippines/manila",
+        "https://www.executivecentre.com/en-ae/locations/manila/virtual-offices-in-manila/",
+        "https://www.executivecentre.com/en-cn/locations/manila/virtual-offices-in-manila",
+        "https://www.regus.com/en/ph/manila/manila/virtual-offices",
+        "https://www.regus.com/en/ph/manila/tuliahan/virtual-offices",
+        "https://www.regus.com/offices/philippines/metro-manila/manila/virtual-office"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": null,
+      "label": null
+    },
+    {
+      "engine": "claude",
+      "id": "p15",
+      "prompt": "Regus vs KMC virtual office for SEC registration",
+      "type": "vs",
+      "words": "category",
+      "named_in_order": [
+        "Regus",
+        "KMC Solutions"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "appointment.sec.gov.ph",
+        "jur.ph",
+        "kmc.solutions",
+        "law.upd.edu.ph",
+        "pnl-law.com",
+        "regus.com",
+        "workin.space"
+      ],
+      "cited_urls": [
+        "https://appointment.sec.gov.ph/sec-issuances/memorandum-circulars/by-category/",
+        "https://jur.ph/law/summary/principal-office-address-of-corporations-and-partnerships",
+        "https://kmc.solutions/ph/blogs/business-in-the-philippines/virtual-office-expansion",
+        "https://law.upd.edu.ph/wp-content/uploads/2020/05/SEC-MC-No-18-Series-of-2020.pdf",
+        "https://pnl-law.com/blog/?p=2202",
+        "https://regus.com/en-us/philippines/makati/virtual-offices",
+        "https://workin.space/en/virtual-office/philippines/makati-city",
+        "https://workin.space/en/virtual-office/philippines/manila",
+        "https://www.regus.com/en/ph/virtual-offices"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": null,
+      "label": null
+    },
+    {
+      "engine": "claude",
+      "id": "p16",
+      "prompt": "Regus vs Servcorp virtual office in Ortigas",
+      "type": "vs",
+      "words": "category",
+      "named_in_order": [
+        "Regus",
+        "Servcorp"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "regus.com",
+        "scmp.com",
+        "servcorp.com.au"
+      ],
+      "cited_urls": [
+        "https://regus.com/en-gb/philippines/pasig/virtual-offices",
+        "https://servcorp.com.au/en/virtual-offices/virtual-office-package",
+        "https://www.regus.com/en-gb/philippines/manila/virtual-offices",
+        "https://www.regus.com/en-us/philippines/pasig/ortigas-center",
+        "https://www.regus.com/en/ph/virtual-offices",
+        "https://www.regus.com/id-id/philippines/pasig/ortigas-center/virtual-offices",
+        "https://www.scmp.com/article/976044/servcorp-philippines"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": null,
+      "label": null
+    },
+    {
+      "engine": "claude",
+      "id": "p17",
+      "prompt": "KMC vs The Executive Centre for a business address in Metro Manila",
+      "type": "vs",
+      "words": "category",
+      "named_in_order": [
+        "KMC Solutions",
+        "The Executive Centre",
+        "Regus"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "executivecentre.com",
+        "kmc.solutions",
+        "liquidspace.com",
+        "manilaofficespace.com",
+        "office-hub.com",
+        "regus.com"
+      ],
+      "cited_urls": [
+        "https://kmc.solutions/ph/blogs/business-in-the-philippines/choose-virtual-office-provider-philippines",
+        "https://kmc.solutions/virtual-offices",
+        "https://liquidspace.com/ph/ncr/taguig/kmc-savills-inc",
+        "https://manilaofficespace.com/workspaces/virtual-offices/bgc/ore-central",
+        "https://manilaofficespace.com/workspaces/virtual-offices/mandaluyong",
+        "https://www.executivecentre.com/en-cn/locations/manila/virtual-offices-in-manila",
+        "https://www.executivecentre.com/locations/manila/virtual-offices-in-manila",
+        "https://www.manilaofficespace.com/workspaces/virtual-offices/makati/v-corporate-centre/",
+        "https://www.manilaofficespace.com/workspaces/virtual-offices/ortigas/rockwell-business-center-tower-3/",
+        "https://www.office-hub.com/ph/listings/1-person-virtual-office-cor-paseo-de-roxas-corner-makati-avenue-ncr-1209-a0t3m00000PjgmoAAB",
+        "https://www.office-hub.com/ph/workspaces/the-executive-centre-0013m00002958biAAA",
+        "https://www.regus.com/offices/philippines/metro-manila/makati/virtual-office"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": null,
+      "label": null
+    },
+    {
+      "engine": "claude",
+      "id": "p18",
+      "prompt": "cheapest virtual office in Ortigas Center",
+      "type": "price",
+      "words": "category",
+      "named_in_order": [
+        "Regus"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "lgoconnects.com",
+        "manilaofficespace.com",
+        "office-hub.com",
+        "regus.com",
+        "virspacio.com"
+      ],
+      "cited_urls": [
+        "https://lgoconnects.com/",
+        "https://manilaofficespace.com/workspaces/virtual-offices/ortigas/cyberscape-gamma/",
+        "https://virspacio.com/best-locations-for-virtual-offices-in-philippines/",
+        "https://virspacio.com/virtual-office/",
+        "https://www.office-hub.com/ph/areas/virtual-office-in-pasig-city-metro-manila-philippines-a33Qg000002k2dgIAA",
+        "https://www.office-hub.com/ph/listings/1-person-virtual-office-julia-vargas-san-antonio-ortigas-center-pasig-city-metro-manila-1605-a0tQg000008U6xqIAC",
+        "https://www.office-hub.com/ph/listings/1-person-virtual-office-ortigas-sapphire-rd-ortigas-center-pasig-1605-a0tQg00000efUPnIAM",
+        "https://www.regus.com/en-us/philippines/pasig/ortigas-center/virtual-offices"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": null,
+      "label": null
+    },
+    {
+      "engine": "claude",
+      "id": "p19",
+      "prompt": "how much is a virtual office in the philippines per month",
+      "type": "price",
+      "words": "category",
+      "named_in_order": [
+        "Regus"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "regus.com",
+        "workin.space"
+      ],
+      "cited_urls": [
+        "https://regus.com/en-gb/philippines/pasig/virtual-offices",
+        "https://regus.com/en-us/philippines/virtual-offices",
+        "https://workin.space/en/virtual-office/philippines/makati-city",
+        "https://workin.space/en/virtual-office/philippines/manila",
+        "https://workin.space/en/virtual-office/philippines/taguig",
+        "https://www.regus.com/en/ph/san-bartolome/virtual-offices"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": null,
+      "label": null
+    },
+    {
+      "engine": "claude",
+      "id": "p20",
+      "prompt": "affordable business address in pasig under 3000 pesos a month",
+      "type": "price",
+      "words": "buyer",
+      "named_in_order": [
+        "Regus"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "davincivirtual.com",
+        "instantoffices.com",
+        "lgoconnects.com",
+        "office-hub.com",
+        "regus.com",
+        "spacesworks.com",
+        "virspacio.com"
+      ],
+      "cited_urls": [
+        "https://lgoconnects.com/virtual-office/virtual-office-ortigas",
+        "https://virspacio.com/virtual-office/",
+        "https://www.davincivirtual.com/loc/philippines/pasig-virtual-offices/facility-6003",
+        "https://www.instantoffices.com/en/ph/office-space/virtual-office/pasig-city",
+        "https://www.office-hub.com/ph/listings/1-person-virtual-office-julia-vargas-san-antonio-ortigas-center-pasig-city-metro-manila-1605-a0tQg000008U6xqIAC",
+        "https://www.regus.com/en-gb/philippines/pasig/virtual-offices",
+        "https://www.regus.com/en-us/philippines/pasig/ortigas-center",
+        "https://www.spacesworks.com/en/ph/pasig/pasig-city/virtual-offices"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": null,
+      "label": null
+    },
+    {
+      "engine": "claude",
+      "id": "p21",
+      "prompt": "how do i register a business with SEC if i don't have an office",
+      "type": "howto",
+      "words": "buyer",
+      "named_in_order": [],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "esparc.sec.gov.ph",
+        "forvismazars.com",
+        "jur.ph",
+        "mb.com.ph",
+        "pwc.com",
+        "scribd.com",
+        "sec.gov.ph",
+        "tripleiconsulting.com"
+      ],
+      "cited_urls": [
+        "https://esparc.sec.gov.ph/application/overview",
+        "https://esparc.sec.gov.ph/docs/UserGuide-esparc.pdf",
+        "https://jur.ph/law/summary/principal-office-address-of-corporations-and-partnerships",
+        "https://mb.com.ph/2025/4/7/sec-company-registration-process-now-purely-digital-no-more-paper-documents",
+        "https://www.forvismazars.com/ph/en/insights/our-publications/doing-business-in-the-philippines-updates/sec-esparc-online-business-registration",
+        "https://www.pwc.com/ph/en/tax/tax-publications/taxwise-or-otherwise/2021/esparc-sparking-up-sec-registration.html",
+        "https://www.scribd.com/document/507882776/2016MCno06",
+        "https://www.sec.gov.ph/wp-content/uploads/2023/12/2023MC_SEC-MC-No.-23-s.-of-2023-Integration-of-MC28-s.-2020-and-MC1-s.-2021-Compliance-of-Newly-Registered-Corporations-with-the-eSPARC-Regular-and-OneSEC-Portals_2.pdf",
+        "https://www.tripleiconsulting.com/?p=7288",
+        "https://www.tripleiconsulting.com/how-secure-business-address-virtual-office-philippines/"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": true,
+      "recommended": null,
+      "label": null
+    },
+    {
+      "engine": "claude",
+      "id": "p22",
+      "prompt": "what documents do i need from a virtual office for BIR registration in the philippines",
+      "type": "howto",
+      "words": "category",
+      "named_in_order": [],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "commenda.io",
+        "emerhub.com",
+        "form.jotform.com",
+        "globallawexperts.com",
+        "respicio.ph",
+        "tripleiconsulting.com"
+      ],
+      "cited_urls": [
+        "https://emerhub.com/philippines/virtual-office-manila/",
+        "https://form.jotform.com/242724220715449",
+        "https://globallawexperts.com/bir-registration-philippines-2026/",
+        "https://respicio.ph/commentaries/bir-registration-requirements-for-small-business-philippines",
+        "https://www.commenda.io/philippines/virtual-business-address",
+        "https://www.respicio.ph/commentaries/bir-registration-and-tax-requirements-for-commercial-building-rentals",
+        "https://www.tripleiconsulting.com/?p=495",
+        "https://www.tripleiconsulting.com/?p=7288",
+        "https://www.tripleiconsulting.com/bir-registration-process-complete-guide-for-philippine-businesses/",
+        "https://www.tripleiconsulting.com/how-secure-business-address-virtual-office-philippines/"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": true,
+      "recommended": null,
+      "label": null
+    },
+    {
+      "engine": "claude",
+      "id": "p23",
+      "prompt": "does BIR accept a virtual office address for Form 2303",
+      "type": "howto",
+      "words": "category",
+      "named_in_order": [],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "blog.hitpayapp.com",
+        "blog.ninjavan.co",
+        "emerhub.com",
+        "filepino.com",
+        "filipiknow.net",
+        "firstcircle.ph",
+        "kpmg.com",
+        "pwc.com"
+      ],
+      "cited_urls": [
+        "https://blog.hitpayapp.com/online-bir-registration",
+        "https://blog.ninjavan.co/en-ph/bir-business-registration/",
+        "https://emerhub.com/philippines/obtain-bir-certificate-of-registration-philippines/",
+        "https://emerhub.com/wp-content/uploads/RMC-No.-60-2020_copy.pdf",
+        "https://filipiknow.net/bir-form-2303/",
+        "https://kpmg.com/ph/en/insights/2025/09/what-taxpayers-need-to-know-about-the-birs-updated-registration-requirements.html",
+        "https://www.filepino.com/bir-registration-certificate-of-registration-philippines/",
+        "https://www.firstcircle.ph/blog/bir-registration-process",
+        "https://www.pwc.com/ph/en/tax/tax-publications/tax-alerts/2026/tax-alert-28.html",
+        "https://www.pwc.com/ph/en/tax/tax-publications/tax-alerts/2026/tax-alert-29.html"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": true,
+      "recommended": null,
+      "label": null
+    },
+    {
+      "engine": "claude",
+      "id": "p24",
+      "prompt": "how to get a mayor's permit in pasig if my business has no physical office",
+      "type": "howto",
+      "words": "buyer",
+      "named_in_order": [
+        "Regus"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "bplo.marikina.gov.ph",
+        "cityofimus.gov.ph",
+        "foi.gov.ph",
+        "newsinfo.inquirer.net",
+        "pasay.gov.ph",
+        "regus.com",
+        "sannicolaspangasinan.gov.ph",
+        "spacesworks.com"
+      ],
+      "cited_urls": [
+        "https://bplo.marikina.gov.ph/charter/BPLOX%201748569905.pdf",
+        "https://foi.gov.ph/requests/business-permit-requirements-for-home-office-business",
+        "https://newsinfo.inquirer.net/412129/pasig-govt-makes-life-easier-for-traders",
+        "https://sannicolaspangasinan.gov.ph/sannicolas2/checklist-in-business-permits/",
+        "https://www.cityofimus.gov.ph/docs/Downloadable%20Forms/BPLO_requirements/CHECKLIST%20OF%20REQUIREMENTS_NEW%2020231223.pdf",
+        "https://www.pasay.gov.ph/Resources/BPLO/HOW%20TO%20GET%20A%20BUSINESS%20PERMIT%20FOR%20A%20NEW%20BUSINESS.pdf",
+        "https://www.regus.com/en/ph/pasig/pasig-city/virtual-offices",
+        "https://www.spacesworks.com/en/ph/pasig/pasig-city/virtual-offices"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": null,
+      "label": null
+    }
+  ]
+}
