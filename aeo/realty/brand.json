@@ -1,0 +1,99 @@
+{
+  "brand": "Alpha Premier Realty",
+  "aliases": [
+    "Alpha Premier Group",
+    "Alpha Premier",
+    "alphapremiergroup"
+  ],
+  "domain": "realty.alphapremiergroup.com",
+  "sells": "commercial real estate brokerage: office space, commercial space and warehouses for lease or sale in Metro Manila",
+  "description": "Alpha Premier Realty is an Ortigas-based brokerage of Alpha Premier Group that leases and sells office spaces, commercial/retail spaces and warehouses in Ortigas, BGC, Makati and nearby industrial areas, with about 450 active listings and tenant representation.",
+  "buyers": "SMEs, BPOs and companies in Metro Manila looking to lease an office, retail space or warehouse; property owners looking for a broker",
+  "market": "PH",
+  "devtool": false,
+  "audiences": [
+    {
+      "title": "SMEs moving into an office",
+      "blurb": "5 to 50 person companies leasing their first or next office in Ortigas, BGC or Makati"
+    },
+    {
+      "title": "Logistics and trading companies",
+      "blurb": "businesses leasing a warehouse in Pasig, Taguig, Valenzuela or Cavite"
+    },
+    {
+      "title": "Property owners",
+      "blurb": "owners who want a broker to lease out or sell an office, commercial space or warehouse"
+    }
+  ],
+  "not_confused_with": [],
+  "competitors": {
+    "Colliers": {
+      "domain": "colliers.com",
+      "aliases": [
+        "Colliers Philippines",
+        "Colliers International"
+      ]
+    },
+    "Santos Knight Frank": {
+      "domain": "santosknightfrank.com",
+      "aliases": [
+        "Knight Frank"
+      ]
+    },
+    "Leechiu Property Consultants": {
+      "domain": "leechiu.com",
+      "aliases": [
+        "Leechiu",
+        "LPC"
+      ]
+    },
+    "JLL": {
+      "domain": "jll.com",
+      "aliases": [
+        "Jones Lang LaSalle",
+        "JLL Philippines"
+      ]
+    },
+    "CBRE": {
+      "domain": "cbre.ph",
+      "aliases": [
+        "CBRE Philippines"
+      ]
+    },
+    "Lamudi": "lamudi.com.ph",
+    "Cushman & Wakefield": {
+      "domain": "cushmanwakefield.com",
+      "aliases": [
+        "Cushman and Wakefield",
+        "C&W"
+      ]
+    },
+    "Dot Property": {
+      "domain": "dotproperty.com.ph",
+      "aliases": [
+        "DotProperty"
+      ]
+    },
+    "OfficePro": {
+      "domain": "officepro.ph",
+      "aliases": [
+        "Office Pro"
+      ]
+    },
+    "Carousell": "carousell.ph",
+    "KMC Savills": {
+      "domain": "kmcsavills.com",
+      "aliases": [
+        "KMC"
+      ]
+    },
+    "Trovit": {
+      "domain": "homes.trovit.ph",
+      "aliases": [
+        "Trovit Homes"
+      ]
+    },
+    "Housal": "housal.com",
+    "Regus": "regus.com"
+  }
+}

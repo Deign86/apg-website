@@ -1,0 +1,73 @@
+{
+  "brand": "Alpha Premier Group Virtual Office",
+  "aliases": [
+    "Alpha Premier Group",
+    "Alpha Premier",
+    "APG Virtual Office",
+    "alphapremiergroup"
+  ],
+  "domain": "virtual-office.alphapremiergroup.com",
+  "sells": "virtual office / registered business address in Ortigas Center, Pasig City",
+  "description": "Alpha Premier Group's Virtual Office gives startups, freelancers and SMEs an SEC, DTI and BIR (RDO 043) compliant business address at PSE Centre Tektite East Tower, Ortigas Center, with mail handling, a notarized lease and consent for registration, and board room access, from PHP 2,899 a month.",
+  "buyers": "Filipino founders, freelancers, foreign investors and SMEs registering a business with SEC/DTI/BIR who need a Metro Manila business address without renting an office",
+  "market": "PH",
+  "devtool": false,
+  "audiences": [
+    {
+      "title": "First-time founders",
+      "blurb": "people registering a sole proprietorship (DTI) or OPC/corporation (SEC) who work from home"
+    },
+    {
+      "title": "Freelancers and consultants",
+      "blurb": "professionals who need a business address for BIR registration and invoices"
+    },
+    {
+      "title": "Foreign companies entering PH",
+      "blurb": "overseas businesses that need a registered Manila address before hiring or leasing"
+    }
+  ],
+  "not_confused_with": [],
+  "competitors": {
+    "Regus": {
+      "domain": "regus.com",
+      "aliases": [
+        "IWG"
+      ]
+    },
+    "KMC Solutions": {
+      "domain": "kmc.solutions",
+      "aliases": [
+        "KMC"
+      ]
+    },
+    "The Executive Centre": {
+      "domain": "executivecentre.com",
+      "aliases": [
+        "Executive Centre"
+      ]
+    },
+    "Servcorp": "servcorp.com.ph",
+    "Common Ground": "commonground.work",
+    "Acceler8": "acceler8.ph",
+    "Manila Office Space": {
+      "domain": "manilaofficespace.com",
+      "aliases": [
+        "ManilaOfficeSpace"
+      ]
+    },
+    "LgoConnects": {
+      "domain": "lgoconnects.com",
+      "aliases": [
+        "LGO Connects"
+      ]
+    },
+    "Office Hub": {
+      "domain": "office-hub.com",
+      "aliases": [
+        "Office-hub",
+        "OfficeHub"
+      ]
+    },
+    "Virspacio": "virspacio.com"
+  }
+}
