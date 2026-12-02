@@ -12,7 +12,7 @@ Drafted from the "Up for grabs" questions in `../virtual-office/report.md` and `
 
 ## Publishing
 
-1. Read the **"Confirm before publishing"** list at the top of each file and fix anything that isn't true. 04 can't go out until you confirm tenants pay no commission.
+1. Read the **"Confirm before publishing"** list at the top of each file and fix anything that isn't true. 04's commission terms and PRC license are confirmed.
 2. In /admin → Blogs, create a post with the fields in the table at the top of the file.
 3. Paste everything **below** the "Article body (paste from here)" heading into the content box. The editor understands `##` headings, `- ` bullets and `**bold**`. It doesn't support links, so sources are plain text.
 4. Publish. The post gets its own page at `/blogs/<slug>` and appears in `sitemap-blogs.xml`.

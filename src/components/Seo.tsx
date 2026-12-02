@@ -57,6 +57,8 @@ interface EnterpriseMeta {
   routed: EnterprisePage[];
   schemaType: 'RealEstateAgent' | 'Organization';
   sameAs?: string[];
+  /** Licensed broker of record, shown as a PRC credential so search engines and AI answers can verify the license. */
+  broker?: { name: string; prcRegNo: string };
 }
 
 /** Monthly price of a Virtual Office plan ("₱2,899 / mo" -> 2899); 0 for "Contact for Price". */
@@ -79,6 +81,7 @@ const ENTERPRISE_META: Record<EnterpriseSlug, EnterpriseMeta> = {
     routed: ['services', 'blogs', 'careers', 'inquire'],
     schemaType: 'RealEstateAgent',
     sameAs: REALTY_SOCIALS,
+    broker: { name: 'Nasser A. Dugasan', prcRegNo: '0017620' },
   },
   'luxe-prime': {
     title: 'Luxe Prime Realty | Luxury Estates & Residences',
@@ -234,6 +237,21 @@ function virtualOfficeOffers() {
   });
 }
 
+function brokerJsonLd(broker: { name: string; prcRegNo: string }) {
+  return {
+    '@type': 'Person',
+    name: broker.name,
+    jobTitle: 'Licensed Real Estate Broker',
+    hasCredential: {
+      '@type': 'EducationalOccupationalCredential',
+      credentialCategory: 'license',
+      name: 'Real Estate Broker',
+      identifier: broker.prcRegNo,
+      recognizedBy: { '@type': 'GovernmentOrganization', name: 'Professional Regulation Commission', url: 'https://www.prc.gov.ph/' },
+    },
+  };
+}
+
 function enterpriseJsonLd(slug: EnterpriseSlug) {
   const meta = ENTERPRISE_META[slug];
   return {
@@ -250,6 +268,7 @@ function enterpriseJsonLd(slug: EnterpriseSlug) {
     address: ADDRESS,
     areaServed: 'PH',
     makesOffer: slug === 'virtual-office' ? virtualOfficeOffers() : undefined, // undefined: left out of the JSON
+    employee: meta.broker ? brokerJsonLd(meta.broker) : undefined,
     parentOrganization: { '@id': ORG_ID, name: 'Alpha Premier Group of Companies', url: `${SITE_ORIGIN}/` },
     ...(meta.sameAs ? { sameAs: meta.sameAs } : {}),
   };

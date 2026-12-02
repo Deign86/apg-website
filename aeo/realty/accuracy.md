@@ -16,7 +16,7 @@ None of the 5 answers found Alpha Premier Realty. No wrong facts were stated abo
 
 ## What's true
 
-Ortigas-based brokerage of Alpha Premier Group. About 195 office spaces and about 214 commercial spaces for lease, plus about 39 properties for sale (Oct 2026). Live listings with their own pages at realty.alphapremiergroup.com/properties. Owner commission: typically one month's rent for leases and 3–5% for sales (`api/data/knowledge.md`). Facebook page "Alpha Premier Realty By: Alpha Premier Group of Companies", about 23K followers.
+Ortigas-based brokerage of Alpha Premier Group. About 195 office spaces and about 214 commercial spaces for lease, plus about 39 properties for sale (Oct 2026). Live listings with their own pages at realty.alphapremiergroup.com/properties. Commission is paid by the owner, never the tenant: 1 month's rent per year of lease, charged again for each renewal year, and typically 3–5% for sales (confirmed by the company, 2026-12-02). Facebook page "Alpha Premier Realty By: Alpha Premier Group of Companies", about 23K followers.
 
 ## Risks found
 
