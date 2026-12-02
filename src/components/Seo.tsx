@@ -44,6 +44,8 @@ export type EnterpriseSlug =
 export type EnterprisePage = 'home' | 'services' | 'blogs' | 'careers' | 'inquire';
 
 interface EnterpriseMeta {
+  /** Name for titles and structured data when the short name in ENTERPRISES is too generic to identify the business. */
+  name?: string;
   title: string;
   description: string;
   /** Short phrase used in sub-page descriptions. */
@@ -56,6 +58,10 @@ interface EnterpriseMeta {
   schemaType: 'RealEstateAgent' | 'Organization';
   sameAs?: string[];
 }
+
+/** Monthly price of a Virtual Office plan ("₱2,899 / mo" -> 2899); 0 for "Contact for Price". */
+const planPrice = (pkg: { price: string }) => Number(pkg.price.replace(/[^0-9.]/g, ''));
+const VO_FROM_PRICE = Math.min(...VO_FALLBACK_PACKAGES.map(planPrice).filter(Boolean));
 
 const REALTY_SOCIALS = [
   'https://www.facebook.com/alphapremierRealty',
@@ -130,8 +136,10 @@ const ENTERPRISE_META: Record<EnterpriseSlug, EnterpriseMeta> = {
     schemaType: 'Organization',
   },
   'virtual-office': {
+    // "Virtual Office" alone names a product type, not a business: AI answers couldn't tell it apart from any other.
+    name: 'Alpha Premier Group Virtual Office',
     title: 'Virtual Office in Ortigas Center | Alpha Premier Group',
-    description: 'SEC & DTI compliant business addresses, mail handling, and meeting facilities at Tektite East Tower, Ortigas Center, Pasig City.',
+    description: `Virtual office in Ortigas Center, Pasig City, Philippines: SEC, DTI and BIR (RDO 043) compliant business address with mail handling and meeting rooms, from ₱${VO_FROM_PRICE.toLocaleString('en-US')} a month.`,
     focus: 'virtual office addresses and meeting facilities',
     servicesTitle: 'Virtual Office Plans in Ortigas Center',
     logo: '/assets/images/logo2025.png',
@@ -145,7 +153,7 @@ function isEnterpriseSlug(slug: string): slug is EnterpriseSlug {
 }
 
 function enterpriseName(slug: EnterpriseSlug): string {
-  return ENTERPRISES.find((e) => e.slug === slug)?.name ?? SITE_NAME;
+  return ENTERPRISE_META[slug].name ?? ENTERPRISES.find((e) => e.slug === slug)?.name ?? SITE_NAME;
 }
 
 const PAGE_LABEL: Record<Exclude<EnterprisePage, 'home'>, string> = {
@@ -211,7 +219,7 @@ export const WEBSITE_JSONLD = {
 // Same plans and prices as the landing page's pricing cards (VirtualOfficeSection.tsx).
 function virtualOfficeOffers() {
   return VO_FALLBACK_PACKAGES.flatMap((pkg) => {
-    const price = Number(pkg.price.replace(/[^0-9.]/g, ''));
+    const price = planPrice(pkg);
     if (!price) return [];
     return [{
       '@type': 'Offer',
