@@ -1,0 +1,440 @@
+{
+  "domain": "alphapremiergroup.com",
+  "homepage": {
+    "status": 200,
+    "final_url": "https://alphapremiergroup.com/",
+    "raw_html_text_chars": 58,
+    "schema_types": [],
+    "canonical": null
+  },
+  "robots_txt": {
+    "status": 200,
+    "paths_checked": [
+      "/",
+      "/blog/",
+      "/docs/",
+      "/pricing"
+    ],
+    "blocked_paths": {}
+  },
+  "crawler_fetch": {
+    "OAI-SearchBot": {
+      "status": 200,
+      "challenged": false
+    },
+    "ChatGPT-User": {
+      "status": 200,
+      "challenged": false
+    },
+    "GPTBot": {
+      "status": 200,
+      "challenged": false
+    },
+    "PerplexityBot": {
+      "status": 200,
+      "challenged": false
+    },
+    "Perplexity-User": {
+      "status": 200,
+      "challenged": false
+    },
+    "ClaudeBot": {
+      "status": 200,
+      "challenged": false
+    },
+    "Claude-User": {
+      "status": 200,
+      "challenged": false
+    },
+    "Googlebot": {
+      "status": 200,
+      "challenged": false
+    },
+    "Bingbot": {
+      "status": 200,
+      "challenged": false
+    },
+    "Meta-ExternalAgent": {
+      "status": 429,
+      "challenged": true
+    },
+    "Amazonbot": {
+      "status": 200,
+      "challenged": false
+    },
+    "DuckAssistBot": {
+      "status": 200,
+      "challenged": false
+    },
+    "MistralAI-User": {
+      "status": 200,
+      "challenged": false
+    }
+  },
+  "crawler_fetch_caveat": "The CDN test sends each crawler's user agent from your own IP address. Cloudflare and other CDNs verify real bots by their IP addresses, so this can be wrong both ways: a CDN may block the fake bot while letting the real one in (common for Googlebot and Bingbot), or let the fake one in while blocking the real one. Confirm a block in the CDN's bot settings or server logs before fixing it.",
+  "llms_txt": {
+    "status": 200,
+    "present": true,
+    "lines": 47
+  },
+  "pricing_page": {
+    "url": "https://alphapremiergroup.com/pricing",
+    "status": 200,
+    "raw_html_text_chars": 58,
+    "prices_in_raw_html": []
+  },
+  "sitemap": {
+    "sitemaps_found": [
+      "https://alphapremiergroup.com/sitemap.xml",
+      "https://alphapremiergroup.com/sitemap-listings.xml",
+      "https://alphapremiergroup.com/sitemap-jobs.xml",
+      "https://alphapremiergroup.com/sitemap-blogs.xml"
+    ],
+    "fetch_errors": [],
+    "urls_counted": 1752,
+    "urls_with_lastmod": 1704,
+    "newest_lastmod": "2026-12-02",
+    "distinct_lastmod_dates": 154,
+    "note": ""
+  },
+  "subdomain_robots_txt": {},
+  "crawl": [
+    {
+      "url": "https://alphapremiergroup.com/",
+      "status": 200,
+      "text_chars": 58,
+      "canonical": null,
+      "noindex": false
+    },
+    {
+      "url": "https://alphapremiergroup.com/pricing",
+      "status": 200,
+      "text_chars": 58,
+      "canonical": null,
+      "noindex": false
+    },
+    {
+      "url": "https://alphapremiergroup.com/blogs",
+      "status": 200,
+      "text_chars": 34,
+      "canonical": "https://alphapremiergroup.com/blogs",
+      "noindex": false
+    },
+    {
+      "url": "https://realty.alphapremiergroup.com/blogs",
+      "status": 200,
+      "text_chars": 58,
+      "canonical": null,
+      "noindex": false
+    },
+    {
+      "url": "https://88prime.alphapremiergroup.com/blogs",
+      "status": 200,
+      "text_chars": 58,
+      "canonical": null,
+      "noindex": false
+    },
+    {
+      "url": "https://luxe-prime.alphapremiergroup.com/blogs",
+      "status": 200,
+      "text_chars": 58,
+      "canonical": null,
+      "noindex": false
+    },
+    {
+      "url": "https://swiftclear.alphapremiergroup.com/blogs",
+      "status": 200,
+      "text_chars": 58,
+      "canonical": null,
+      "noindex": false
+    },
+    {
+      "url": "https://construction.alphapremiergroup.com/blogs",
+      "status": 200,
+      "text_chars": 58,
+      "canonical": null,
+      "noindex": false
+    },
+    {
+      "url": "https://alta-venture.alphapremiergroup.com/blogs",
+      "status": 200,
+      "text_chars": 58,
+      "canonical": null,
+      "noindex": false
+    },
+    {
+      "url": "https://dynamic-tree.alphapremiergroup.com/blogs",
+      "status": 200,
+      "text_chars": 58,
+      "canonical": null,
+      "noindex": false
+    },
+    {
+      "url": "https://alphapremiergroup.com/blogs/curating-luxury",
+      "status": 200,
+      "text_chars": 74,
+      "canonical": "https://alphapremiergroup.com/blogs/curating-luxury",
+      "noindex": false
+    },
+    {
+      "url": "https://alphapremiergroup.com/blogs/market-intelligence",
+      "status": 200,
+      "text_chars": 84,
+      "canonical": "https://alphapremiergroup.com/blogs/market-intelligence",
+      "noindex": false
+    },
+    {
+      "url": "https://alphapremiergroup.com/blogs/prestige-practicality",
+      "status": 200,
+      "text_chars": 81,
+      "canonical": "https://alphapremiergroup.com/blogs/prestige-practicality",
+      "noindex": false
+    },
+    {
+      "url": "https://alphapremiergroup.com/blogs/global-workforce-optimization-bpo",
+      "status": 200,
+      "text_chars": 83,
+      "canonical": "https://alphapremiergroup.com/blogs/global-workforce-optimization-bpo",
+      "noindex": false
+    },
+    {
+      "url": "https://alphapremiergroup.com/blogs/commercial-real-estate-trends-2026",
+      "status": 200,
+      "text_chars": 70,
+      "canonical": "https://alphapremiergroup.com/blogs/commercial-real-estate-trends-2026",
+      "noindex": false
+    },
+    {
+      "url": "https://alphapremiergroup.com/blogs/realty-strategic-leasing-guide-2026",
+      "status": 200,
+      "text_chars": 81,
+      "canonical": "https://alphapremiergroup.com/blogs/realty-strategic-leasing-guide-2026",
+      "noindex": false
+    },
+    {
+      "url": "https://alphapremiergroup.com/blogs/creative-campaign-trends-digital-era",
+      "status": 200,
+      "text_chars": 68,
+      "canonical": "https://alphapremiergroup.com/blogs/creative-campaign-trends-digital-era",
+      "noindex": false
+    },
+    {
+      "url": "https://alphapremiergroup.com/blogs/scaling-with-virtual-office-infrastructure",
+      "status": 200,
+      "text_chars": 93,
+      "canonical": "https://alphapremiergroup.com/blogs/scaling-with-virtual-office-infrastructure",
+      "noindex": false
+    },
+    {
+      "url": "https://alphapremiergroup.com/blogs/casting-the-perfect-brand-ambassador-a-guide",
+      "status": 200,
+      "text_chars": 60,
+      "canonical": "https://alphapremiergroup.com/blogs/casting-the-perfect-brand-ambassador-a-guide",
+      "noindex": false
+    },
+    {
+      "url": "https://alphapremiergroup.com/blogs/behind-the-scenes-ang-baybayin-live-production",
+      "status": 200,
+      "text_chars": 62,
+      "canonical": "https://alphapremiergroup.com/blogs/behind-the-scenes-ang-baybayin-live-production",
+      "noindex": false
+    },
+    {
+      "url": "https://alphapremiergroup.com/blogs/video-production-trends-what-s-working-in-2026",
+      "status": 200,
+      "text_chars": 62,
+      "canonical": "https://alphapremiergroup.com/blogs/video-production-trends-what-s-working-in-2026",
+      "noindex": false
+    },
+    {
+      "url": "https://alphapremiergroup.com/blogs/maximizing-roi-on-fashion-photography-campaigns",
+      "status": 200,
+      "text_chars": 62,
+      "canonical": "https://alphapremiergroup.com/blogs/maximizing-roi-on-fashion-photography-campaigns",
+      "noindex": false
+    },
+    {
+      "url": "https://alphapremiergroup.com/blogs/what-lives-inside-your-sofa-mattress-and-carpets",
+      "status": 200,
+      "text_chars": 63,
+      "canonical": "https://alphapremiergroup.com/blogs/what-lives-inside-your-sofa-mattress-and-carpets",
+      "noindex": false
+    },
+    {
+      "url": "https://alphapremiergroup.com/blogs/social-campaign-strategies-that-drive-engagement",
+      "status": 200,
+      "text_chars": 63,
+      "canonical": "https://alphapremiergroup.com/blogs/social-campaign-strategies-that-drive-engagement",
+      "noindex": false
+    },
+    {
+      "url": "https://alphapremiergroup.com/blogs/wpc-vs-pvc-panels-which-is-right-for-your-fit-out",
+      "status": 200,
+      "text_chars": 62,
+      "canonical": "https://alphapremiergroup.com/blogs/wpc-vs-pvc-panels-which-is-right-for-your-fit-out",
+      "noindex": false
+    },
+    {
+      "url": "https://alphapremiergroup.com/blogs/building-remote-teams-that-drive-measurable-output",
+      "status": 200,
+      "text_chars": 65,
+      "canonical": "https://alphapremiergroup.com/blogs/building-remote-teams-that-drive-measurable-output",
+      "noindex": false
+    },
+    {
+      "url": "https://alphapremiergroup.com/blogs/88-prime-and-golden-dragon-deepen-hvac-partnership",
+      "status": 200,
+      "text_chars": 61,
+      "canonical": "https://alphapremiergroup.com/blogs/88-prime-and-golden-dragon-deepen-hvac-partnership",
+      "noindex": false
+    },
+    {
+      "url": "https://alphapremiergroup.com/blogs/why-regular-disinfection-matters-more-than-you-think",
+      "status": 200,
+      "text_chars": 65,
+      "canonical": "https://alphapremiergroup.com/blogs/why-regular-disinfection-matters-more-than-you-think",
+      "noindex": false
+    },
+    {
+      "url": "https://alphapremiergroup.com/blogs/the-future-of-fashion-multimedia-trends-shaping-2026",
+      "status": 200,
+      "text_chars": 68,
+      "canonical": "https://alphapremiergroup.com/blogs/the-future-of-fashion-multimedia-trends-shaping-2026",
+      "noindex": false
+    },
+    {
+      "url": "https://alphapremiergroup.com/blogs/automating-your-back-office-a-2025-execution-roadmap",
+      "status": 200,
+      "text_chars": 68,
+      "canonical": "https://alphapremiergroup.com/blogs/automating-your-back-office-a-2025-execution-roadmap",
+      "noindex": false
+    },
+    {
+      "url": "https://alphapremiergroup.com/blogs/lighting-techniques-for-high-fashion-editorial-shoots",
+      "status": 200,
+      "text_chars": 68,
+      "canonical": "https://alphapremiergroup.com/blogs/lighting-techniques-for-high-fashion-editorial-shoots",
+      "noindex": false
+    },
+    {
+      "url": "https://alphapremiergroup.com/blogs/how-direct-sourcing-cuts-cost-without-cutting-corners",
+      "status": 200,
+      "text_chars": 64,
+      "canonical": "https://alphapremiergroup.com/blogs/how-direct-sourcing-cuts-cost-without-cutting-corners",
+      "noindex": false
+    },
+    {
+      "url": "https://alphapremiergroup.com/blogs/why-every-growing-business-needs-a-virtual-cfo-in-2025",
+      "status": 200,
+      "text_chars": 69,
+      "canonical": "https://alphapremiergroup.com/blogs/why-every-growing-business-needs-a-virtual-cfo-in-2025",
+      "noindex": false
+    },
+    {
+      "url": "https://alphapremiergroup.com/blogs/the-future-of-commercial-real-estate-in-the-philippines",
+      "status": 200,
+      "text_chars": 78,
+      "canonical": "https://alphapremiergroup.com/blogs/the-future-of-commercial-real-estate-in-the-philippines",
+      "noindex": false
+    },
+    {
+      "url": "https://alphapremiergroup.com/blogs/how-to-evaluate-commercial-property-investments-in-2026",
+      "status": 200,
+      "text_chars": 78,
+      "canonical": "https://alphapremiergroup.com/blogs/how-to-evaluate-commercial-property-investments-in-2026",
+      "noindex": false
+    },
+    {
+      "url": "https://alphapremiergroup.com/blogs/5-office-supply-procurement-mistakes-that-drain-budgets",
+      "status": 200,
+      "text_chars": 66,
+      "canonical": "https://alphapremiergroup.com/blogs/5-office-supply-procurement-mistakes-that-drain-budgets",
+      "noindex": false
+    },
+    {
+      "url": "https://alphapremiergroup.com/blogs/the-complete-guide-to-pest-prevention-in-philippine-homes",
+      "status": 200,
+      "text_chars": 70,
+      "canonical": "https://alphapremiergroup.com/blogs/the-complete-guide-to-pest-prevention-in-philippine-homes",
+      "noindex": false
+    },
+    {
+      "url": "https://alphapremiergroup.com/blogs/the-rise-of-inverter-hvac-in-philippine-commercial-spaces",
+      "status": 200,
+      "text_chars": 68,
+      "canonical": "https://alphapremiergroup.com/blogs/the-rise-of-inverter-hvac-in-philippine-commercial-spaces",
+      "noindex": false
+    },
+    {
+      "url": "https://alphapremiergroup.com/blogs/same-day-delivery-inside-our-metro-manila-dispatch-system",
+      "status": 200,
+      "text_chars": 69,
+      "canonical": "https://alphapremiergroup.com/blogs/same-day-delivery-inside-our-metro-manila-dispatch-system",
+      "noindex": false
+    },
+    {
+      "url": "https://alphapremiergroup.com/blogs/customer-experience-in-the-ai-era-speed-meets-human-empathy",
+      "status": 200,
+      "text_chars": 75,
+      "canonical": "https://alphapremiergroup.com/blogs/customer-experience-in-the-ai-era-speed-meets-human-empathy",
+      "noindex": false
+    }
+  ],
+  "problems": [
+    "Homepage raw HTML has only 58 characters of text. AI crawlers that don't run JavaScript see an almost empty page.",
+    "No JSON-LD schema on the homepage (Organization / SoftwareApplication).",
+    "No canonical tag on the homepage.",
+    "Homepage loads for a browser but Meta-ExternalAgent gets status 429 or a challenge page. The CDN or firewall may be blocking it even if robots.txt allows it (see the CDN caveat).",
+    "No prices found in the raw HTML of /pricing. If the page shows prices, they're in images or JavaScript, so AI can't quote them.",
+    "https://alphapremiergroup.com/ has no canonical tag.",
+    "https://alphapremiergroup.com/ has only 58 characters of text in its raw HTML (needs JavaScript to show content).",
+    "https://alphapremiergroup.com/pricing has no canonical tag.",
+    "https://alphapremiergroup.com/pricing has only 58 characters of text in its raw HTML (needs JavaScript to show content).",
+    "https://alphapremiergroup.com/blogs has only 34 characters of text in its raw HTML (needs JavaScript to show content).",
+    "https://realty.alphapremiergroup.com/blogs has no canonical tag.",
+    "https://realty.alphapremiergroup.com/blogs has only 58 characters of text in its raw HTML (needs JavaScript to show content).",
+    "https://88prime.alphapremiergroup.com/blogs has no canonical tag.",
+    "https://88prime.alphapremiergroup.com/blogs has only 58 characters of text in its raw HTML (needs JavaScript to show content).",
+    "https://luxe-prime.alphapremiergroup.com/blogs has no canonical tag.",
+    "https://luxe-prime.alphapremiergroup.com/blogs has only 58 characters of text in its raw HTML (needs JavaScript to show content).",
+    "https://swiftclear.alphapremiergroup.com/blogs has no canonical tag.",
+    "https://swiftclear.alphapremiergroup.com/blogs has only 58 characters of text in its raw HTML (needs JavaScript to show content).",
+    "https://construction.alphapremiergroup.com/blogs has no canonical tag.",
+    "https://construction.alphapremiergroup.com/blogs has only 58 characters of text in its raw HTML (needs JavaScript to show content).",
+    "https://alta-venture.alphapremiergroup.com/blogs has no canonical tag.",
+    "https://alta-venture.alphapremiergroup.com/blogs has only 58 characters of text in its raw HTML (needs JavaScript to show content).",
+    "https://dynamic-tree.alphapremiergroup.com/blogs has no canonical tag.",
+    "https://dynamic-tree.alphapremiergroup.com/blogs has only 58 characters of text in its raw HTML (needs JavaScript to show content).",
+    "https://alphapremiergroup.com/blogs/curating-luxury has only 74 characters of text in its raw HTML (needs JavaScript to show content).",
+    "https://alphapremiergroup.com/blogs/market-intelligence has only 84 characters of text in its raw HTML (needs JavaScript to show content).",
+    "https://alphapremiergroup.com/blogs/prestige-practicality has only 81 characters of text in its raw HTML (needs JavaScript to show content).",
+    "https://alphapremiergroup.com/blogs/global-workforce-optimization-bpo has only 83 characters of text in its raw HTML (needs JavaScript to show content).",
+    "https://alphapremiergroup.com/blogs/commercial-real-estate-trends-2026 has only 70 characters of text in its raw HTML (needs JavaScript to show content).",
+    "https://alphapremiergroup.com/blogs/realty-strategic-leasing-guide-2026 has only 81 characters of text in its raw HTML (needs JavaScript to show content).",
+    "https://alphapremiergroup.com/blogs/creative-campaign-trends-digital-era has only 68 characters of text in its raw HTML (needs JavaScript to show content).",
+    "https://alphapremiergroup.com/blogs/scaling-with-virtual-office-infrastructure has only 93 characters of text in its raw HTML (needs JavaScript to show content).",
+    "https://alphapremiergroup.com/blogs/casting-the-perfect-brand-ambassador-a-guide has only 60 characters of text in its raw HTML (needs JavaScript to show content).",
+    "https://alphapremiergroup.com/blogs/behind-the-scenes-ang-baybayin-live-production has only 62 characters of text in its raw HTML (needs JavaScript to show content).",
+    "https://alphapremiergroup.com/blogs/video-production-trends-what-s-working-in-2026 has only 62 characters of text in its raw HTML (needs JavaScript to show content).",
+    "https://alphapremiergroup.com/blogs/maximizing-roi-on-fashion-photography-campaigns has only 62 characters of text in its raw HTML (needs JavaScript to show content).",
+    "https://alphapremiergroup.com/blogs/what-lives-inside-your-sofa-mattress-and-carpets has only 63 characters of text in its raw HTML (needs JavaScript to show content).",
+    "https://alphapremiergroup.com/blogs/social-campaign-strategies-that-drive-engagement has only 63 characters of text in its raw HTML (needs JavaScript to show content).",
+    "https://alphapremiergroup.com/blogs/wpc-vs-pvc-panels-which-is-right-for-your-fit-out has only 62 characters of text in its raw HTML (needs JavaScript to show content).",
+    "https://alphapremiergroup.com/blogs/building-remote-teams-that-drive-measurable-output has only 65 characters of text in its raw HTML (needs JavaScript to show content).",
+    "https://alphapremiergroup.com/blogs/88-prime-and-golden-dragon-deepen-hvac-partnership has only 61 characters of text in its raw HTML (needs JavaScript to show content).",
+    "https://alphapremiergroup.com/blogs/why-regular-disinfection-matters-more-than-you-think has only 65 characters of text in its raw HTML (needs JavaScript to show content).",
+    "https://alphapremiergroup.com/blogs/the-future-of-fashion-multimedia-trends-shaping-2026 has only 68 characters of text in its raw HTML (needs JavaScript to show content).",
+    "https://alphapremiergroup.com/blogs/automating-your-back-office-a-2025-execution-roadmap has only 68 characters of text in its raw HTML (needs JavaScript to show content).",
+    "https://alphapremiergroup.com/blogs/lighting-techniques-for-high-fashion-editorial-shoots has only 68 characters of text in its raw HTML (needs JavaScript to show content).",
+    "https://alphapremiergroup.com/blogs/how-direct-sourcing-cuts-cost-without-cutting-corners has only 64 characters of text in its raw HTML (needs JavaScript to show content).",
+    "https://alphapremiergroup.com/blogs/why-every-growing-business-needs-a-virtual-cfo-in-2025 has only 69 characters of text in its raw HTML (needs JavaScript to show content).",
+    "https://alphapremiergroup.com/blogs/the-future-of-commercial-real-estate-in-the-philippines has only 78 characters of text in its raw HTML (needs JavaScript to show content).",
+    "https://alphapremiergroup.com/blogs/how-to-evaluate-commercial-property-investments-in-2026 has only 78 characters of text in its raw HTML (needs JavaScript to show content).",
+    "https://alphapremiergroup.com/blogs/5-office-supply-procurement-mistakes-that-drain-budgets has only 66 characters of text in its raw HTML (needs JavaScript to show content).",
+    "https://alphapremiergroup.com/blogs/the-complete-guide-to-pest-prevention-in-philippine-homes has only 70 characters of text in its raw HTML (needs JavaScript to show content).",
+    "https://alphapremiergroup.com/blogs/the-rise-of-inverter-hvac-in-philippine-commercial-spaces has only 68 characters of text in its raw HTML (needs JavaScript to show content).",
+    "https://alphapremiergroup.com/blogs/same-day-delivery-inside-our-metro-manila-dispatch-system has only 69 characters of text in its raw HTML (needs JavaScript to show content).",
+    "https://alphapremiergroup.com/blogs/customer-experience-in-the-ai-era-speed-meets-human-empathy has only 75 characters of text in its raw HTML (needs JavaScript to show content)."
+  ],
+  "could_not_fetch": []
+}
