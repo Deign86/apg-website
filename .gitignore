@@ -123,3 +123,6 @@ promo-video-project.zip
 # Test runs (tests/README.md)
 test-results/
 playwright-report/
+
+# OpenAEO answer files still being written
+aeo/**/*.tmp
