@@ -14,9 +14,9 @@
 | Excerpt | Usually not: the property owner pays the broker. How commission works on Philippine office and warehouse leases, when a tenant might pay, and how Alpha Premier Realty is paid. |
 | Status | published |
 
-**Confirm before publishing (required):**
+**Confirmed before publishing:**
 - (a) Confirmed 2026-12-02: the owner/landlord pays; tenants pay Alpha Premier Realty nothing. Lease commission is 1 month's rent per year of lease, charged again for each renewal year.
-- (b) **Still open:** add the **PRC broker license number** where marked, or remove that line.
+- (b) Confirmed 2026-12-02: licensed broker Nasser A. Dugasan, PRC Real Estate Broker Reg. No. 0017620 (valid until 05/01/2028).
 
 ---
 
@@ -53,7 +53,7 @@ Alpha Premier Realty is a brokerage in Ortigas Center, Pasig City, part of Alpha
 
 - **Tenants pay us no commission.** We're paid by the property owner.
 - **Owners pay our commission:** 1 month's rent for each year of the lease, and again for each year it's renewed. On a sale, it's typically 3–5% of the price.
-- PRC broker license: [ADD NUMBER]
+- **Licensed real estate broker:** Nasser A. Dugasan, PRC Reg. No. 0017620
 
 Looking for an office, retail space or warehouse? Browse our current listings at realty.alphapremiergroup.com/properties, or email realty@alphapremiergroup.com.
 

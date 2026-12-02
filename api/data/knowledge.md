@@ -15,6 +15,7 @@ Rule for the assistant: listings, prices and availability change often. Always s
 - Mobile: 0915 888 9482. Landline: (02) 8 650 2540.
 - Email: contact@alphapremiergroup.com (all enterprises, including 88 Prime).
 - Realty / property listings: realty@alphapremiergroup.com; 0927 555 5803 / 0915 888 9482 / 0921 217 4555.
+- Licensed real estate broker (Alpha Premier Realty): Nasser A. Dugasan, PRC Real Estate Broker Reg. No. 0017620, valid until May 1, 2028.
 - Hiring / HR: HR@alphapremiergroup.com.
 - Brokerage commission is paid by the property owner; tenants pay no commission. Leases: 1 month's rent for each year of the lease, charged again for each renewal year. Sales: typically 3–5%.
 - Office hours: Monday to Friday 8:30 AM to 5:30 PM; Saturday 9:00 AM to 1:00 PM.
