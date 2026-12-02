@@ -8,57 +8,57 @@
     "by_engine": {
       "claude": {
         "named": "0/10",
-        "own_site_cited": "0/10"
+        "own_site_cited": "0/10",
+        "recommended": "0/10"
       }
     },
     "by_type": {
       "alternatives": {
         "named": "0/4",
-        "own_site_cited": "0/4"
+        "own_site_cited": "0/4",
+        "recommended": "0/4"
       },
       "price": {
         "named": "0/3",
-        "own_site_cited": "0/3"
+        "own_site_cited": "0/3",
+        "recommended": "0/3"
       },
       "vs": {
         "named": "0/3",
-        "own_site_cited": "0/3"
+        "own_site_cited": "0/3",
+        "recommended": "0/3"
       }
     },
     "by_words": {
       "buyer": {
         "named": "0/3",
-        "own_site_cited": "0/3"
+        "own_site_cited": "0/3",
+        "recommended": "0/3"
       },
       "category": {
         "named": "0/7",
-        "own_site_cited": "0/7"
+        "own_site_cited": "0/7",
+        "recommended": "0/7"
       }
     },
     "times_named_per_brand": {
       "Colliers": 10,
+      "Cushman & Wakefield": 7,
       "Santos Knight Frank": 7,
       "Leechiu Property Consultants": 6,
       "CBRE": 5,
+      "OfficePro": 4,
       "JLL": 3,
-      "Lamudi": 3
+      "Lamudi": 3,
+      "KMC Savills": 1,
+      "Carousell": 1,
+      "Trovit": 1,
+      "Housal": 1
     },
     "top_cited_third_party_domains": [
       [
-        "cushmanwakefield.com",
-        5
-      ],
-      [
-        "officepro.ph",
-        4
-      ],
-      [
         "mb.com.ph",
         4
-      ],
-      [
-        "homes.trovit.ph",
-        3
       ],
       [
         "mktgdocs.cbre.com",
@@ -66,10 +66,6 @@
       ],
       [
         "bworldonline.com",
-        2
-      ],
-      [
-        "carousell.ph",
         2
       ],
       [
@@ -103,11 +99,71 @@
       [
         "insiderph.com",
         1
+      ],
+      [
+        "compstak.com",
+        1
+      ],
+      [
+        "g2.com",
+        1
+      ],
+      [
+        "innago.com",
+        1
+      ],
+      [
+        "latterly.org",
+        1
       ]
     ],
     "answers_naming_no_tracked_brand": [],
-    "recommended_names_matching_no_tracked_brand": {},
-    "recommended_lists_filled": "0/10",
+    "recommended_names_matching_no_tracked_brand": {
+      "Premier Realty": 1,
+      "LoopNet": 1,
+      "Crexi": 1,
+      "Brevitas": 1,
+      "Commercial Exchange": 1,
+      "Spacelist": 1,
+      "RealMassive": 1,
+      "TotalCommercial": 1,
+      "QuantumListing": 1,
+      "CompStak": 1,
+      "Move and Stay": 1
+    },
+    "recommended_lists_filled": "10/10",
+    "brand_recommended": "0/10",
+    "brand_mentioned_not_recommended": "0/10",
+    "brand_recommended_first": "0/10",
+    "brand_positions_when_recommended": [],
+    "share_of_voice": {
+      "Colliers": "15.9%",
+      "Santos Knight Frank": "11.4%",
+      "Leechiu Property Consultants": "11.4%",
+      "Cushman & Wakefield": "9.1%",
+      "OfficePro": "6.8%",
+      "JLL": "4.5%",
+      "Lamudi": "4.5%",
+      "CBRE": "4.5%",
+      "KMC Savills": "2.3%",
+      "Premier Realty": "2.3%",
+      "Carousell": "2.3%",
+      "Trovit": "2.3%",
+      "LoopNet": "2.3%",
+      "Crexi": "2.3%",
+      "Brevitas": "2.3%",
+      "Commercial Exchange": "2.3%",
+      "Spacelist": "2.3%",
+      "RealMassive": "2.3%",
+      "TotalCommercial": "2.3%",
+      "QuantumListing": "2.3%",
+      "CompStak": "2.3%",
+      "Move and Stay": "2.3%"
+    },
+    "recommended_no_vendor": [
+      "claude/p18",
+      "claude/p20"
+    ],
     "skipped_files": []
   },
   "answers": [
@@ -119,10 +175,13 @@
       "words": "category",
       "named_in_order": [
         "Colliers",
+        "Cushman & Wakefield",
         "JLL",
         "Santos Knight Frank",
+        "KMC Savills",
         "Leechiu Property Consultants",
-        "Lamudi"
+        "Lamudi",
+        "OfficePro"
       ],
       "brand_named": false,
       "brand_position_among_named": null,
@@ -152,8 +211,25 @@
       "searched": true,
       "mentions_skipped_as_other_product": [],
       "names_no_tracked_brand": false,
-      "recommended": null,
-      "label": null
+      "recommended": [
+        "Cushman & Wakefield",
+        "JLL",
+        "Santos Knight Frank",
+        "KMC Savills",
+        "Leechiu Property Consultants",
+        "Lamudi",
+        "OfficePro"
+      ],
+      "recommended_as_matched": [
+        "Cushman & Wakefield",
+        "JLL",
+        "Santos Knight Frank",
+        "KMC Savills",
+        "Leechiu Property Consultants",
+        "Lamudi",
+        "OfficePro"
+      ],
+      "label": "not_named"
     },
     {
       "engine": "claude",
@@ -165,7 +241,9 @@
         "JLL",
         "CBRE",
         "Santos Knight Frank",
+        "OfficePro",
         "Colliers",
+        "Cushman & Wakefield",
         "Leechiu Property Consultants"
       ],
       "brand_named": false,
@@ -194,8 +272,23 @@
       "searched": true,
       "mentions_skipped_as_other_product": [],
       "names_no_tracked_brand": false,
-      "recommended": null,
-      "label": null
+      "recommended": [
+        "Santos Knight Frank",
+        "OfficePro",
+        "Colliers",
+        "Cushman & Wakefield",
+        "Leechiu Property Consultants",
+        "Premier Realty"
+      ],
+      "recommended_as_matched": [
+        "Santos Knight Frank",
+        "OfficePro",
+        "Colliers",
+        "Cushman & Wakefield",
+        "Leechiu Property Consultants",
+        "Premier Realty"
+      ],
+      "label": "not_named"
     },
     {
       "engine": "claude",
@@ -205,8 +298,11 @@
       "words": "category",
       "named_in_order": [
         "Lamudi",
+        "Carousell",
+        "OfficePro",
         "Colliers",
-        "Santos Knight Frank"
+        "Santos Knight Frank",
+        "Trovit"
       ],
       "brand_named": false,
       "brand_position_among_named": null,
@@ -239,8 +335,39 @@
       "searched": true,
       "mentions_skipped_as_other_product": [],
       "names_no_tracked_brand": false,
-      "recommended": null,
-      "label": null
+      "recommended": [
+        "Carousell",
+        "OfficePro",
+        "Colliers",
+        "Santos Knight Frank",
+        "Trovit",
+        "LoopNet",
+        "Crexi",
+        "Brevitas",
+        "Commercial Exchange",
+        "Spacelist",
+        "RealMassive",
+        "TotalCommercial",
+        "QuantumListing",
+        "CompStak"
+      ],
+      "recommended_as_matched": [
+        "Carousell",
+        "OfficePro",
+        "Colliers",
+        "Santos Knight Frank",
+        "Trovit",
+        "LoopNet",
+        "Crexi",
+        "Brevitas",
+        "Commercial Exchange",
+        "Spacelist",
+        "RealMassive",
+        "TotalCommercial",
+        "QuantumListing",
+        "CompStak"
+      ],
+      "label": "not_named"
     },
     {
       "engine": "claude",
@@ -251,6 +378,7 @@
       "named_in_order": [
         "Santos Knight Frank",
         "CBRE",
+        "Cushman & Wakefield",
         "Colliers",
         "JLL",
         "Leechiu Property Consultants"
@@ -280,8 +408,21 @@
       "searched": true,
       "mentions_skipped_as_other_product": [],
       "names_no_tracked_brand": false,
-      "recommended": null,
-      "label": null
+      "recommended": [
+        "CBRE",
+        "Cushman & Wakefield",
+        "Colliers",
+        "JLL",
+        "Leechiu Property Consultants"
+      ],
+      "recommended_as_matched": [
+        "CBRE",
+        "Cushman & Wakefield",
+        "Colliers",
+        "JLL",
+        "Leechiu Property Consultants"
+      ],
+      "label": "not_named"
     },
     {
       "engine": "claude",
@@ -324,8 +465,15 @@
       "searched": true,
       "mentions_skipped_as_other_product": [],
       "names_no_tracked_brand": false,
-      "recommended": null,
-      "label": null
+      "recommended": [
+        "Colliers",
+        "Leechiu Property Consultants"
+      ],
+      "recommended_as_matched": [
+        "Colliers",
+        "Leechiu Property Consultants"
+      ],
+      "label": "not_named"
     },
     {
       "engine": "claude",
@@ -360,8 +508,15 @@
       "searched": true,
       "mentions_skipped_as_other_product": [],
       "names_no_tracked_brand": false,
-      "recommended": null,
-      "label": null
+      "recommended": [
+        "Santos Knight Frank",
+        "Colliers"
+      ],
+      "recommended_as_matched": [
+        "Santos Knight Frank",
+        "Colliers"
+      ],
+      "label": "not_named"
     },
     {
       "engine": "claude",
@@ -372,7 +527,8 @@
       "named_in_order": [
         "Lamudi",
         "Colliers",
-        "Santos Knight Frank"
+        "Santos Knight Frank",
+        "Cushman & Wakefield"
       ],
       "brand_named": false,
       "brand_position_among_named": null,
@@ -405,8 +561,21 @@
       "searched": true,
       "mentions_skipped_as_other_product": [],
       "names_no_tracked_brand": false,
-      "recommended": null,
-      "label": null
+      "recommended": [
+        "Lamudi",
+        "Colliers",
+        "Santos Knight Frank",
+        "Cushman & Wakefield",
+        "Move and Stay"
+      ],
+      "recommended_as_matched": [
+        "Lamudi",
+        "Colliers",
+        "Santos Knight Frank",
+        "Cushman & Wakefield",
+        "Move and Stay"
+      ],
+      "label": "not_named"
     },
     {
       "engine": "claude",
@@ -415,8 +584,10 @@
       "type": "price",
       "words": "category",
       "named_in_order": [
+        "Cushman & Wakefield",
         "CBRE",
         "Santos Knight Frank",
+        "OfficePro",
         "Colliers",
         "Leechiu Property Consultants"
       ],
@@ -447,8 +618,9 @@
       "searched": true,
       "mentions_skipped_as_other_product": [],
       "names_no_tracked_brand": false,
-      "recommended": null,
-      "label": null
+      "recommended": [],
+      "recommended_as_matched": [],
+      "label": "not_named"
     },
     {
       "engine": "claude",
@@ -457,7 +629,9 @@
       "type": "price",
       "words": "category",
       "named_in_order": [
+        "Housal",
         "Colliers",
+        "Cushman & Wakefield",
         "Leechiu Property Consultants",
         "CBRE"
       ],
@@ -491,8 +665,17 @@
       "searched": true,
       "mentions_skipped_as_other_product": [],
       "names_no_tracked_brand": false,
-      "recommended": null,
-      "label": null
+      "recommended": [
+        "Colliers",
+        "Leechiu Property Consultants",
+        "CBRE"
+      ],
+      "recommended_as_matched": [
+        "Colliers",
+        "Leechiu Property Consultants",
+        "CBRE"
+      ],
+      "label": "not_named"
     },
     {
       "engine": "claude",
@@ -501,7 +684,8 @@
       "type": "price",
       "words": "buyer",
       "named_in_order": [
-        "Colliers"
+        "Colliers",
+        "Cushman & Wakefield"
       ],
       "brand_named": false,
       "brand_position_among_named": null,
@@ -527,8 +711,9 @@
       "searched": true,
       "mentions_skipped_as_other_product": [],
       "names_no_tracked_brand": false,
-      "recommended": null,
-      "label": null
+      "recommended": [],
+      "recommended_as_matched": [],
+      "label": "not_named"
     }
   ]
 }

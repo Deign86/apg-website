@@ -8,49 +8,51 @@
     "by_engine": {
       "claude": {
         "named": "0/10",
-        "own_site_cited": "0/10"
+        "own_site_cited": "0/10",
+        "recommended": "0/10"
       }
     },
     "by_type": {
       "alternatives": {
         "named": "0/4",
-        "own_site_cited": "0/4"
+        "own_site_cited": "0/4",
+        "recommended": "0/4"
       },
       "price": {
         "named": "0/3",
-        "own_site_cited": "0/3"
+        "own_site_cited": "0/3",
+        "recommended": "0/3"
       },
       "vs": {
         "named": "0/3",
-        "own_site_cited": "0/3"
+        "own_site_cited": "0/3",
+        "recommended": "0/3"
       }
     },
     "by_words": {
       "buyer": {
         "named": "0/3",
-        "own_site_cited": "0/3"
+        "own_site_cited": "0/3",
+        "recommended": "0/3"
       },
       "category": {
         "named": "0/7",
-        "own_site_cited": "0/7"
+        "own_site_cited": "0/7",
+        "recommended": "0/7"
       }
     },
     "times_named_per_brand": {
       "Regus": 9,
       "The Executive Centre": 5,
+      "Office Hub": 4,
       "Servcorp": 3,
       "KMC Solutions": 3,
-      "Acceler8": 1
+      "Manila Office Space": 3,
+      "Acceler8": 1,
+      "LgoConnects": 1,
+      "Virspacio": 1
     },
     "top_cited_third_party_domains": [
-      [
-        "office-hub.com",
-        5
-      ],
-      [
-        "manilaofficespace.com",
-        4
-      ],
       [
         "workin.space",
         2
@@ -100,13 +102,37 @@
         1
       ],
       [
-        "lgoconnects.com",
+        "regus.com.ph",
         1
       ]
     ],
     "answers_naming_no_tracked_brand": [],
-    "recommended_names_matching_no_tracked_brand": {},
-    "recommended_lists_filled": "0/10",
+    "recommended_names_matching_no_tracked_brand": {
+      "Spaces": 2,
+      "YSPACES": 1,
+      "Workin": 1
+    },
+    "recommended_lists_filled": "10/10",
+    "brand_recommended": "0/10",
+    "brand_mentioned_not_recommended": "0/10",
+    "brand_recommended_first": "0/10",
+    "brand_positions_when_recommended": [],
+    "share_of_voice": {
+      "Regus": "26.1%",
+      "The Executive Centre": "13.0%",
+      "Manila Office Space": "13.0%",
+      "Spaces": "8.7%",
+      "KMC Solutions": "8.7%",
+      "Office Hub": "8.7%",
+      "YSPACES": "4.3%",
+      "Workin": "4.3%",
+      "Servcorp": "4.3%",
+      "LgoConnects": "4.3%",
+      "Virspacio": "4.3%"
+    },
+    "recommended_no_vendor": [
+      "claude/p19"
+    ],
     "skipped_files": []
   },
   "answers": [
@@ -144,8 +170,17 @@
       "searched": true,
       "mentions_skipped_as_other_product": [],
       "names_no_tracked_brand": false,
-      "recommended": null,
-      "label": null
+      "recommended": [
+        "The Executive Centre",
+        "YSPACES",
+        "Workin"
+      ],
+      "recommended_as_matched": [
+        "The Executive Centre",
+        "YSPACES",
+        "Workin"
+      ],
+      "label": "not_named"
     },
     {
       "engine": "claude",
@@ -155,7 +190,8 @@
       "words": "buyer",
       "named_in_order": [
         "Regus",
-        "KMC Solutions"
+        "KMC Solutions",
+        "Manila Office Space"
       ],
       "brand_named": false,
       "brand_position_among_named": null,
@@ -178,8 +214,15 @@
       "searched": true,
       "mentions_skipped_as_other_product": [],
       "names_no_tracked_brand": false,
-      "recommended": null,
-      "label": null
+      "recommended": [
+        "Regus",
+        "Manila Office Space"
+      ],
+      "recommended_as_matched": [
+        "Regus",
+        "Manila Office Space"
+      ],
+      "label": "not_named"
     },
     {
       "engine": "claude",
@@ -215,8 +258,17 @@
       "searched": true,
       "mentions_skipped_as_other_product": [],
       "names_no_tracked_brand": false,
-      "recommended": null,
-      "label": null
+      "recommended": [
+        "Regus",
+        "Spaces",
+        "The Executive Centre"
+      ],
+      "recommended_as_matched": [
+        "Regus",
+        "Spaces",
+        "The Executive Centre"
+      ],
+      "label": "not_named"
     },
     {
       "engine": "claude",
@@ -226,7 +278,8 @@
       "words": "buyer",
       "named_in_order": [
         "The Executive Centre",
-        "Regus"
+        "Regus",
+        "Office Hub"
       ],
       "brand_named": false,
       "brand_position_among_named": null,
@@ -248,8 +301,13 @@
       "searched": true,
       "mentions_skipped_as_other_product": [],
       "names_no_tracked_brand": false,
-      "recommended": null,
-      "label": null
+      "recommended": [
+        "Regus"
+      ],
+      "recommended_as_matched": [
+        "Regus"
+      ],
+      "label": "not_named"
     },
     {
       "engine": "claude",
@@ -297,8 +355,15 @@
       "searched": true,
       "mentions_skipped_as_other_product": [],
       "names_no_tracked_brand": false,
-      "recommended": null,
-      "label": null
+      "recommended": [
+        "Regus",
+        "KMC Solutions"
+      ],
+      "recommended_as_matched": [
+        "Regus",
+        "KMC Solutions"
+      ],
+      "label": "not_named"
     },
     {
       "engine": "claude",
@@ -308,7 +373,8 @@
       "words": "category",
       "named_in_order": [
         "Regus",
-        "Servcorp"
+        "Servcorp",
+        "Office Hub"
       ],
       "brand_named": false,
       "brand_position_among_named": null,
@@ -333,8 +399,15 @@
       "searched": true,
       "mentions_skipped_as_other_product": [],
       "names_no_tracked_brand": false,
-      "recommended": null,
-      "label": null
+      "recommended": [
+        "Regus",
+        "Servcorp"
+      ],
+      "recommended_as_matched": [
+        "Regus",
+        "Servcorp"
+      ],
+      "label": "not_named"
     },
     {
       "engine": "claude",
@@ -344,7 +417,9 @@
       "words": "category",
       "named_in_order": [
         "KMC Solutions",
-        "The Executive Centre"
+        "The Executive Centre",
+        "Office Hub",
+        "Manila Office Space"
       ],
       "brand_named": false,
       "brand_position_among_named": null,
@@ -368,8 +443,15 @@
       "searched": true,
       "mentions_skipped_as_other_product": [],
       "names_no_tracked_brand": false,
-      "recommended": null,
-      "label": null
+      "recommended": [
+        "The Executive Centre",
+        "KMC Solutions"
+      ],
+      "recommended_as_matched": [
+        "The Executive Centre",
+        "KMC Solutions"
+      ],
+      "label": "not_named"
     },
     {
       "engine": "claude",
@@ -378,6 +460,8 @@
       "type": "price",
       "words": "category",
       "named_in_order": [
+        "LgoConnects",
+        "Virspacio",
         "Regus"
       ],
       "brand_named": false,
@@ -403,8 +487,21 @@
       "searched": true,
       "mentions_skipped_as_other_product": [],
       "names_no_tracked_brand": false,
-      "recommended": null,
-      "label": null
+      "recommended": [
+        "LgoConnects",
+        "Office-hub",
+        "Virspacio",
+        "Manila Office Space",
+        "Regus"
+      ],
+      "recommended_as_matched": [
+        "LgoConnects",
+        "Office Hub",
+        "Virspacio",
+        "Manila Office Space",
+        "Regus"
+      ],
+      "label": "not_named"
     },
     {
       "engine": "claude",
@@ -440,8 +537,9 @@
       "searched": true,
       "mentions_skipped_as_other_product": [],
       "names_no_tracked_brand": false,
-      "recommended": null,
-      "label": null
+      "recommended": [],
+      "recommended_as_matched": [],
+      "label": "not_named"
     },
     {
       "engine": "claude",
@@ -450,6 +548,8 @@
       "type": "price",
       "words": "buyer",
       "named_in_order": [
+        "Manila Office Space",
+        "Office Hub",
         "Regus"
       ],
       "brand_named": false,
@@ -474,8 +574,17 @@
       "searched": true,
       "mentions_skipped_as_other_product": [],
       "names_no_tracked_brand": false,
-      "recommended": null,
-      "label": null
+      "recommended": [
+        "Manila Office Space",
+        "Office-hub",
+        "Spaces"
+      ],
+      "recommended_as_matched": [
+        "Manila Office Space",
+        "Office Hub",
+        "Spaces"
+      ],
+      "label": "not_named"
     }
   ]
 }

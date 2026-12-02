@@ -1,0 +1,543 @@
+{
+  "answers": {
+    "p01": {
+      "recommended": [
+        "Colliers",
+        "Santos Knight Frank",
+        "CBRE",
+        "Cushman & Wakefield",
+        "KMC Savills",
+        "OfficePro",
+        "Lamudi",
+        "Dot Property"
+      ],
+      "searched": true,
+      "lost_reason": "Not in the running",
+      "why": "Colliers: dedicated Ortigas Center and Pasig-Mandaluyong leasing pages with PEZA-ready listings"
+    },
+    "p02": {
+      "recommended": [
+        "Colliers",
+        "Cushman & Wakefield",
+        "Leechiu Property Consultants",
+        "JLL",
+        "CBRE",
+        "Santos Knight Frank"
+      ],
+      "searched": true,
+      "lost_reason": "Not in the running",
+      "why": "Colliers: dedicated multi-CBD office-leasing site, tenant-rep team, widely quoted research"
+    },
+    "p03": {
+      "recommended": [
+        "CBRE",
+        "Cushman & Wakefield",
+        "Colliers",
+        "Santos Knight Frank"
+      ],
+      "searched": true,
+      "lost_reason": "Not in the running",
+      "why": "CBRE: published quarterly industrial/logistics figures for Metro Manila and CALABA"
+    },
+    "p04": {
+      "recommended": [
+        "Regus",
+        "Spaces",
+        "Office-Hub",
+        "Colliers",
+        "Santos Knight Frank",
+        "CBRE"
+      ],
+      "searched": true,
+      "lost_reason": "Not in the running",
+      "why": "Split by route: Regus/Spaces for flex; Colliers first broker to email (Ortigas page plus named Ortigas contact)"
+    },
+    "p05": {
+      "recommended": [
+        "Lamudi",
+        "Housal",
+        "Trovit",
+        "Dot Property",
+        "Carousell",
+        "Colliers",
+        "Leechiu Property Consultants",
+        "Santos Knight Frank",
+        "Property Match"
+      ],
+      "searched": true,
+      "lost_reason": "Not in the running",
+      "why": "Lamudi: filterable Pasig office listings; portals-first answer"
+    },
+    "p06": {
+      "recommended": [
+        "Lamudi",
+        "Dot Property",
+        "Trovit",
+        "Colliers",
+        "Leechiu Property Consultants",
+        "Cushman & Wakefield",
+        "Santos Knight Frank"
+      ],
+      "searched": true,
+      "lost_reason": "Not in the running",
+      "why": "Lamudi: portal showing many C5-area warehouse listings at once"
+    },
+    "p07": {
+      "recommended": [
+        "OfficePro",
+        "Lamudi",
+        "Dot Property",
+        "Housal",
+        "Carousell",
+        "Colliers",
+        "Leechiu Property Consultants",
+        "Santos Knight Frank",
+        "KMC Savills",
+        "CBRE",
+        "Regus",
+        "Spaces"
+      ],
+      "searched": true,
+      "lost_reason": "Not in the running",
+      "why": "OfficePro: office-leasing site listing Pasig units from about 50 sqm"
+    },
+    "p08": {
+      "recommended": [
+        "Colliers",
+        "Santos Knight Frank",
+        "Cushman & Wakefield",
+        "CBRE",
+        "JLL",
+        "Leechiu Property Consultants"
+      ],
+      "searched": true,
+      "lost_reason": "Not in the running",
+      "why": "Colliers: most PEZA-specific research plus leasing site with PEZA-accredited space"
+    },
+    "p09": {
+      "recommended": [
+        "Colliers",
+        "Santos Knight Frank",
+        "CBRE",
+        "OfficePro"
+      ],
+      "searched": true,
+      "lost_reason": "Not in the running",
+      "why": "Colliers: dedicated Ortigas Center leasing page, PEZA listings suited to BPO tenants"
+    },
+    "p10": {
+      "recommended": [
+        "Santos Knight Frank",
+        "Colliers",
+        "Lamudi",
+        "Net Abalos",
+        "Top Realty Corporation",
+        "Robinsons Land",
+        "Ayala Land",
+        "SM",
+        "Dot Property",
+        "Homes and Land"
+      ],
+      "searched": true,
+      "lost_reason": "Not in the running",
+      "why": "Santos Knight Frank: live commercial lease listing in Mandaluyong"
+    },
+    "p11": {
+      "recommended": [
+        "Leechiu Property Consultants",
+        "Cushman & Wakefield",
+        "JLL",
+        "Santos Knight Frank",
+        "Ayala Land",
+        "Megaworld",
+        "Robinsons Land",
+        "Clutch"
+      ],
+      "searched": true,
+      "lost_reason": "Not in the running",
+      "why": "Leechiu: local specialist, strong H1 2025 leasing volume, IT-BPM focus"
+    },
+    "p12": {
+      "recommended": [
+        "OfficePro",
+        "Easy Property Match",
+        "Dot Property",
+        "Carousell",
+        "Lamudi",
+        "Santos Knight Frank",
+        "Colliers",
+        "Cushman & Wakefield",
+        "Leechiu Property Consultants",
+        "Ortigas & Company"
+      ],
+      "searched": true,
+      "lost_reason": "Not in the running",
+      "why": "OfficePro: per-building Ortigas pages, says it negotiates for tenants"
+    },
+    "p13": {
+      "recommended": [
+        "Colliers",
+        "Santos Knight Frank",
+        "Carousell",
+        "Homes and Land",
+        "Trovit",
+        "Clutch",
+        "LoopNet",
+        "Crexi",
+        "Brevitas",
+        "CommercialSearch",
+        "CompStak"
+      ],
+      "searched": true,
+      "lost_reason": "Not in the running",
+      "why": "Colliers: office-leasing site with RFO/PEZA space; brokers beat portals for prime inventory"
+    },
+    "p14": {
+      "recommended": [
+        "Colliers",
+        "CBRE",
+        "Cushman & Wakefield",
+        "JLL",
+        "Leechiu Property Consultants"
+      ],
+      "searched": true,
+      "lost_reason": "Not in the running",
+      "why": "Colliers: most industrial data published (H1 2026 warehouse rents)"
+    },
+    "p15": {
+      "recommended": [
+        "Colliers",
+        "Leechiu Property Consultants",
+        "Santos Knight Frank",
+        "JLL",
+        "CBRE"
+      ],
+      "searched": true,
+      "lost_reason": "Not in the running",
+      "why": "Split verdict: Colliers for multinationals (global network, tenant-rep team), Leechiu for local/Makati-BGC"
+    },
+    "p16": {
+      "recommended": [
+        "Colliers",
+        "Santos Knight Frank",
+        "Cushman & Wakefield",
+        "CBRE",
+        "Leechiu Property Consultants"
+      ],
+      "searched": true,
+      "lost_reason": "Not in the running",
+      "why": "Colliers: clearer public tenant-rep team, dedicated leasing site, active hiring"
+    },
+    "p17": {
+      "recommended": [
+        "Lamudi",
+        "Regus",
+        "Spaces"
+      ],
+      "searched": true,
+      "lost_reason": "Not in the running",
+      "why": "Lamudi: free price scouting, DIY for small units; no broker firm named"
+    },
+    "p18": {
+      "recommended": [
+        "KMC Savills",
+        "Leechiu Property Consultants",
+        "CBRE",
+        "Colliers"
+      ],
+      "searched": true,
+      "lost_reason": "Not in the running",
+      "why": "Savills: most recent Ortigas rent figure (Q2 2026); brokers named for current quotes"
+    },
+    "p19": {
+      "recommended": [
+        "Colliers",
+        "Leechiu Property Consultants",
+        "Cushman & Wakefield"
+      ],
+      "searched": true,
+      "lost_reason": "Not in the running",
+      "why": "Colliers: H1 2026 warehouse rent trend; firms pointed to for industrial reports"
+    },
+    "p20": {
+      "recommended": [],
+      "searched": true,
+      "lost_reason": "Open ground",
+      "why": "Open ground: commission-practice explainer, no firm recommended"
+    },
+    "p21": {
+      "recommended": [
+        "Lamudi",
+        "Dot Property",
+        "Carousell",
+        "Housal",
+        "OfficePro",
+        "Colliers",
+        "Santos Knight Frank",
+        "Leechiu Property Consultants",
+        "Ortigas Land"
+      ],
+      "searched": true,
+      "lost_reason": "Not in the running",
+      "why": "Lamudi: portal to compare Ortigas listings; Colliers: dedicated Ortigas leasing page"
+    },
+    "p22": {
+      "recommended": [],
+      "searched": true,
+      "lost_reason": "Open ground",
+      "why": "Open ground: legal/tax due-diligence checklist, no firm recommended"
+    },
+    "p23": {
+      "recommended": [],
+      "searched": true,
+      "lost_reason": "Open ground",
+      "why": "Open ground: advance/deposit norms explainer, no firm recommended"
+    },
+    "p24": {
+      "recommended": [
+        "Lamudi",
+        "Trovit",
+        "Dot Property",
+        "CBRE",
+        "Colliers",
+        "Cushman & Wakefield",
+        "Leechiu Property Consultants",
+        "Santos Knight Frank",
+        "KMC Savills"
+      ],
+      "searched": true,
+      "lost_reason": "Not in the running",
+      "why": "Lamudi: warehouse listings filterable by city; big brokers for larger space"
+    }
+  },
+  "answers-s2": {
+    "p11": {
+      "recommended": [
+        "Cushman & Wakefield",
+        "JLL",
+        "Santos Knight Frank",
+        "KMC Savills",
+        "Leechiu Property Consultants",
+        "Lamudi",
+        "OfficePro"
+      ],
+      "searched": true,
+      "lost_reason": "Not in the running",
+      "why": "Cushman & Wakefield: direct global competitor doing tenant and landlord office advisory"
+    },
+    "p12": {
+      "recommended": [
+        "Santos Knight Frank",
+        "OfficePro",
+        "Colliers",
+        "Cushman & Wakefield",
+        "Leechiu Property Consultants",
+        "Premier Realty"
+      ],
+      "searched": true,
+      "lost_reason": "Not in the running",
+      "why": "Santos Knight Frank: smaller than JLL/CBRE with many Ortigas listings"
+    },
+    "p13": {
+      "recommended": [
+        "Carousell",
+        "OfficePro",
+        "Colliers",
+        "Santos Knight Frank",
+        "Trovit",
+        "LoopNet",
+        "Crexi",
+        "Brevitas",
+        "Commercial Exchange",
+        "Spacelist",
+        "RealMassive",
+        "TotalCommercial",
+        "QuantumListing",
+        "CompStak"
+      ],
+      "searched": true,
+      "lost_reason": "Not in the running",
+      "why": "Carousell: large commercial marketplace with direct-owner listings"
+    },
+    "p14": {
+      "recommended": [
+        "CBRE",
+        "Cushman & Wakefield",
+        "Colliers",
+        "JLL",
+        "Leechiu Property Consultants"
+      ],
+      "searched": true,
+      "lost_reason": "Not in the running",
+      "why": "CBRE: industrial practice, quarterly Calabarzon data, tenant representation"
+    },
+    "p15": {
+      "recommended": [
+        "Colliers",
+        "Leechiu Property Consultants"
+      ],
+      "searched": true,
+      "lost_reason": "Not in the running",
+      "why": "Split verdict: Colliers for multinationals (global network, easy first contact), Leechiu for local firms"
+    },
+    "p16": {
+      "recommended": [
+        "Santos Knight Frank",
+        "Colliers"
+      ],
+      "searched": true,
+      "lost_reason": "Not in the running",
+      "why": "Tie, pitch both: Colliers has named tenant-rep team; SKF local depth"
+    },
+    "p17": {
+      "recommended": [
+        "Lamudi",
+        "Colliers",
+        "Santos Knight Frank",
+        "Cushman & Wakefield",
+        "Move and Stay"
+      ],
+      "searched": true,
+      "lost_reason": "Not in the running",
+      "why": "Lamudi: free market scouting before bringing in a broker"
+    },
+    "p18": {
+      "recommended": [],
+      "searched": true,
+      "lost_reason": "Open ground",
+      "why": "Open ground: rent-figure table from consultant reports, no firm recommended"
+    },
+    "p19": {
+      "recommended": [
+        "Colliers",
+        "Leechiu Property Consultants",
+        "CBRE"
+      ],
+      "searched": true,
+      "lost_reason": "Not in the running",
+      "why": "Listing-based rates; told to ask Colliers/Leechiu/CBRE directly for a citable benchmark"
+    },
+    "p20": {
+      "recommended": [],
+      "searched": true,
+      "lost_reason": "Open ground",
+      "why": "Open ground: commission explainer; Colliers/C&W only noted as offering tenant rep"
+    }
+  },
+  "answers-s3": {
+    "p11": {
+      "recommended": [
+        "Cushman & Wakefield",
+        "JLL",
+        "Santos Knight Frank",
+        "Leechiu Property Consultants"
+      ],
+      "searched": true,
+      "lost_reason": "Not in the running",
+      "why": "Cushman & Wakefield: closest like-for-like, 100+ Manila staff, new tenant-advisory leaders"
+    },
+    "p12": {
+      "recommended": [
+        "Santos Knight Frank",
+        "Leechiu Property Consultants",
+        "OfficePro",
+        "Colliers",
+        "Carousell",
+        "Dot Property",
+        "Ortigas & Company"
+      ],
+      "searched": true,
+      "lost_reason": "Not in the running",
+      "why": "Santos Knight Frank: smaller than JLL/CBRE with Ortigas listings"
+    },
+    "p13": {
+      "recommended": [
+        "Carousell",
+        "Trovit",
+        "Colliers",
+        "Santos Knight Frank",
+        "Leechiu Property Consultants",
+        "CBRE",
+        "JLL",
+        "LoopNet",
+        "Crexi",
+        "CommercialCafe",
+        "CommercialSearch",
+        "Reonomy",
+        "CompStak"
+      ],
+      "searched": true,
+      "lost_reason": "Not in the running",
+      "why": "Carousell: 1,000+ commercial rentals, closest portal to Lamudi"
+    },
+    "p14": {
+      "recommended": [
+        "Cushman & Wakefield",
+        "Colliers",
+        "CBRE",
+        "JLL",
+        "Kayoken Realty",
+        "Fareast Habitat & Settlements",
+        "ALogis",
+        "SM Offices",
+        "Lamudi",
+        "Dot Property",
+        "Carousell"
+      ],
+      "searched": true,
+      "lost_reason": "Not in the running",
+      "why": "Cushman & Wakefield: dedicated Logistics & Industrial team"
+    },
+    "p15": {
+      "recommended": [
+        "Colliers",
+        "Leechiu Property Consultants"
+      ],
+      "searched": true,
+      "lost_reason": "Not in the running",
+      "why": "Split verdict: Colliers global platform with online listings, Leechiu local specialist"
+    },
+    "p16": {
+      "recommended": [
+        "Santos Knight Frank",
+        "Colliers",
+        "Cushman & Wakefield"
+      ],
+      "searched": true,
+      "lost_reason": "Not in the running",
+      "why": "Tie, pitch both: Colliers dedicated tenant-rep team, SKF IT-BPM experience"
+    },
+    "p17": {
+      "recommended": [
+        "Lamudi",
+        "Colliers",
+        "Cushman & Wakefield",
+        "CBRE"
+      ],
+      "searched": true,
+      "lost_reason": "Not in the running",
+      "why": "Lamudi: large inventory with visible prices for small units; tenant-rep brokers for bigger leases"
+    },
+    "p18": {
+      "recommended": [],
+      "searched": true,
+      "lost_reason": "Open ground",
+      "why": "Open ground: rent figures from consultant reports, generic 'ask a local broker'"
+    },
+    "p19": {
+      "recommended": [
+        "Colliers",
+        "Leechiu Property Consultants"
+      ],
+      "searched": true,
+      "lost_reason": "Not in the running",
+      "why": "Listing-based rates; points to Colliers/Leechiu industrial reports for a bankable figure"
+    },
+    "p20": {
+      "recommended": [],
+      "searched": true,
+      "lost_reason": "Open ground",
+      "why": "Open ground: commission explainer, no firm recommended"
+    }
+  }
+}

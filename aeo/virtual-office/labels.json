@@ -1,0 +1,389 @@
+{
+ "answers": {
+  "p01": {
+   "recommended": [
+    "Regus",
+    "LgoConnects"
+   ],
+   "searched": true,
+   "lost_reason": "Not in the running",
+   "why": "Regus: most established Ortigas operator, big-name commercial building easier to defend with SEC/LGU"
+  },
+  "p02": {
+   "recommended": [
+    "The Executive Centre",
+    "Regus"
+   ],
+   "searched": true,
+   "lost_reason": "Not in the running",
+   "why": "The Executive Centre: published monthly prices (~PHP 3,150) and prestige Makati/BGC addresses"
+  },
+  "p03": {
+   "recommended": [
+    "Regus",
+    "Manila Office Space",
+    "Office-hub"
+   ],
+   "searched": true,
+   "lost_reason": "Not in the running",
+   "why": "Regus: most Pasig/Ortigas locations and established mail forwarding/scanning"
+  },
+  "p04": {
+   "recommended": [],
+   "searched": true,
+   "lost_reason": "Open ground",
+   "why": "recommends registering with home address at DTI Barangay scope; lists Regus/Emerhub/Manila Office Space without a verdict"
+  },
+  "p05": {
+   "recommended": [],
+   "searched": true,
+   "lost_reason": "Open ground",
+   "why": "explains virtual office vs coworking vs serviced office and what makes an address legit; bare provider list (Regus, Emerhub, Workin, YSPACES)"
+  },
+  "p06": {
+   "recommended": [],
+   "searched": true,
+   "lost_reason": "Open ground",
+   "why": "explains SEC principal-office address rules for a condo, points to SEC/lawyer"
+  },
+  "p07": {
+   "recommended": [],
+   "searched": true,
+   "lost_reason": "Open ground",
+   "why": "recommends using home address for BIR/RDO; virtual office guidance conflicting, ask RDO"
+  },
+  "p08": {
+   "recommended": [],
+   "searched": true,
+   "lost_reason": "Open ground",
+   "why": "explains address options for foreign company (VO, serviced, lease) and SEC checks; providers listed without verdict"
+  },
+  "p09": {
+   "recommended": [
+    "Manila Office Space",
+    "Greatwork",
+    "Regus"
+   ],
+   "searched": true,
+   "lost_reason": "Not in the running",
+   "why": "Manila Office Space (Rockwell BC Tower 3): lowest listed Ortigas price, PHP 2,500 Starter"
+  },
+  "p10": {
+   "recommended": [
+    "Regus",
+    "Manila Office Space"
+   ],
+   "searched": true,
+   "lost_reason": "Not in the running",
+   "why": "Regus: Ortigas VO from ~PHP 3,850 plus pay-per-use meeting rooms in same center"
+  },
+  "p11": {
+   "recommended": [
+    "The Executive Centre",
+    "Servcorp",
+    "Manila Office Space",
+    "LgoConnects"
+   ],
+   "searched": true,
+   "lost_reason": "Not in the running",
+   "why": "The Executive Centre: published prices, no deposit/long contract, closest premium Regus peer"
+  },
+  "p12": {
+   "recommended": [
+    "Manila Office Space",
+    "Alliance Virtual Offices",
+    "Davinci Virtual",
+    "iPostal1",
+    "Anytime Mailbox"
+   ],
+   "searched": true,
+   "lost_reason": "Not in the running",
+   "why": "Manila Office Space: broker listing KMC and other buildings side by side for cheaper quotes"
+  },
+  "p13": {
+   "recommended": [
+    "Regus",
+    "The Executive Centre",
+    "Spaces"
+   ],
+   "searched": true,
+   "lost_reason": "Not in the running",
+   "why": "Regus: biggest network, month-to-month terms, low Makati prices"
+  },
+  "p14": {
+   "recommended": [
+    "Regus"
+   ],
+   "searched": true,
+   "lost_reason": "Not in the running",
+   "why": "Regus: listed VO from ~PHP 1,290/month, cheaper than TEC's ~PHP 3,500"
+  },
+  "p15": {
+   "recommended": [
+    "KMC Solutions",
+    "Regus"
+   ],
+   "searched": true,
+   "lost_reason": "Not in the running",
+   "why": "KMC Solutions: explicitly markets SEC/BIR registration acceptance; Regus hedges"
+  },
+  "p16": {
+   "recommended": [
+    "Regus",
+    "Servcorp"
+   ],
+   "searched": true,
+   "lost_reason": "Not in the running",
+   "why": "Regus: only one of the two with an Ortigas location, published ~PHP 3,850-4,540"
+  },
+  "p17": {
+   "recommended": [
+    "KMC Solutions",
+    "The Executive Centre",
+    "Regus"
+   ],
+   "searched": true,
+   "lost_reason": "Not in the running",
+   "why": "KMC Solutions: cheapest entry tier (PHP 2,500) and more locations"
+  },
+  "p18": {
+   "recommended": [
+    "LgoConnects",
+    "Office-hub",
+    "Virspacio",
+    "Manila Office Space",
+    "Regus"
+   ],
+   "searched": true,
+   "lost_reason": "Not in the running",
+   "why": "LgoConnects: lowest Ortigas price found, ~PHP 1,499/month"
+  },
+  "p19": {
+   "recommended": [],
+   "searched": true,
+   "lost_reason": "Open ground",
+   "why": "price-range explainer from aggregator (Workin) and Regus pages; no provider pick"
+  },
+  "p20": {
+   "recommended": [
+    "LgoConnects",
+    "Virspacio",
+    "Office-hub"
+   ],
+   "searched": true,
+   "lost_reason": "Not in the running",
+   "why": "LgoConnects: cheapest found, from PHP 999 in Ortigas Center"
+  },
+  "p21": {
+   "recommended": [],
+   "searched": true,
+   "lost_reason": "Open ground",
+   "why": "explains SEC eSPARC registration steps and address options, points to SEC"
+  },
+  "p22": {
+   "recommended": [],
+   "searched": true,
+   "lost_reason": "Open ground",
+   "why": "lists documents to request from a VO for BIR, advises checking with RDO"
+  },
+  "p23": {
+   "recommended": [],
+   "searched": true,
+   "lost_reason": "Open ground",
+   "why": "explains no BIR rule on VO for Form 2303, RDO decides; points to RDO"
+  },
+  "p24": {
+   "recommended": [],
+   "searched": true,
+   "lost_reason": "Open ground",
+   "why": "explains Pasig mayor's permit steps, points to Pasig BPLO; Regus/Spaces only as vendor claims"
+  }
+ },
+ "answers-s2": {
+  "p11": {
+   "recommended": [
+    "The Executive Centre",
+    "YSPACES",
+    "Workin"
+   ],
+   "searched": true,
+   "lost_reason": "Not in the running",
+   "why": "The Executive Centre: premium Makati operator with published ~PHP 3,500 price"
+  },
+  "p12": {
+   "recommended": [
+    "Regus",
+    "Manila Office Space"
+   ],
+   "searched": true,
+   "lost_reason": "Not in the running",
+   "why": "Regus: lower entry price (~PHP 43/day, ~PHP 1,300/month) than KMC tiers"
+  },
+  "p13": {
+   "recommended": [
+    "Regus",
+    "Spaces",
+    "The Executive Centre",
+    "Manila Office Space",
+    "Office-hub"
+   ],
+   "searched": true,
+   "lost_reason": "Not in the running",
+   "why": "Regus: largest network, low per-day entry price"
+  },
+  "p14": {
+   "recommended": [
+    "Regus"
+   ],
+   "searched": true,
+   "lost_reason": "Not in the running",
+   "why": "Regus: closest cheaper option, Makati VO from ~PHP 2,290"
+  },
+  "p15": {
+   "recommended": [
+    "KMC Solutions"
+   ],
+   "searched": true,
+   "lost_reason": "Not in the running",
+   "why": "KMC Solutions: only one explicitly marketing SEC-compliant registration addresses (hedged)"
+  },
+  "p16": {
+   "recommended": [
+    "Regus",
+    "Servcorp"
+   ],
+   "searched": true,
+   "lost_reason": "Not in the running",
+   "why": "Regus: has an Ortigas Center location, published ~PHP 3,850"
+  },
+  "p17": {
+   "recommended": [
+    "The Executive Centre",
+    "KMC Solutions"
+   ],
+   "searched": true,
+   "lost_reason": "Not in the running",
+   "why": "The Executive Centre: prestige Ayala Triangle address for client-facing firms"
+  },
+  "p18": {
+   "recommended": [
+    "LgoConnects",
+    "Office-hub",
+    "Virspacio",
+    "Manila Office Space",
+    "Regus"
+   ],
+   "searched": true,
+   "lost_reason": "Not in the running",
+   "why": "LgoConnects: lowest Ortigas price found, ~PHP 1,499/month"
+  },
+  "p19": {
+   "recommended": [],
+   "searched": true,
+   "lost_reason": "Open ground",
+   "why": "price-range explainer (Workin, TEC, Regus figures); no provider pick"
+  },
+  "p20": {
+   "recommended": [
+    "Manila Office Space"
+   ],
+   "searched": true,
+   "lost_reason": "Not in the running",
+   "why": "Manila Office Space: only option clearly under PHP 3,000 (Rockwell BC Starter PHP 2,500)"
+  }
+ },
+ "answers-s3": {
+  "p11": {
+   "recommended": [
+    "The Executive Centre",
+    "YSPACES",
+    "Workin"
+   ],
+   "searched": true,
+   "lost_reason": "Not in the running",
+   "why": "The Executive Centre: premium operator, closest like-for-like Regus competitor"
+  },
+  "p12": {
+   "recommended": [
+    "Regus",
+    "Manila Office Space"
+   ],
+   "searched": true,
+   "lost_reason": "Not in the running",
+   "why": "Regus: cheapest found, ~PHP 43/day (~PHP 1,300/month)"
+  },
+  "p13": {
+   "recommended": [
+    "Regus",
+    "Spaces",
+    "The Executive Centre"
+   ],
+   "searched": true,
+   "lost_reason": "Not in the running",
+   "why": "Regus: largest network with published basic plans from ~PHP 1,970"
+  },
+  "p14": {
+   "recommended": [
+    "Regus"
+   ],
+   "searched": true,
+   "lost_reason": "Not in the running",
+   "why": "Regus: cheaper mail/address plans than TEC, Makati from ~PHP 2,290"
+  },
+  "p15": {
+   "recommended": [
+    "Regus",
+    "KMC Solutions"
+   ],
+   "searched": true,
+   "lost_reason": "Not in the running",
+   "why": "Regus: many PH locations, low per-day price; says either works if address confirmed"
+  },
+  "p16": {
+   "recommended": [
+    "Regus",
+    "Servcorp"
+   ],
+   "searched": true,
+   "lost_reason": "Not in the running",
+   "why": "Regus: only realistic Ortigas option, published ~PHP 3,850"
+  },
+  "p17": {
+   "recommended": [
+    "The Executive Centre",
+    "KMC Solutions"
+   ],
+   "searched": true,
+   "lost_reason": "Not in the running",
+   "why": "The Executive Centre: Grade-A Ayala Triangle address plus first month free"
+  },
+  "p18": {
+   "recommended": [
+    "LgoConnects",
+    "Office-hub",
+    "Virspacio",
+    "Manila Office Space",
+    "Regus"
+   ],
+   "searched": true,
+   "lost_reason": "Not in the running",
+   "why": "LgoConnects: lowest advertised Ortigas price, from PHP 999"
+  },
+  "p19": {
+   "recommended": [],
+   "searched": true,
+   "lost_reason": "Open ground",
+   "why": "Regus-only price explainer; no provider pick"
+  },
+  "p20": {
+   "recommended": [
+    "Manila Office Space",
+    "Office-hub",
+    "Spaces"
+   ],
+   "searched": true,
+   "lost_reason": "Not in the running",
+   "why": "Manila Office Space: Rockwell BC Starter PHP 2,500, best fit for budget"
+  }
+ }
+}
