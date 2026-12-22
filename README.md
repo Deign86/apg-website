@@ -1,97 +1,48 @@
 <p align="center">
-  <img src=".github/assets/logo.png" alt="Alpha Premier Group" width="120" height="120" />
+  <img src=".github/assets/logo.png" width="112" alt="Alpha Premier Group logo" />
 </p>
 
-<h1 align="center">Alpha Premier Group</h1>
+<h1 align="center">Alpha Premier Group Website</h1>
 
 <p align="center">
-  <strong>The Enterprise Conglomerate Web Portal & Digital Ecosystem.</strong><br/>
-  A high-performance Single Page Application across 7 diversified subsidiaries in real estate, construction, logistics, and venture incubation.<br/>
-  Modern Vite 7 + React 18 frontend with Native PHP 8+ PDO backend on Hostinger Web Hosting.
-</p>
-
-<p align="center">
-  <a href="https://github.com/Deign86/apg-website/releases">
-    <img src="https://img.shields.io/badge/version-2.0.0-D4AF37?style=flat" alt="Version" />
-  </a>
-  <a href="https://react.dev">
-    <img src="https://img.shields.io/badge/React-18.3.1-61DAFB?style=flat&logo=react&logoColor=black" alt="React" />
-  </a>
-  <a href="https://vitejs.dev">
-    <img src="https://img.shields.io/badge/Vite-7.3.6-646CFF?style=flat&logo=vite" alt="Vite" />
-  </a>
-  <a href="https://tailwindcss.com">
-    <img src="https://img.shields.io/badge/Tailwind_CSS-v4.1-38B2AC?style=flat&logo=tailwind-css" alt="Tailwind" />
-  </a>
-  <a href="https://www.php.net">
-    <img src="https://img.shields.io/badge/PHP-8.2+-777BB4?style=flat&logo=php&logoColor=white" alt="PHP" />
-  </a>
-  <a href="https://www.mysql.com">
-    <img src="https://img.shields.io/badge/MySQL-8.0+-4479A1?style=flat&logo=mysql&logoColor=white" alt="MySQL" />
-  </a>
-  <a href="LICENSE">
-    <img src="https://img.shields.io/badge/license-Proprietary-red?style=flat" alt="License" />
-  </a>
+  <strong>The public website of Alpha Premier Group of Companies.</strong><br />
+  Seven subsidiaries, property listings, careers and live chat, with an admin portal behind them.
 </p>
 
 <p align="center">
-  <a href="#what-is-alpha-premier-group">About</a> •
-  <a href="#subsidiaries">Subsidiaries</a> •
-  <a href="#features">Features</a> •
-  <a href="#architecture">Architecture</a> •
-  <a href="#api-reference">API</a> •
-  <a href="#tech-stack">Tech Stack</a> •
-  <a href="#getting-started">Getting Started</a> •
-  <a href="#production-deployment">Deployment</a>
-</p>
-
-<br/>
-
-<p align="center">
-  <img src=".github/assets/screenshot-home.png" alt="Alpha Premier Group Portal Homepage" width="850" />
+  <img src="https://img.shields.io/badge/version-2.0.0-C6A254?style=flat-square&labelColor=151613" alt="version 2.0.0" />
+  <img src="https://img.shields.io/badge/React-18-C6A254?style=flat-square&labelColor=151613" alt="React 18" />
+  <img src="https://img.shields.io/badge/Vite-7-C6A254?style=flat-square&labelColor=151613" alt="Vite 7" />
+  <img src="https://img.shields.io/badge/Tailwind%20CSS-4-C6A254?style=flat-square&labelColor=151613" alt="Tailwind CSS 4" />
+  <img src="https://img.shields.io/badge/PHP-8.1+-C6A254?style=flat-square&labelColor=151613" alt="PHP 8.1+" />
+  <img src="https://img.shields.io/badge/store-MySQL-C6A254?style=flat-square&labelColor=151613" alt="store MySQL" />
+  <img src="https://img.shields.io/badge/license-Proprietary-C6A254?style=flat-square&labelColor=151613" alt="license Proprietary" />
 </p>
 
 <p align="center">
-  <em>Enterprise conglomerate portal featuring interactive 3D luxury aesthetic, dynamic subsidiary showcases, and instant visitor triage.</em>
-</p>
-
-<br/>
-
-<p align="center">
-  <img src=".github/assets/screenshot-enterprises.png" alt="Enterprises & Subsidiaries Grid" width="850" />
-</p>
-
-<p align="center">
-  <em>Consolidated multi-enterprise grid connecting 7 autonomous Philippine business operations under a unified identity.</em>
-</p>
-
-<br/>
-
-<p align="center">
-  <img src=".github/assets/screenshot-realty.png" alt="Alpha Premier Realty Showcase" width="850" />
+  <a href="#overview">Overview</a> ·
+  <a href="#subsidiaries">Subsidiaries</a> ·
+  <a href="#features">Features</a> ·
+  <a href="#api-reference">API</a> ·
+  <a href="#tech-stack">Tech stack</a> ·
+  <a href="#install-and-run">Run it</a> ·
+  <a href="#deployment">Deployment</a> ·
+  <a href="#the-apg-systems">APG systems</a>
 </p>
 
 <p align="center">
-  <em>Commercial real estate brokerage showcase with property inventory filters, virtual tours, and direct lead acquisition.</em>
-</p>
-
-<br/>
-
-<p align="center">
-  <img src=".github/assets/screenshot-admin.png" alt="Admin Authentication & Portal" width="850" />
+  <img src="docs/screenshots/home.png" width="800" alt="Alpha Premier Group website home page" />
 </p>
 
 <p align="center">
-  <em>Secure administrative command shell for talent ATS pipeline, live concierge, listing management, and site settings.</em>
+  <em>The home page. Every screenshot was taken from a copy of the site running locally.</em>
 </p>
-
-<br/>
 
 ---
 
-## What is Alpha Premier Group?
+## Overview
 
-**Alpha Premier Group (APG)** is the official web portal for **Alpha Premier Group of Companies OPC**, a diversified Philippine conglomerate. The platform unifies seven autonomous business units—ranging from commercial real estate and civil construction to customs freight forwarding and venture incubation—into a single, high-performance web experience.
+**Alpha Premier Group (APG)** is the official web portal for **Alpha Premier Group of Companies OPC**, a diversified Philippine conglomerate. It brings the seven subsidiaries, from real estate and construction to cleaning, creative and outsourcing services, into one website.
 
 Rather than maintaining fragmented, disconnected microsites, APG provides a cohesive luxury brand presence backed by a unified administrative engine and direct SMTP dispatch.
 
@@ -105,57 +56,62 @@ Rather than maintaining fragmented, disconnected microsites, APG provides a cohe
 - **Turnkey hosting compatibility** — Built for Apache `.htaccess` SPA routing on Hostinger Web Hosting
 - **Legacy preservation** — Preserved legacy assets and archives accessible at `/legacy`
 
----
-
 ## Subsidiaries
 
 The platform houses interactive showcases and dedicated portals for all 7 subsidiary enterprises:
 
-| Subsidiary | Route | Industry | Core Capabilities |
-|---|---|---|---|
-| **Alpha Premier Realty** | `/subsidiaries/realty` | Real Estate Brokerage | Commercial sales, leasing, property acquisition, asset portfolios |
-| **Alpha Premier Construction** | `/subsidiaries/construction` | General Contracting | Civil engineering, commercial fit-outs, interior design, renovations |
-| **Swift Clear** | `/subsidiaries/swiftclear` | Logistics & Customs | Customs brokerage, international freight forwarding, cargo clearing |
-| **Dynamic Tree** | `/subsidiaries/dynamic-tree` | Business Incubation | Corporate advisory, digital transformation, creative consulting |
-| **Luxe Prime** | `/subsidiaries/luxe-prime` | Luxury Property | High-end estates, executive penthouses, VIP concierge investments |
-| **Alta Venture** | `/subsidiaries/alta-venture` | Private Equity & Capital | Venture incubation, startup capital, financial engineering, M&A |
-| **88 Prime** | `/subsidiaries/88prime` | Supply Chain & Trade | Warehousing, commercial distribution, fleet delivery, logistics |
+| Subsidiary | Route | What it does |
+|---|---|---|
+| **Alpha Premier Realty** | `/subsidiaries/realty` | Property sales, leasing and brokerage |
+| **Swift Clear** | `/subsidiaries/swiftclear` | Cleaning, disinfection and pest control |
+| **Dynamic Tree Multimedia Services** | `/subsidiaries/dynamic-tree` | Creative agency and talent casting |
+| **Luxe Prime Realty** | `/subsidiaries/luxe-prime` | Luxury property |
+| **Alta Venture Outsource** | `/subsidiaries/alta-venture` | Outsourcing and business support |
+| **Alpha Premier Construction** | `/subsidiaries/construction` | Design, fit-out and construction |
+| **88 Prime** | `/subsidiaries/88prime` | Office essentials and consumer goods trading |
 
----
+<p align="center">
+  <img src="docs/screenshots/enterprises.png" width="800" alt="The Enterprises page, showing Alpha Premier Realty" />
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/virtual-office.png" width="800" alt="The Virtual Office page" />
+</p>
 
 ## Features
 
-### Consolidated Conglomerate Portal
+### Consolidated conglomerate portal
 
-- **3D Interactive Visuals** — GLTF/GLB 3D globe rendering via Three.js with hardware-accelerated animations
 - **Gold Luxury Theme** — Custom Tailwind v4 styling with luxury gradients, animated borders, and dark glassmorphism
 - **Responsive Navigation** — Dynamic desktop and mobile navigation headers with instant subsidiary routing
 
-### Live Concierge & Chat Triage
+### Live concierge and chat triage
 
 - **Two-Way Realtime Triage** — Public visitor chat widget with automated FAQ intent recognition
 - **Live Agent Claiming** — Administrative dashboard allowing agents to claim sessions, reply, and resolve inquiries
 - **SMTP Escalation Notification** — Automatically alerts on-duty staff when a visitor requests a human concierge
 
-### Talent Applicant Tracking System (ATS)
+### Applicant tracking (ATS)
 
 - **Job Vacancy Board** — Public career postings categorized by subsidiary, department, and work setup
 - **Secure Resume Streaming** — Multipart file upload with strict MIME validation and protected storage
 - **Administrative Pipeline** — Review candidates, advance application stages, and record internal recruiter notes
 
-### Commercial Real Estate & Inventory Engine
+### Commercial real estate and inventory engine
+
+<p align="center">
+  <img src="docs/screenshots/realty.png" width="800" alt="The Alpha Premier Realty home page" />
+</p>
 
 - **Property Catalog** — Commercial offices, condominiums, warehouses, and industrial spaces
 - **Interactive Filtering** — Filter by subsidiary, transaction type (lease/sale), price range, and city
 - **Admin CRUD & Image Uploader** — Complete listing lifecycle management with multi-image gallery support
 
-### Direct SMTP Socket Dispatcher
+### Direct SMTP mail
 
 - **Zero Heavy Dependencies** — Lightweight, native socket-level SMTP client (`api/lib/Mailer.php`)
 - **Direct SSL/TLS Handshake** — Connects directly to Titan Email / Hostinger mail servers on port 465
 - **Dual Notification Routing** — Inquiries generate an instant confirmation to the lead and a branded alert to the executive inbox
-
----
 
 ## Architecture
 
@@ -186,13 +142,11 @@ The platform houses interactive showcases and dedicated portals for all 7 subsid
                                                  └─────────────────────────┘
 ```
 
----
-
-## API Reference
+## API reference
 
 The backend exposes a JSON REST API under `/api/` with unified CORS handling, status codes, and input sanitization.
 
-### Public Endpoints
+### Public endpoints
 
 ```bash
 # Ingest visitor message or trigger FAQ intent
@@ -212,7 +166,11 @@ curl "http://localhost:8000/api/listings.php"
 curl "http://localhost:8000/api/blogs.php?limit=6"
 ```
 
-### Admin Endpoints (`/api/admin/`)
+### Admin endpoints (`/api/admin/`)
+
+<p align="center">
+  <img src="docs/screenshots/admin.png" width="800" alt="The admin portal sign-in page" />
+</p>
 
 Admin endpoints require authenticated session cookies (`$_SESSION['admin_logged_in']`):
 
@@ -229,9 +187,7 @@ curl http://localhost:8000/api/admin/chat.php?action=list_active
 curl http://localhost:8000/api/admin/applicants.php
 ```
 
----
-
-## Tech Stack
+## Tech stack
 
 | Layer | Technology | Purpose |
 |---|---|---|
@@ -248,9 +204,7 @@ curl http://localhost:8000/api/admin/applicants.php
 | **Web Server** | Apache (`.htaccess`) | Production SPA route rewrites and security header enforcement |
 | **Deployment Target**| Hostinger Web Hosting | Shared and cloud hosting compatibility via `public_html` |
 
----
-
-## Getting Started
+## Install and run
 
 ### Prerequisites
 
@@ -258,7 +212,7 @@ curl http://localhost:8000/api/admin/applicants.php
 - **PHP:** `>= 8.1` with `pdo`, `pdo_mysql`, `mbstring`, `openssl` enabled
 - **MySQL:** Local MySQL server or remote database instance
 
-### Quick Start
+### Quick start
 
 ```bash
 # 1. Clone the repository
@@ -278,7 +232,7 @@ php api/setup.php
 npm run dev
 ```
 
-Visit `http://localhost:5173` to browse the portal.
+Visit `http://localhost:3000` to browse the portal.
 
 To run the PHP API locally in parallel:
 
@@ -286,9 +240,7 @@ To run the PHP API locally in parallel:
 php -S localhost:8000 -t .
 ```
 
----
-
-## Repository Structure
+## Repository layout
 
 ```
 ├── .github/
@@ -321,9 +273,7 @@ php -S localhost:8000 -t .
 └── vite.config.js             # Vite configuration with Tailwind CSS v4
 ```
 
----
-
-## Production Deployment
+## Deployment
 
 Full runbook: **[DEPLOY.md](./DEPLOY.md)**.
 
@@ -372,9 +322,7 @@ and overwrites all existing site contents. It also cannot create databases or ru
 This project deploys by making the server pull a GitHub release through Hostinger's REST API
 (cron job + file content + cache clear). See DEPLOY.md "Current production route".
 
----
-
-## Verification & Quality Gates
+## Development
 
 Run the verification pipeline to ensure zero errors before deploying:
 
@@ -392,15 +340,25 @@ php -l api/inquire.php
 php -l api/setup.php
 ```
 
----
-
-## License & Proprietary Rights
+## License
 
 All rights reserved. © 2026 **Alpha Premier Group of Companies OPC**.  
 Unpublished proprietary software. Unauthorized copying, distribution, or reproduction is strictly prohibited.
 
+## The APG systems
+
+| System | What it is for |
+| --- | --- |
+| [Keystone](https://github.com/Deign86/apg-keystone) | The admin app: vouchers, funds, billing, directory and payroll |
+| [Alpha Premier Attendance](https://github.com/Deign86/alpha-premier-attendance) | The front desk RFID kiosk, live attendance and intern payroll |
+| [Alpha Premier Branding Studio](https://github.com/Deign86/Alpha_Branding) | Puts the Alpha Premier frame on property photos and videos |
+| [APG Onboard, Certify and Daily Progress](https://github.com/Deign86/apg-onboarding-system) | Intern records, certificates and the daily work log |
+| [Alpha Premier ID Maker](https://github.com/Deign86/apg-id-creator) | Makes and prints the employee and intern ID cards |
+| **Alpha Premier Group website** | The public website, listings, careers and its admin portal |
+
 ---
 
 <p align="center">
-  <a href="https://alphapremiergroup.com">alphapremiergroup.com</a>
+  <strong>Alpha Premier Group of Companies</strong><br />
+  <a href="https://github.com/Deign86/apg-website">Deign86/apg-website</a>
 </p>
