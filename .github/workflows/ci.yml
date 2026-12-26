@@ -84,6 +84,10 @@ jobs:
           APG_TEST_OFFLINE: '1'
         run: npm run test:e2e
 
+      - name: Show the test servers' errors
+        if: failure()
+        run: grep -hvE 'Accepted$|Closing$|\[(200|201|204|302|304)\]:|Closed without' test-results/php-*.log | tail -n 100 || true
+
       - name: Keep the report of a failed browser run
         if: failure()
         uses: actions/upload-artifact@v4

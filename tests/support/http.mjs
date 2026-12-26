@@ -149,15 +149,18 @@ export async function waitForMail(predicate, { since = 0, timeout = 15000 } = {}
   if (!mailEnabled) throw new Error('MAIL_SINK_DIR is not set');
   const deadline = Date.now() + timeout;
   const seen = new Set();
+  let arrived;
   while (Date.now() < deadline) {
+    arrived = [];
     for (const name of fs.readdirSync(MAIL_SINK_DIR)) {
       if (!name.endsWith('.eml') || seen.has(name)) continue;
       const file = path.join(MAIL_SINK_DIR, name);
       if (fs.statSync(file).mtimeMs < since - 1000) { seen.add(name); continue; }
       const mail = parseMail(fs.readFileSync(file, 'utf8'));
       if (predicate(mail)) return mail;
+      arrived.push(`${mail.to}: ${mail.subject}`);
     }
     await new Promise((r) => setTimeout(r, 250));
   }
-  throw new Error('No matching email arrived in the sink');
+  throw new Error(`No matching email arrived in the sink. Arrived in that time: ${arrived.join(' | ') || 'none'}`);
 }
