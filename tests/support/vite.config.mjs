@@ -4,8 +4,14 @@
 //  - `vite build` + `vite preview` (PORTS.vite): the production bundle most specs run against
 //  - `vite` dev server (PORTS.viteDev): the dev-only checks (module proxying, unbundled imports)
 import { defineConfig } from 'vite';
-import base from '../../vite.config.js';
+import projectConfig from '../../vite.config.js';
 import { PORTS } from './env.mjs';
+
+// vite.config.js is a function of the mode. Mode "test" for the dev server too: Vite then
+// leaves .env.development out.
+// A DEV_LIVE_SITE in .env.local would show live data in the tests; an empty one in the environment wins over it.
+process.env.DEV_LIVE_SITE = '';
+const base = projectConfig({ mode: 'test', command: 'serve' });
 
 const proxy = Object.fromEntries(
   Object.entries(base.server?.proxy ?? {}).map(([pattern, rule]) => [

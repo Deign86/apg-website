@@ -3,8 +3,10 @@
 //      + seeded admin accounts; its migrate output is kept in test-results/migrate.log
 //   2. PHP built-in servers on that DB: PORTS.php with APG_TEST_MODE=1 (rate limits lifted) and
 //      PORTS.phpStrict with production limits; each gets its own temp dir (rate-limit buckets, sessions)
-//   3. the SMTP sink (when MAIL_SINK_DIR is set) and, for the browser suite, a production build served
-//      by `vite preview` (PORTS.vite) plus a Vite dev server (PORTS.viteDev), both proxying /api to PORTS.php
+//   3. for the browser suite, a production build served by `vite preview` (PORTS.vite) plus a Vite dev
+//      server (PORTS.viteDev), both proxying /api to PORTS.php
+// Mail never leaves the machine: PHP's mail() hands it to sendmail.mjs (kept in MAIL_SINK_DIR, or dropped).
+// Without a Drive feed of the developer's own, the QA listings (qa-listings.json) stand in for the run.
 // Never touches the developer's servers (:5173 / :8000) or their database.
 import { spawn, spawnSync } from 'node:child_process';
 import crypto from 'node:crypto';
@@ -13,7 +15,6 @@ import net from 'node:net';
 import os from 'node:os';
 import path from 'node:path';
 import { ROOT, PORTS, TEST_DB, MAIL_SINK_DIR, env } from './env.mjs';
-import { startSmtpSink } from './smtp-sink.mjs';
 
 const PHP = env('PHP_BINARY', 'php');
 const RESULTS = path.join(ROOT, 'test-results');
@@ -42,19 +43,28 @@ export function php(args, extraEnv) {
   return result;
 }
 
-/** Env shared by every PHP process of the stack. Empty values override the developer's .env. */
+/** A directory with the php.ini line that makes mail() run sendmail.mjs instead of the machine's own sendmail. */
+function mailIniDir() {
+  const dir = path.join(RESULTS, 'php-ini');
+  const command = [process.execPath, path.join(ROOT, 'tests/support/sendmail.mjs')].map((p) => `\\"${p.replaceAll('\\', '/')}\\"`).join(' ');
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'mail.ini'), `sendmail_path = "${command}"\n`);
+  return dir;
+}
+
 /** Runs a PHP CLI command against the test stack (test DB, mail sink, Gemini off). */
 export const phpCli = (args) => php(args, phpEnv());
 
+/** Env shared by every PHP process of the stack. Empty values override the developer's .env. */
 export function phpEnv() {
   return {
     DB_NAME: TEST_DB,
-    SMTP_HOST: '127.0.0.1',
-    // Without a sink, point mail at a closed port: sends fail fast and nothing ever leaves the machine.
-    SMTP_PORT: String(MAIL_SINK_DIR ? PORTS.smtp : 9),
-    SMTP_SECURE: 'none',
-    SMTP_USER: 'test',
-    SMTP_PASS: 'test',
+    // No SMTP account, so Mailer uses mail(). The leading separator keeps PHP's own ini directory.
+    SMTP_HOST: '',
+    SMTP_USER: '',
+    SMTP_PASS: '',
+    PHP_INI_SCAN_DIR: `${path.delimiter}${mailIniDir()}`,
+    MAIL_SINK_DIR,
     MAIL_FROM_EMAIL: 'website@apg.test',
     MAIL_TO_EMAIL: 'inbox@apg.test',
     ADMIN_NOTIFY_BCC: 'notify@apg.test',
@@ -76,6 +86,15 @@ function resetDatabase() {
   if (migrate.status !== 0) throw new Error(`api/migrate.php failed (see test-results/migrate.log)`);
   const seed = php(['tests/support/reset-db.php', 'seed'], phpEnv());
   if (seed.status !== 0) throw new Error(`Test DB seed failed:\n${seed.stderr}`);
+}
+
+const FEED = path.join(ROOT, 'api/data/listings.generated.json');
+
+/** Puts the QA listings where api/lib/Listings.php reads the Drive feed, unless one is there; returns its removal. */
+function useQaListings() {
+  if (fs.existsSync(FEED)) return () => {};
+  fs.copyFileSync(path.join(ROOT, 'tests/support/qa-listings.json'), FEED);
+  return () => fs.rmSync(FEED, { force: true });
 }
 
 function startPhp(port, testMode) {
@@ -131,7 +150,7 @@ function kill(child) {
  * run) so test processes spawned afterwards can log in as the seeded role accounts.
  */
 export async function startStack({ vite = false } = {}) {
-  for (const port of [PORTS.php, PORTS.phpStrict, ...(vite ? [PORTS.vite, PORTS.viteDev] : []), ...(MAIL_SINK_DIR ? [PORTS.smtp] : [])]) {
+  for (const port of [PORTS.php, PORTS.phpStrict, ...(vite ? [PORTS.vite, PORTS.viteDev] : [])]) {
     if (await portOpen(port)) throw new Error(`Port ${port} is already in use; stop that process or set APG_TEST_*_PORT.`);
   }
   process.env.APG_TEST_ROLE_PASSWORD ||= `Qa-${crypto.randomBytes(12).toString('hex')}`;
@@ -139,9 +158,10 @@ export async function startStack({ vite = false } = {}) {
   resetDatabase();
 
   const children = [];
-  let sink = null;
+  let removeFeed = () => {};
   try {
-    if (MAIL_SINK_DIR) sink = await startSmtpSink(PORTS.smtp, MAIL_SINK_DIR);
+    if (MAIL_SINK_DIR) fs.mkdirSync(MAIL_SINK_DIR, { recursive: true });
+    removeFeed = useQaListings();
     const main = startPhp(PORTS.php, true);
     const strict = startPhp(PORTS.phpStrict, false);
     children.push(main, strict);
@@ -157,13 +177,13 @@ export async function startStack({ vite = false } = {}) {
     }
   } catch (error) {
     children.forEach(kill);
-    sink?.close();
+    removeFeed();
     throw error;
   }
 
   return async function stop() {
     children.forEach(kill);
-    sink?.close();
+    removeFeed();
     for (const child of children) {
       if (child.tmp) fs.rmSync(child.tmp, { recursive: true, force: true });
     }

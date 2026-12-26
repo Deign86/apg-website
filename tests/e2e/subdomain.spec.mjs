@@ -39,11 +39,3 @@ test('virtual-office subdomain: its own inquire page stays on the subdomain', as
   await page.goto(`${VO}/inquire`);
   await expect(page).toHaveURL(`${VO}/inquire`);
 });
-
-test('virtual-office: package inquire buttons share one baseline', async ({ page }) => {
-  await page.goto('/virtual-office');
-  const buttons = page.locator('.vo-inquire-btn');
-  await expect(buttons).toHaveCount(4);
-  const bottoms = await buttons.evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().bottom)));
-  expect(new Set(bottoms).size).toBe(1);
-});

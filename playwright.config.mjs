@@ -7,6 +7,8 @@ import { WEB } from './tests/support/env.mjs';
 export default defineConfig({
   testDir: 'tests/e2e',
   testMatch: '**/*.spec.mjs',
+  // The baselines are Chrome on Windows with the real web fonts, which CI (Linux, offline) cannot reproduce.
+  testIgnore: process.env.CI ? '**/visual.spec.mjs' : [],
   globalSetup: './tests/e2e/global-setup.mjs',
   outputDir: 'test-results/e2e',
   snapshotPathTemplate: '{testDir}/__screenshots__/{arg}-{projectName}{ext}',

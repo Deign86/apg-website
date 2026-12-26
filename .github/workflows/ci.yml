@@ -14,6 +14,21 @@ jobs:
   build-and-test:
     name: Build & Verification Suite
     runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    # The browser suite's own database (apg_test), made fresh by every run.
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: ci-only
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd "mysqladmin ping -h 127.0.0.1 -pci-only"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
 
     steps:
       - name: Checkout Code
@@ -38,7 +53,7 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.4'
-          extensions: pdo, pdo_mysql, mbstring, json
+          extensions: pdo, pdo_mysql, mbstring, json, gd, curl
 
       - name: Lint PHP Backend Files
         run: |
@@ -56,3 +71,23 @@ jobs:
             sleep 1
           done
           node tests/chat-takeover.e2e.mjs
+
+      # The runner image already has Google Chrome. Every account and record below is made up.
+      - name: Browser E2E (Playwright)
+        env:
+          DB_HOST: 127.0.0.1
+          DB_USER: root
+          DB_PASS: ci-only
+          LOCAL_QA_ADMIN_EMAIL: qa-super@apg.test
+          LOCAL_QA_ADMIN_PASSWORD: Ci-Only-Not-A-Secret-1
+          MAIL_SINK_DIR: ${{ runner.temp }}/mail
+          APG_TEST_OFFLINE: '1'
+        run: npm run test:e2e
+
+      - name: Keep the report of a failed browser run
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-report
+          path: test-results/
+          if-no-files-found: ignore

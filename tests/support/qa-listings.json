@@ -1,0 +1,232 @@
+{
+  "synced_at": "2026-10-12T00:00:00+08:00",
+  "listings": [
+    {
+      "ref": "APR-A0A000",
+      "title": "Warehouse for Lease in Valenzuela",
+      "type": "warehouse",
+      "type_label": "Warehouse",
+      "deal": "lease",
+      "area": "Valenzuela",
+      "size": "1,000 sqm",
+      "price": "Rate: ₱180/sqm/month",
+      "terms": [
+        "Min. 2 years lease",
+        "3 months deposit, 3 months advance",
+        "24/7 security, loading bay for 40-foot containers"
+      ],
+      "photos": [
+        "/uploads/drive/qa-0.webp",
+        "/uploads/drive/qa-1.webp",
+        "/uploads/drive/qa-2.jpg",
+        "/uploads/drive/qa-3.jpg"
+      ],
+      "cards": [
+        "/uploads/drive/qa-0.webp",
+        "/uploads/drive/qa-1.webp",
+        "/uploads/drive/qa-2.jpg",
+        "/uploads/drive/qa-3.jpg"
+      ],
+      "added": "2026-10-11T12:55:06.775937+00:00",
+      "updated": "2026-10-11T12:55:06.775937+00:00",
+      "drive_folder": "local-qa-0"
+    },
+    {
+      "ref": "APR-A0A001",
+      "title": "Office Space for Lease in Pasig",
+      "type": "office",
+      "type_label": "Office Space",
+      "deal": "lease",
+      "area": "Pasig",
+      "size": "250 sqm",
+      "price": "₱750/sqm/month",
+      "terms": [
+        "Fitted, with partitions",
+        "CUSA: ₱150/sqm"
+      ],
+      "photos": [
+        "/uploads/drive/qa-1.webp"
+      ],
+      "cards": [
+        "/uploads/drive/qa-1.webp"
+      ],
+      "added": "2026-10-10T02:00:00.000000+00:00",
+      "updated": "2026-10-10T02:00:00.000000+00:00",
+      "drive_folder": "local-qa-1"
+    },
+    {
+      "ref": "APR-A0A002",
+      "title": "Commercial Space for Sale in Makati",
+      "type": "commercial",
+      "type_label": "Commercial Space",
+      "deal": "sale",
+      "area": "Makati",
+      "size": "85 sqm",
+      "price": "₱18,500,000",
+      "terms": [
+        "Corner unit on the ground floor"
+      ],
+      "photos": [
+        "/uploads/drive/qa-2.jpg"
+      ],
+      "cards": [
+        "/uploads/drive/qa-2.jpg"
+      ],
+      "added": "2026-10-09T02:00:00.000000+00:00",
+      "updated": "2026-10-09T02:00:00.000000+00:00",
+      "drive_folder": "local-qa-2"
+    },
+    {
+      "ref": "APR-A0A003",
+      "title": "Lot for Sale in Laguna",
+      "type": "lot",
+      "type_label": "Lot",
+      "deal": "sale",
+      "area": "Laguna",
+      "size": "5,000 sqm",
+      "price": "₱6,500/sqm",
+      "terms": [
+        "Clean title"
+      ],
+      "photos": [],
+      "cards": [],
+      "added": "2026-10-08T02:00:00.000000+00:00",
+      "updated": "2026-10-08T02:00:00.000000+00:00",
+      "drive_folder": "local-qa-3"
+    },
+    {
+      "ref": "APR-A0A004",
+      "title": "Condo / House for Lease in Taguig",
+      "type": "condo",
+      "type_label": "Condo / House",
+      "deal": "lease",
+      "area": "Taguig",
+      "size": "42 sqm",
+      "price": "₱38,000/month",
+      "terms": [
+        "1 year minimum",
+        "Fully furnished"
+      ],
+      "photos": [
+        "/uploads/drive/qa-3.jpg"
+      ],
+      "cards": [
+        "/uploads/drive/qa-3.jpg"
+      ],
+      "added": "2026-10-07T02:00:00.000000+00:00",
+      "updated": "2026-10-07T02:00:00.000000+00:00",
+      "drive_folder": "local-qa-4"
+    },
+    {
+      "ref": "APR-A0A005",
+      "title": "House and Lot for Sale in Antipolo",
+      "type": "house-lot",
+      "type_label": "House and Lot",
+      "deal": "sale",
+      "area": "Antipolo",
+      "size": "180 sqm",
+      "price": "₱9,800,000",
+      "terms": [
+        "4 bedrooms, 2-car garage"
+      ],
+      "photos": [
+        "/uploads/drive/qa-0.webp"
+      ],
+      "cards": [
+        "/uploads/drive/qa-0.webp"
+      ],
+      "added": "2026-10-06T02:00:00.000000+00:00",
+      "updated": "2026-10-06T02:00:00.000000+00:00",
+      "drive_folder": "local-qa-5"
+    },
+    {
+      "ref": "APR-A0A006",
+      "title": "Office Space in Quezon City",
+      "type": "office",
+      "type_label": "Office Space",
+      "deal": "",
+      "area": "Quezon City",
+      "size": "",
+      "price": "",
+      "terms": [
+        "Terms on request"
+      ],
+      "photos": [
+        "/uploads/drive/qa-1.webp"
+      ],
+      "cards": [
+        "/uploads/drive/qa-1.webp"
+      ],
+      "added": "2026-10-05T02:00:00.000000+00:00",
+      "updated": "2026-10-05T02:00:00.000000+00:00",
+      "drive_folder": "local-qa-6"
+    },
+    {
+      "ref": "APR-A0A007",
+      "title": "Commercial Space for Lease in Manila",
+      "type": "commercial",
+      "type_label": "Commercial Space",
+      "deal": "lease",
+      "area": "Manila",
+      "size": "120 sqm",
+      "price": "₱95,000/month",
+      "terms": [
+        "2 months deposit, 2 months advance"
+      ],
+      "photos": [
+        "/uploads/drive/qa-2.jpg"
+      ],
+      "cards": [
+        "/uploads/drive/qa-2.jpg"
+      ],
+      "added": "2026-10-04T02:00:00.000000+00:00",
+      "updated": "2026-10-04T02:00:00.000000+00:00",
+      "drive_folder": "local-qa-7"
+    },
+    {
+      "ref": "APR-A0A008",
+      "title": "Warehouse for Lease in Cavite",
+      "type": "warehouse",
+      "type_label": "Warehouse",
+      "deal": "lease",
+      "area": "Cavite",
+      "size": "3,200 sqm",
+      "price": "₱165/sqm/month",
+      "terms": [
+        "Min. 3 years lease",
+        "High ceiling, 3-phase power"
+      ],
+      "photos": [
+        "/uploads/drive/qa-3.jpg"
+      ],
+      "cards": [
+        "/uploads/drive/qa-3.jpg"
+      ],
+      "added": "2026-10-03T02:00:00.000000+00:00",
+      "updated": "2026-10-03T02:00:00.000000+00:00",
+      "drive_folder": "local-qa-8"
+    },
+    {
+      "ref": "APR-A0A009",
+      "title": "Lot for Lease in Bulacan",
+      "type": "lot",
+      "type_label": "Lot",
+      "deal": "lease",
+      "area": "Bulacan",
+      "size": "10,000 sqm",
+      "price": "₱35/sqm/month",
+      "terms": [
+        "Along the highway"
+      ],
+      "photos": [
+        "/uploads/drive/qa-0.webp"
+      ],
+      "cards": [
+        "/uploads/drive/qa-0.webp"
+      ],
+      "added": "2026-10-02T02:00:00.000000+00:00",
+      "updated": "2026-10-02T02:00:00.000000+00:00",
+      "drive_folder": "local-qa-9"
+    }
+  ]
+}

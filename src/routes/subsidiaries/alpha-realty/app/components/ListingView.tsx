@@ -426,7 +426,7 @@ export function ListingView({ listing, more, similar, onClose, onOpen }: Listing
       id="realty-listing-dialog"
       role="dialog"
       aria-modal="true"
-      aria-labelledby="listing-dialog-title"
+      aria-label={listing.title}
       tabIndex={-1}
       className="fixed inset-0 z-50 overflow-y-auto overscroll-contain bg-[#060608] outline-none animate-in fade-in-0 duration-300 motion-reduce:animate-none"
     >
