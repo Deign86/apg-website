@@ -99,23 +99,43 @@ test('Virtual Office: an inquire link with a plan carries it into the stored inq
   await admin.delete(`/api/admin/inquiries.php?id=${row.id}`);
 });
 
-// Known bug, on main since the page was redesigned (a8e7290): the form shows "Reservation Request Logged" and sends
-// nothing. The test is marked as expected to fail, so the run goes red when the form is fixed: drop `.fail` then.
-test.fail('Virtual Office: a reservation made on the page is stored as an inquiry', async ({ page }) => {
+async function fillReservation(page, email) {
   await page.goto('/virtual-office', { waitUntil: 'networkidle' });
   await page.getByRole('button', { name: /^Choose / }).first().click();
-  const email = `${uid('e2e-vo-reserve')}@apg.test`;
   await page.getByPlaceholder('Juan Dela Cruz').fill('QA Reservation');
   await page.getByPlaceholder('Alpha Solutions Inc.').fill('QA Company');
   await page.getByPlaceholder('ceo@company.ph').fill(email);
   await page.getByPlaceholder('+63 917 123 4567').fill('0917 555 0106');
   await waitForFormTimer(Date.now());
+}
+
+test('Virtual Office: a reservation made on the page is stored as an inquiry', async ({ page }) => {
+  const email = `${uid('e2e-vo-reserve')}@apg.test`;
+  await fillReservation(page, email);
   await page.getByRole('button', { name: /^Confirm Reservation/ }).click();
-  await expect(page.getByRole('heading', { name: 'Reservation Request Logged' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Reservation Request Logged' })).toBeVisible({ timeout: 30000 });
   const row = await inboxRow(email);
   expect(row, 'the reservation in the admin inbox').toBeTruthy();
   expect(row.enterprise_slug).toBe('virtual-office');
+  const saved = (await admin.get(`/api/admin/inquiries.php?id=${row.id}`)).data.data;
+  expect(saved.message).toContain('Reservation request for PREMIER ACCESS');
+  expect(saved.message).toContain('Physical tour of Unit 3104C: yes');
+  expect(saved.phone).toBe('0917 555 0106');
+  expect(saved.meta.company).toBe('QA Company');
+  // The reference shown is the saved one, so the visitor and the team quote the same number.
+  await expect(page.getByText(saved.meta.ticket, { exact: true })).toBeVisible();
   await admin.delete(`/api/admin/inquiries.php?id=${row.id}`);
+});
+
+test('Virtual Office: a reservation that could not be stored says so and keeps what was typed', async ({ page }) => {
+  await page.route('**/api/inquire.php', (route) => route.fulfill({
+    status: 429, contentType: 'application/json', body: JSON.stringify({ success: false, error: 'Too many submissions. Please try again in a few minutes.' }),
+  }));
+  await fillReservation(page, `${uid('e2e-vo-refused')}@apg.test`);
+  await page.getByRole('button', { name: /^Confirm Reservation/ }).click();
+  await expect(page.getByRole('alert')).toHaveText('Too many submissions. Please try again in a few minutes.');
+  await expect(page.getByRole('heading', { name: 'Reservation Request Logged' })).toBeHidden();
+  await expect(page.getByPlaceholder('Juan Dela Cruz')).toHaveValue('QA Reservation');
 });
 
 test('Realty properties: filters, listing detail deep link, and a listing inquiry with its ref', async ({ page }) => {

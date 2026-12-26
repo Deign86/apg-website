@@ -1,4 +1,7 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
+import { useFieldErrors } from '@/hooks/useFieldErrors';
+import { emailError, nameError, phoneError, textError } from '@/lib/formValidation';
+import { submitPublicForm } from '@/lib/publicForm';
 import { PageBackground } from './PageBackground';
 import logoImg from '../assets/logo.png';
 import ap2Img from '../assets/images/AP2.JPG';
@@ -295,6 +298,10 @@ export const VirtualOfficeSection: React.FC = () => {
 
   // Form submission state
   const [formSubmitted, setFormSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [submitError, setSubmitError] = useState('');
+  const [ticket, setTicket] = useState('');
+  const formStartedAt = useRef(0); // set each time the form opens
   const [formData, setFormData] = useState({
     fullName: '',
     companyName: '',
@@ -303,14 +310,55 @@ export const VirtualOfficeSection: React.FC = () => {
     bookTour: true
   });
 
+  const fields = useFieldErrors({
+    fullName: nameError,
+    companyName: (v) => textError(v, { label: 'Company name', required: true, max: 150 }),
+    email: emailError,
+    phone: (v) => phoneError(v),
+  });
+  const handleFieldChange = (key: 'fullName' | 'companyName' | 'email' | 'phone', value: string) => {
+    setFormData((prev) => ({ ...prev, [key]: value }));
+    fields.recheck(key, value);
+  };
+  const fieldError = (key: 'fullName' | 'companyName' | 'email' | 'phone') =>
+    fields.errors[key] && <p id={fields.errorId(key)} className="mt-1 text-xs font-semibold text-red-400">{fields.errors[key]}</p>;
+
   const handleOpenPlan = (plan: VirtualOfficePlan) => {
     setSelectedPlan(plan);
+    setSubmitError('');
+    formStartedAt.current = Date.now();
     setIsModalOpen(true);
   };
 
-  const handleFormSubmit = (e: React.FormEvent) => {
+  // The confirmation shows only once the server has stored the reservation.
+  const handleFormSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setFormSubmitted(true);
+    if (sending || !fields.validate(formData)) return;
+    setSending(true);
+    setSubmitError('');
+    try {
+      const { ticket: reference } = await submitPublicForm({
+        name: formData.fullName.trim(),
+        company: formData.companyName.trim(),
+        email: formData.email.trim(),
+        phone: formData.phone.trim(),
+        enterprise: 'Alpha Premier Virtual Office',
+        source: 'Alpha Premier Virtual Office',
+        service: selectedPlan.name,
+        subject: `Virtual Office reservation: ${selectedPlan.name}`,
+        message: [
+          `Reservation request for ${selectedPlan.name}, shown at PHP ${selectedPlan.monthlyPrice.toLocaleString()}/mo.`,
+          `Physical tour of Unit 3104C: ${formData.bookTour ? 'yes, please schedule one' : 'not requested'}.`,
+        ].join('\n'),
+      }, formStartedAt.current);
+      setTicket(reference ?? '');
+      setFormSubmitted(true);
+    } catch (err) {
+      // fetch rejects with a TypeError when the server can't be reached; anything else carries the server's sentence.
+      setSubmitError(err instanceof Error && !(err instanceof TypeError) ? err.message : 'We could not send your reservation. Check your connection and try again.');
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -392,7 +440,7 @@ export const VirtualOfficeSection: React.FC = () => {
                   View Packages from PHP 2,899
                 </a>
                 <button
-                  onClick={() => setIsModalOpen(true)}
+                  onClick={() => handleOpenPlan(selectedPlan)}
                   className="w-full sm:w-auto text-center px-5 py-3.5 sm:py-3 rounded-xl border border-[#d4af37]/40 bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer whitespace-nowrap flex items-center justify-center gap-2"
                 >
                   <Calendar className="w-3.5 h-3.5 text-[#d4af37]" />
@@ -740,7 +788,7 @@ export const VirtualOfficeSection: React.FC = () => {
                   <span className="text-[#d4af37] font-medium">{currentAmenity.footerNote}</span>
                 </div>
                 <button
-                  onClick={() => setIsModalOpen(true)}
+                  onClick={() => handleOpenPlan(selectedPlan)}
                   className="w-full py-3.5 sm:py-2.5 px-4 min-h-[44px] rounded-xl bg-gradient-to-r from-[#d4af37] via-[#f7e7a9] to-[#c59b27] hover:brightness-110 text-black font-extrabold text-xs uppercase tracking-wider shadow-lg shadow-[#d4af37]/20 transition-all cursor-pointer flex items-center justify-center gap-2"
                 >
                   <Building2 className="w-3.5 h-3.5 text-black" />
@@ -1045,7 +1093,7 @@ export const VirtualOfficeSection: React.FC = () => {
                 Activate PREMIER PRESTIGE &bull; PHP 3,499/mo
               </button>
               <button
-                onClick={() => setIsModalOpen(true)}
+                onClick={() => handleOpenPlan(selectedPlan)}
                 className="w-full sm:w-auto text-center px-5 py-3.5 sm:py-3 rounded-xl border border-white/20 bg-white/5 hover:border-white/40 hover:bg-white/10 text-white font-semibold text-xs uppercase tracking-wider transition-all cursor-pointer whitespace-nowrap min-h-[44px] flex items-center justify-center gap-2"
               >
                 Inquire or Request Custom Quote
@@ -1082,7 +1130,7 @@ export const VirtualOfficeSection: React.FC = () => {
 
             <div className="pt-4 border-t border-white/10 mt-4">
               <button
-                onClick={() => setIsModalOpen(true)}
+                onClick={() => handleOpenPlan(selectedPlan)}
                 className="w-full py-3.5 sm:py-2.5 px-4 min-h-[44px] rounded-xl border border-[#d4af37]/50 bg-black/60 hover:bg-[#d4af37]/15 hover:border-[#d4af37] text-[#d4af37] font-bold text-xs uppercase tracking-wider transition-all cursor-pointer flex items-center justify-center gap-2"
               >
                 <Calendar className="w-3.5 h-3.5 text-[#d4af37]" />
@@ -1120,10 +1168,12 @@ export const VirtualOfficeSection: React.FC = () => {
                   Thank you, <strong className="text-white">{formData.fullName || 'Executive'}</strong>. Your inquiry for <strong className="text-[#d4af37]">{selectedPlan.name}</strong> (PHP {selectedPlan.monthlyPrice.toLocaleString()}/mo) has been received.
                 </p>
                 <div className="p-4 rounded-xl bg-black/60 backdrop-blur-md border border-white/15 text-left text-xs space-y-2">
-                  <div className="flex justify-between text-zinc-400">
-                    <span>Reference:</span>
-                    <span className="font-mono text-[#d4af37] font-bold">APG-VO-{Math.floor(100000 + Math.random() * 900000)}</span>
-                  </div>
+                  {ticket && (
+                    <div className="flex justify-between text-zinc-400">
+                      <span>Reference:</span>
+                      <span className="font-mono text-[#d4af37] font-bold">{ticket}</span>
+                    </div>
+                  )}
                   <div className="flex justify-between text-zinc-400">
                     <span>Location:</span>
                     <span className="text-white font-semibold">Tektite East Tower Unit 3104C</span>
@@ -1205,10 +1255,12 @@ export const VirtualOfficeSection: React.FC = () => {
                         type="text"
                         required
                         value={formData.fullName}
-                        onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
+                        onChange={(e) => handleFieldChange('fullName', e.target.value)}
+                        {...fields.field('fullName')}
                         placeholder="Juan Dela Cruz"
                         className="w-full rounded-lg border border-white/20 bg-black/60 backdrop-blur-md px-3 py-2.5 sm:py-2 text-xs sm:text-sm text-white placeholder-zinc-500 focus:border-[#d4af37] focus:outline-none"
                       />
+                      {fieldError('fullName')}
                     </div>
                     <div>
                       <label className="block text-[11px] font-semibold text-zinc-300 mb-1">
@@ -1218,10 +1270,12 @@ export const VirtualOfficeSection: React.FC = () => {
                         type="text"
                         required
                         value={formData.companyName}
-                        onChange={(e) => setFormData({ ...formData, companyName: e.target.value })}
+                        onChange={(e) => handleFieldChange('companyName', e.target.value)}
+                        {...fields.field('companyName')}
                         placeholder="Alpha Solutions Inc."
                         className="w-full rounded-lg border border-white/20 bg-black/60 backdrop-blur-md px-3 py-2.5 sm:py-2 text-xs sm:text-sm text-white placeholder-zinc-500 focus:border-[#d4af37] focus:outline-none"
                       />
+                      {fieldError('companyName')}
                     </div>
                   </div>
 
@@ -1234,10 +1288,12 @@ export const VirtualOfficeSection: React.FC = () => {
                         type="email"
                         required
                         value={formData.email}
-                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                        onChange={(e) => handleFieldChange('email', e.target.value)}
+                        {...fields.field('email')}
                         placeholder="ceo@company.ph"
                         className="w-full rounded-lg border border-white/20 bg-black/60 backdrop-blur-md px-3 py-2.5 sm:py-2 text-xs sm:text-sm text-white placeholder-zinc-500 focus:border-[#d4af37] focus:outline-none"
                       />
+                      {fieldError('email')}
                     </div>
                     <div>
                       <label className="block text-[11px] font-semibold text-zinc-300 mb-1">
@@ -1247,10 +1303,12 @@ export const VirtualOfficeSection: React.FC = () => {
                         type="tel"
                         required
                         value={formData.phone}
-                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                        onChange={(e) => handleFieldChange('phone', e.target.value)}
+                        {...fields.field('phone')}
                         placeholder="+63 917 123 4567"
                         className="w-full rounded-lg border border-white/20 bg-black/60 backdrop-blur-md px-3 py-2.5 sm:py-2 text-xs sm:text-sm text-white placeholder-zinc-500 focus:border-[#d4af37] focus:outline-none"
                       />
+                      {fieldError('phone')}
                     </div>
                   </div>
 
@@ -1267,11 +1325,14 @@ export const VirtualOfficeSection: React.FC = () => {
                     </label>
                   </div>
 
+                  {submitError && <p role="alert" className="text-xs font-semibold text-red-400">{submitError}</p>}
+
                   <button
                     type="submit"
-                    className="w-full py-3.5 px-4 rounded-xl text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-[#d4af37] via-[#e8c558] to-[#c59b27] hover:brightness-110 text-black shadow-lg shadow-[#d4af37]/25 transition-all flex items-center justify-center gap-2 cursor-pointer mt-2 min-h-[44px]"
+                    disabled={sending}
+                    className="w-full py-3.5 px-4 rounded-xl text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-[#d4af37] via-[#e8c558] to-[#c59b27] hover:brightness-110 text-black shadow-lg shadow-[#d4af37]/25 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:cursor-wait disabled:opacity-60 mt-2 min-h-[44px]"
                   >
-                    <span>Confirm Reservation for {selectedPlan.name}</span>
+                    <span>{sending ? 'Sending your reservation…' : `Confirm Reservation for ${selectedPlan.name}`}</span>
                     <Send className="w-3.5 h-3.5" />
                   </button>
                 </form>
