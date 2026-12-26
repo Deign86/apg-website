@@ -22,7 +22,7 @@ Extra arguments pass through, e.g. `npm run test:api -- --test-name-pattern=inqu
 | MySQL reachable with the `DB_*` values in `.env` | the user must be allowed to `CREATE`/`DROP DATABASE apg_test` |
 | `.env.local` with `LOCAL_QA_ADMIN_EMAIL` / `LOCAL_QA_ADMIN_PASSWORD` | becomes the superadmin of the test database (never printed) |
 | Google Chrome installed | Playwright uses `channel: 'chrome'`; install deps with `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install` |
-| `api/data/listings.generated.json` | the Drive feed (local QA fixture refs `APR-A0A000..09`); listing tests skip without it |
+| `api/data/listings.generated.json` (optional) | your own copy of the Drive feed. Without it the stack puts `tests/support/qa-listings.json` (made-up refs `APR-A0A000..09`) in its place for the run and removes it after |
 | `MAIL_SINK_DIR` (optional) | folder for captured emails; mail assertions are skipped when unset |
 
 Nothing else needs to be running: the developer servers (`:5173`, `:8000`) and the `apg_website`
@@ -42,8 +42,8 @@ database are never touched.
      from 127.0.0.1. The flag is honoured only by PHP's built-in server (`PHP_SAPI === 'cli-server'`),
      never by Apache/LiteSpeed in production, and is off by default.
    - `:8002` with production limits: `tests/api/rate-limits.test.mjs` proves the caps still work.
-   - Mail goes to the stack's SMTP sink on `:2526` (writing `.eml` files to `MAIL_SINK_DIR`), or, without
-     a sink, to a closed port, so a test run can never send real email. Gemini and Turnstile are off.
+   - Mail goes through PHP's `mail()` to `tests/support/sendmail.mjs`, which writes `.eml` files to
+     `MAIL_SINK_DIR` or drops them when it is unset, so a test run can never send real email. Gemini and Turnstile are off.
 3. **Browser targets** (e2e only): a production build (`vite build --mode test`, so the live Turnstile
    site key in `.env.production` stays out) served by `vite preview` on `:5180`, plus a Vite dev server on
    `:5181` for the dev-only checks (`dev-server.spec.mjs`: unbundled modules and the `/api` proxy rules
@@ -53,7 +53,13 @@ Tests create their own uniquely named rows (`uid()`), delete them afterwards, an
 another test's data or on run order. Global edits made by the admin specs (Contact page title, Gold plan
 price, one listing's visibility, the announcement banner) are restored in `finally` blocks.
 Ports are configurable: `APG_TEST_PHP_PORT`, `APG_TEST_PHP_STRICT_PORT`, `APG_TEST_VITE_PORT`,
-`APG_TEST_VITE_DEV_PORT`, `APG_TEST_SMTP_PORT`, `APG_TEST_DB`.
+`APG_TEST_VITE_DEV_PORT`, `APG_TEST_DB`.
+
+## In CI
+
+The required check (`.github/workflows/ci.yml`) runs the browser suite against a MySQL service, with `APG_TEST_OFFLINE=1`:
+requests to any other host (web fonts, Unsplash photos, maps) are blocked, so a run depends on nothing outside
+the machine. The visual baselines are left out there. A failed run keeps its report as the `e2e-report` artifact.
 
 ## Layout
 
@@ -65,7 +71,7 @@ tests/
   e2e/         Playwright: smoke (every route x 1280/390 + overflow at 360/768/1280), dev-server,
                flows (apply, inquiries, listings, VO plan, blogs, nav history, chat, cookies, stale chunk),
                admin (pages per role, editing round trips, CSV, announcement, session expiry), visual
-  support/     stack, env, HTTP/mail helpers, unit module loader, PHP DB reset, SMTP sink
+  support/     stack, env, HTTP/mail helpers, unit module loader, PHP DB reset, mail sink, QA listings
 ```
 
 ## Adding tests

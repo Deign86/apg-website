@@ -6,9 +6,15 @@ import { credentials } from '../support/http.mjs';
 /**
  * Every spec imports `test` from here: background videos (tens of MB, decoded in software by headless
  * Chrome) are not fetched, which keeps parallel runs from starving the machine. Nothing asserts on them.
+ *
+ * APG_TEST_OFFLINE=1 (CI) also blocks every other host: web fonts, Unsplash photos, map embeds. A run then
+ * depends on nothing outside the machine. Leave it unset for the visual baselines, which show them.
  */
 export const test = base.extend({
   context: async ({ context }, use) => {
+    if (process.env.APG_TEST_OFFLINE === '1') {
+      await context.route((url) => /^https?:$/.test(url.protocol) && !['localhost', '127.0.0.1'].includes(url.hostname), (route) => route.abort('blockedbyclient'));
+    }
     await context.route(/\.(mp4|webm|mov)(\?|$)/i, (route) => route.abort('blockedbyclient'));
     await use(context);
   },

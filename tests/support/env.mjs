@@ -28,7 +28,6 @@ export const PORTS = {
   phpStrict: Number(env('APG_TEST_PHP_STRICT_PORT', '8002')), // production limits, same test DB
   vite: Number(env('APG_TEST_VITE_PORT', '5180')),        // vite preview of the production build
   viteDev: Number(env('APG_TEST_VITE_DEV_PORT', '5181')), // vite dev server
-  smtp: Number(env('APG_TEST_SMTP_PORT', '2526')),
 };
 
 export const TEST_DB = env('APG_TEST_DB', 'apg_test');
@@ -37,7 +36,7 @@ export const API_STRICT = `http://127.0.0.1:${PORTS.phpStrict}`;
 // "localhost", not 127.0.0.1: Chrome stores the admin session's Secure cookie on http://localhost only.
 export const WEB = `http://localhost:${PORTS.vite}`;
 export const WEB_DEV = `http://localhost:${PORTS.viteDev}`;
-/** Where the stack's SMTP sink writes .eml files; mail assertions are skipped when unset. */
+/** Where the stack keeps outgoing mail as .eml files; mail assertions are skipped when unset. */
 export const MAIL_SINK_DIR = env('MAIL_SINK_DIR');
 
 export const QA_ADMIN = { email: env('LOCAL_QA_ADMIN_EMAIL'), password: env('LOCAL_QA_ADMIN_PASSWORD') };

@@ -50,6 +50,11 @@ On every prompt and task, automatically activate and enforce the following 4 cor
 - **Email:** Hostinger/Titan Email SMTP direct dispatcher (`api/inquire.php`)
 - **Legacy Archive:** Maintained in `public/legacy/` accessible at `/legacy`
 
+## End-to-End Tests
+
+Load the `e2e` skill (`.agents/skills/e2e`) before writing, running or debugging a browser test. A page, form or admin
+screen that changes gets its test in the same pull request. The required CI check runs the suite (`tests/README.md`).
+
 ## Repository Map
 
 A full codemap is available at `codemap.md` in the project root.

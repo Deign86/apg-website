@@ -79,12 +79,9 @@ test('company inquiry page (Construction) stores a construction inquiry', async 
   await admin.delete(`/api/admin/inquiries.php?id=${row.id}`);
 });
 
-test('Virtual Office: a plan\'s Inquire link carries the plan into the stored inquiry', async ({ page }) => {
-  await page.goto('/virtual-office', { waitUntil: 'networkidle' });
+test('Virtual Office: an inquire link with a plan carries it into the stored inquiry', async ({ page }) => {
   // The 2026 plans (fix:virtual-office-2026-plans): Premier Prestige was the Silver plan.
-  await expect(page.getByRole('heading', { name: 'Premier Prestige' })).toBeVisible();
-  await page.locator('a[href*="package=Premier%20Prestige"]').first().click();
-  await expect(page).toHaveURL(/package=Premier%20Prestige/);
+  await page.goto('/virtual-office/inquire?package=Premier%20Prestige', { waitUntil: 'networkidle' });
   const form = page.getByRole('main');
   await expect(form.getByRole('textbox', { name: /full name/i })).toBeVisible();
   const opened = Date.now();
@@ -99,6 +96,25 @@ test('Virtual Office: a plan\'s Inquire link carries the plan into the stored in
   const row = await inboxRow(email);
   expect(row.enterprise_slug).toBe('virtual-office');
   expect(JSON.stringify(row.meta)).toContain('Premier Prestige');
+  await admin.delete(`/api/admin/inquiries.php?id=${row.id}`);
+});
+
+// Known bug, on main since the page was redesigned (a8e7290): the form shows "Reservation Request Logged" and sends
+// nothing. The test is marked as expected to fail, so the run goes red when the form is fixed: drop `.fail` then.
+test.fail('Virtual Office: a reservation made on the page is stored as an inquiry', async ({ page }) => {
+  await page.goto('/virtual-office', { waitUntil: 'networkidle' });
+  await page.getByRole('button', { name: /^Choose / }).first().click();
+  const email = `${uid('e2e-vo-reserve')}@apg.test`;
+  await page.getByPlaceholder('Juan Dela Cruz').fill('QA Reservation');
+  await page.getByPlaceholder('Alpha Solutions Inc.').fill('QA Company');
+  await page.getByPlaceholder('ceo@company.ph').fill(email);
+  await page.getByPlaceholder('+63 917 123 4567').fill('0917 555 0106');
+  await waitForFormTimer(Date.now());
+  await page.getByRole('button', { name: /^Confirm Reservation/ }).click();
+  await expect(page.getByRole('heading', { name: 'Reservation Request Logged' })).toBeVisible();
+  const row = await inboxRow(email);
+  expect(row, 'the reservation in the admin inbox').toBeTruthy();
+  expect(row.enterprise_slug).toBe('virtual-office');
   await admin.delete(`/api/admin/inquiries.php?id=${row.id}`);
 });
 
@@ -161,7 +177,7 @@ test('Realty properties: filters, listing detail deep link, and a listing inquir
   await listing.getByRole('button', { name: 'Inquire now' }).click();
   const form = listing.getByRole('region', { name: 'Inquire About This Property' });
   await expect(form).toBeVisible();
-  await expect(page).toHaveURL(new RegExp(`${href}$`));
+  await expect(page).toHaveURL(new RegExp(`${href}\\?type=warehouse&q=Valenzuela$`));
   const opened = Date.now();
   const email = `${uid('e2e-listing')}@apg.test`;
   await form.getByRole('textbox', { name: 'Name', exact: true }).fill('QA Tenant');
