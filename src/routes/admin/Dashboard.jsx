@@ -178,7 +178,7 @@ export default function Dashboard() {
 
       <section className="admin-card admin-notice">
         <h4>
-          <Mail size={14} aria-hidden="true" />
+          <Mail size={16} aria-hidden="true" />
           Inquiries and applications
         </h4>
         <p>

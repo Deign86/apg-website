@@ -476,11 +476,11 @@ export default function ApplicantsManager() {
                     <td>
                       <div className="admin-cell-title">{a.full_name}</div>
                       <div className="admin-contact-line">
-                        <Mail className="size-3" aria-hidden="true" />
+                        <Mail className="size-4" aria-hidden="true" />
                         <a href={`mailto:${a.email}`}>{a.email}</a>
                       </div>
                       <div className="admin-contact-line">
-                        <Phone className="size-3" aria-hidden="true" />
+                        <Phone className="size-4" aria-hidden="true" />
                         <span>{a.phone}</span>
                       </div>
                     </td>
@@ -520,7 +520,7 @@ export default function ApplicantsManager() {
                           rel="noopener noreferrer"
                           className="admin-btn admin-btn-secondary admin-btn-sm"
                         >
-                          <FileText className="size-3" aria-hidden="true" /> View CV
+                          <FileText className="size-4" aria-hidden="true" /> View CV
                         </a>
                       ) : (
                         <span className="admin-cell-muted">No file</span>
@@ -571,7 +571,7 @@ export default function ApplicantsManager() {
                 <span className="admin-badge text-[#E2B857]" style={{ textTransform: 'uppercase', marginBottom: 4 }}>
                   {activeApplicant.enterprise_slug} DIVISION
                 </span>
-                <h2 className="text-balance text-[#E2B857]" style={{ margin: 0, fontSize: '1.3rem' }}>{activeApplicant.full_name}</h2>
+                <h2 className="text-balance text-[#E2B857]" style={{ margin: 0, fontSize: '1.25rem' }}>{activeApplicant.full_name}</h2>
               </div>
               <button className="admin-modal-close rounded-full border border-[#D4AF37]/30" aria-label="Close dialog" onClick={() => setActiveApplicant(null)}>&times;</button>
             </div>
@@ -580,21 +580,21 @@ export default function ApplicantsManager() {
               {/* Profile Bar */}
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12, background: 'var(--admin-surface-3)', padding: 16, borderRadius: 8, border: '1px solid var(--admin-line)' }}>
                 <div>
-                  <div style={{ fontSize: '0.7rem', color: 'var(--admin-text-3)', textTransform: 'uppercase', fontWeight: 700 }}>Position Applied</div>
-                  <div style={{ fontSize: '0.9rem', color: 'var(--admin-text-1)', fontWeight: 600, marginTop: 2 }}>{activeApplicant.job_title}</div>
+                  <div style={{ fontSize: '0.75rem', color: 'var(--admin-text-3)', textTransform: 'uppercase', fontWeight: 700 }}>Position Applied</div>
+                  <div style={{ fontSize: '0.875rem', color: 'var(--admin-text-1)', fontWeight: 600, marginTop: 2 }}>{activeApplicant.job_title}</div>
                 </div>
                 <div>
-                  <div style={{ fontSize: '0.7rem', color: 'var(--admin-text-3)', textTransform: 'uppercase', fontWeight: 700 }}>Email Address</div>
-                  <div style={{ fontSize: '0.85rem', color: 'var(--admin-text-1)', marginTop: 2 }}>
+                  <div style={{ fontSize: '0.75rem', color: 'var(--admin-text-3)', textTransform: 'uppercase', fontWeight: 700 }}>Email Address</div>
+                  <div style={{ fontSize: '0.875rem', color: 'var(--admin-text-1)', marginTop: 2 }}>
                     <a href={`mailto:${activeApplicant.email}`} style={{ color: 'var(--admin-gold-soft)', textDecoration: 'none' }}>{activeApplicant.email}</a>
                   </div>
                 </div>
                 <div>
-                  <div style={{ fontSize: '0.7rem', color: 'var(--admin-text-3)', textTransform: 'uppercase', fontWeight: 700 }}>Phone / Mobile</div>
-                  <div style={{ fontSize: '0.85rem', color: 'var(--admin-text-1)', marginTop: 2 }}>{activeApplicant.phone}</div>
+                  <div style={{ fontSize: '0.75rem', color: 'var(--admin-text-3)', textTransform: 'uppercase', fontWeight: 700 }}>Phone / Mobile</div>
+                  <div style={{ fontSize: '0.875rem', color: 'var(--admin-text-1)', marginTop: 2 }}>{activeApplicant.phone}</div>
                 </div>
                 <div>
-                  <div style={{ fontSize: '0.7rem', color: 'var(--admin-text-3)', textTransform: 'uppercase', fontWeight: 700 }}>Current Status</div>
+                  <div style={{ fontSize: '0.75rem', color: 'var(--admin-text-3)', textTransform: 'uppercase', fontWeight: 700 }}>Current Status</div>
                   <div style={{ marginTop: 4 }}>
                     <select
                       value={activeApplicant.status}
@@ -622,7 +622,7 @@ export default function ApplicantsManager() {
               <div style={{ background: 'var(--admin-surface-3)', border: '1px solid var(--admin-line)', borderRadius: 8, padding: 16, display: 'flex', flexDirection: 'column', gap: 10 }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
                   <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--admin-gold-soft)', textTransform: 'uppercase', display: 'inline-flex', alignItems: 'center' }}>
-                    <CalendarCheck className="size-3" aria-hidden="true" style={{ marginRight: 5 }} /> Hiring Decision
+                    <CalendarCheck className="size-4" aria-hidden="true" style={{ marginRight: 5 }} /> Hiring Decision
                   </span>
                   {!inviteOpen && (
                     <button
@@ -636,21 +636,21 @@ export default function ApplicantsManager() {
                   )}
                 </div>
                 {activeApplicant.status === 'rejected' && activeApplicant.auto_rejected_at && (
-                  <p className="text-pretty" style={{ margin: 0, color: '#E08A81', fontSize: '0.8rem' }}>
+                  <p className="text-pretty" style={{ margin: 0, color: '#E08A81', fontSize: '0.8125rem' }}>
                     {activeApplicant.decision_emailed_at
                       ? `Auto-rejected by the ATS. The rejection email was sent ${formatDateTime(activeApplicant.decision_emailed_at)}.`
                       : 'Auto-rejected by the ATS. A polite rejection email goes out at the next daily run (8:00 AM) unless you change the status first.'}
                   </p>
                 )}
                 {activeApplicant.interview_at && (
-                  <p className="text-pretty" style={{ margin: 0, color: 'var(--admin-green)', fontSize: '0.8rem' }}>
+                  <p className="text-pretty" style={{ margin: 0, color: 'var(--admin-green)', fontSize: '0.8125rem' }}>
                     Interview scheduled for {formatDateTime(activeApplicant.interview_at)}
                     {activeApplicant.interview_note ? ` · Note: ${activeApplicant.interview_note}` : ''}
                   </p>
                 )}
                 {inviteOpen && (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                    <p className="text-pretty" style={{ margin: 0, color: 'var(--admin-text-2)', fontSize: '0.8rem' }}>
+                    <p className="text-pretty" style={{ margin: 0, color: 'var(--admin-text-2)', fontSize: '0.8125rem' }}>
                       The applicant is emailed that they're accepted for an interview, with this schedule, the office address and what to bring. Status becomes Interviewing.
                     </p>
                     <div className="admin-field" style={{ margin: 0 }}>
@@ -676,7 +676,7 @@ export default function ApplicantsManager() {
                         onChange={(e) => setInviteNote(e.target.value)}
                         placeholder="e.g. Ask for Ms. Santos at the reception."
                         className={inputCls}
-                        style={{ color: 'var(--admin-text-1)', padding: 10, fontSize: '0.85rem' }}
+                        style={{ color: 'var(--admin-text-1)', padding: 10, fontSize: '0.875rem' }}
                       />
                     </div>
                     <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
@@ -710,13 +710,13 @@ export default function ApplicantsManager() {
                   )}
                   {(activeApplicant.portfolio_links || []).length > 0 && (
                     <div style={{ minWidth: 0, flex: 1 }}>
-                      <div style={{ fontSize: '0.7rem', color: 'var(--admin-text-3)', textTransform: 'uppercase', fontWeight: 700, marginBottom: 6 }}>Portfolio</div>
+                      <div style={{ fontSize: '0.75rem', color: 'var(--admin-text-3)', textTransform: 'uppercase', fontWeight: 700, marginBottom: 6 }}>Portfolio</div>
                       <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 4 }}>
                         {activeApplicant.portfolio_links.map((url) => (
-                          <li key={url} style={{ overflowWrap: 'anywhere', fontSize: '0.85rem' }}>
+                          <li key={url} style={{ overflowWrap: 'anywhere', fontSize: '0.875rem' }}>
                             {safeHref(url) ? (
                               <a href={safeHref(url)} target="_blank" rel="noopener noreferrer nofollow" style={{ color: 'var(--admin-gold-soft)' }}>
-                                {url} <ExternalLink className="inline size-3" aria-hidden="true" />
+                                {url} <ExternalLink className="inline size-4" aria-hidden="true" />
                               </a>
                             ) : url}
                           </li>
@@ -733,7 +733,7 @@ export default function ApplicantsManager() {
                   <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0, overflowWrap: 'anywhere' }}>
                     <FileText className="size-6" aria-hidden="true" style={{ color: 'var(--admin-gold-soft)' }} />
                     <div>
-                      <div style={{ color: 'var(--admin-text-1)', fontSize: '0.85rem', fontWeight: 600 }}>{activeApplicant.resume_filename || 'Candidate_Resume.pdf'}</div>
+                      <div style={{ color: 'var(--admin-text-1)', fontSize: '0.875rem', fontWeight: 600 }}>{activeApplicant.resume_filename || 'Candidate_Resume.pdf'}</div>
                       <div style={{ color: 'var(--admin-text-3)', fontSize: '0.75rem' }}>Securely authenticated resume stored in vault</div>
                     </div>
                   </div>
@@ -742,7 +742,7 @@ export default function ApplicantsManager() {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="admin-btn admin-btn-primary"
-                    style={{ fontSize: '0.8rem', padding: '6px 14px', whiteSpace: 'nowrap' }}
+                    style={{ fontSize: '0.8125rem', padding: '6px 14px', whiteSpace: 'nowrap' }}
                   >
                     <Download className="size-4" aria-hidden="true" style={{ marginRight: 6 }} /> Open Resume
                   </a>
@@ -754,11 +754,11 @@ export default function ApplicantsManager() {
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12, marginBottom: 10 }}>
                   <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
                     <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--admin-gold-soft)', textTransform: 'uppercase', whiteSpace: 'nowrap', display: 'inline-flex', alignItems: 'center' }}>
-                      <Gauge className="size-3" aria-hidden="true" style={{ marginRight: 5 }} /> ATS Screening
+                      <Gauge className="size-4" aria-hidden="true" style={{ marginRight: 5 }} /> ATS Screening
                     </span>
                     <AtsBadge applicant={activeApplicant} />
                     {activeApplicant.ats_method && (
-                      <span style={{ fontSize: '0.7rem', color: 'var(--admin-text-3)', textTransform: 'uppercase' }}>
+                      <span style={{ fontSize: '0.75rem', color: 'var(--admin-text-3)', textTransform: 'uppercase' }}>
                         {activeApplicant.ats_method === 'ai' ? 'AI scored' : 'Keyword scored'}
                       </span>
                     )}
@@ -771,20 +771,20 @@ export default function ApplicantsManager() {
                       disabled={rescreening}
                       style={{ fontSize: '0.75rem', padding: '4px 12px', whiteSpace: 'nowrap' }}
                     >
-                      <RotateCw className="size-3" aria-hidden="true" style={{ marginRight: 5 }} />
+                      <RotateCw className="size-4" aria-hidden="true" style={{ marginRight: 5 }} />
                       {rescreening ? 'Screening...' : 'Re-screen'}
                     </button>
                   )}
                 </div>
                 {activeApplicant.ats_details ? (
-                  <div style={{ color: 'var(--admin-text-1)', fontSize: '0.85rem', lineHeight: 1.6 }}>
+                  <div style={{ color: 'var(--admin-text-1)', fontSize: '0.875rem', lineHeight: 1.6 }}>
                     <p style={{ margin: '0 0 8px' }}>{activeApplicant.ats_details.summary}</p>
                     {[
                       ['Strengths', activeApplicant.ats_details.strengths, 'var(--admin-green)'],
                       ['Gaps', activeApplicant.ats_details.gaps, '#E08A81'],
                     ].map(([label, items, color]) => Array.isArray(items) && items.length > 0 && (
                       <div key={label} style={{ marginBottom: 6 }}>
-                        <div style={{ fontSize: '0.7rem', color, fontWeight: 700, textTransform: 'uppercase' }}>{label}</div>
+                        <div style={{ fontSize: '0.75rem', color, fontWeight: 700, textTransform: 'uppercase' }}>{label}</div>
                         <ul style={{ margin: '2px 0 0', paddingLeft: 18 }}>
                           {items.map((item, i) => <li key={i}>{item}</li>)}
                         </ul>
@@ -797,7 +797,7 @@ export default function ApplicantsManager() {
                     )}
                   </div>
                 ) : (
-                  <em style={{ color: 'var(--admin-text-3)', fontSize: '0.85rem' }}>Not screened yet.</em>
+                  <em style={{ color: 'var(--admin-text-3)', fontSize: '0.875rem' }}>Not screened yet.</em>
                 )}
               </div>
 
@@ -806,7 +806,7 @@ export default function ApplicantsManager() {
                 <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 700, color: 'var(--admin-gold-soft)', textTransform: 'uppercase', marginBottom: 6 }}>
                   Cover Note / Applicant Submission Message:
                 </label>
-                <div style={{ background: 'var(--admin-surface-3)', border: '1px solid var(--admin-line)', borderRadius: 6, padding: 14, color: 'var(--admin-text-1)', fontSize: '0.85rem', lineHeight: 1.6, maxHeight: 160, overflowY: 'auto' }}>
+                <div style={{ background: 'var(--admin-surface-3)', border: '1px solid var(--admin-line)', borderRadius: 6, padding: 14, color: 'var(--admin-text-1)', fontSize: '0.875rem', lineHeight: 1.6, maxHeight: 160, overflowY: 'auto' }}>
                   {activeApplicant.cover_letter ? activeApplicant.cover_letter : <em style={{ color: 'var(--admin-text-3)' }}>No cover note provided by candidate.</em>}
                 </div>
               </div>
@@ -815,9 +815,9 @@ export default function ApplicantsManager() {
               <div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '4px 12px', marginBottom: 6 }}>
                   <label style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--admin-gold-soft)', textTransform: 'uppercase', display: 'inline-flex', alignItems: 'center' }}>
-                    <Lock className="size-3" aria-hidden="true" style={{ marginRight: 5 }} /> Internal Recruiter &amp; Interview Notes:
+                    <Lock className="size-4" aria-hidden="true" style={{ marginRight: 5 }} /> Internal Recruiter &amp; Interview Notes:
                   </label>
-                  <span style={{ fontSize: '0.7rem', color: 'var(--admin-text-3)' }}>Visible only to administrators</span>
+                  <span style={{ fontSize: '0.75rem', color: 'var(--admin-text-3)' }}>Visible only to administrators</span>
                 </div>
                 <textarea
                   rows={4}
@@ -829,7 +829,7 @@ export default function ApplicantsManager() {
                     width: '100%',
                     color: 'var(--admin-text-1)',
                     padding: 12,
-                    fontSize: '0.85rem',
+                    fontSize: '0.875rem',
                     lineHeight: 1.5,
                   }}
                 />

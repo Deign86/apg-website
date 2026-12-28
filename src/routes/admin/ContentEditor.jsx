@@ -78,7 +78,7 @@ function ImageInput({ id, value, onChange }) {
       <div className="ce-image-controls">
         <input id={id} type="text" value={value} onChange={(e) => onChange(e.target.value)} placeholder="/uploads/content/... or https://..." />
         <label className="admin-btn admin-btn-secondary admin-btn-sm ce-upload">
-          <Upload className="size-3.5" aria-hidden="true" />
+          <Upload className="size-4" aria-hidden="true" />
           {pct === null ? 'Upload image' : `Uploading ${pct}%`}
           <input type="file" accept="image/jpeg,image/png,image/webp" onChange={onFile} disabled={pct !== null} hidden />
         </label>
@@ -168,7 +168,7 @@ function RepeaterInput({ id, field, value, onChange }) {
         </div>
       ))}
       <button type="button" className="admin-btn admin-btn-secondary admin-btn-sm" onClick={() => onChange([...items, emptyItem(field)])}>
-        <Plus className="size-3.5" aria-hidden="true" /> Add item
+        <Plus className="size-4" aria-hidden="true" /> Add item
       </button>
     </div>
   );
@@ -270,7 +270,7 @@ function AdvancedView({ slug, rows, onChanged }) {
         </div>
       )}
       <button type="button" className="admin-btn admin-btn-secondary admin-btn-sm" style={{ marginTop: 12 }} onClick={() => setEdit({ section_key: '', type: 'text', value: '' })}>
-        <Plus className="size-3.5" aria-hidden="true" /> Add raw key
+        <Plus className="size-4" aria-hidden="true" /> Add raw key
       </button>
 
       {edit && (
@@ -495,7 +495,7 @@ export default function ContentEditor() {
           {page.description && <p className="ce-hint">{page.description}</p>}
           <p className="ce-hint">
             {loading ? 'Loading…' : customizedCount === 0 ? 'All fields show their default wording.' : `${customizedCount} customized field${customizedCount === 1 ? '' : 's'}.`}
-            {page.path && <> <a className="ce-link" href={page.path} target="_blank" rel="noopener noreferrer">View page <ExternalLink className="inline size-3" aria-hidden="true" /></a></>}
+            {page.path && <> <a className="ce-link" href={page.path} target="_blank" rel="noopener noreferrer">View page <ExternalLink className="inline size-4" aria-hidden="true" /></a></>}
           </p>
         </div>
       </div>
@@ -530,7 +530,7 @@ export default function ContentEditor() {
                               onClick={() => (customized ? setResetField(field) : setValue(field, field.default))}
                               title={customized ? 'Delete the saved value and show the default again' : 'Undo this change'}
                             >
-                              <RotateCcw className="size-3.5" aria-hidden="true" /> {customized ? 'Reset to default' : 'Undo'}
+                              <RotateCcw className="size-4" aria-hidden="true" /> {customized ? 'Reset to default' : 'Undo'}
                             </button>
                           )}
                         </span>

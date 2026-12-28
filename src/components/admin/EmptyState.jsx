@@ -4,7 +4,7 @@ export default function EmptyState({ icon: Icon = Database, title, subtitle, act
   return (
     <div className="admin-empty-state">
       <span className="admin-empty-state-icon">
-        <Icon size={18} aria-hidden="true" />
+        <Icon size={20} aria-hidden="true" />
       </span>
       {title && <h3>{title}</h3>}
       {subtitle && <p>{subtitle}</p>}

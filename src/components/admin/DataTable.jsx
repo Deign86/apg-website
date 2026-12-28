@@ -70,7 +70,7 @@ export default function DataTable({
       <span className="admin-toolbar-spacer" />
       {onSearch && (
         <label className="admin-search">
-          <Search size={14} aria-hidden="true" />
+          <Search size={16} aria-hidden="true" />
           <span className="sr-only">Search table</span>
           <input type="search" className="admin-form-input" placeholder="Search" value={search || ''} onChange={e => { setPage(0); onSearch(e.target.value); }} />
         </label>
@@ -129,8 +129,8 @@ export default function DataTable({
                     {col.header}
                     {sortKey === col.key && (
                       sortDir === 'asc'
-                        ? <ArrowUp size={11} aria-hidden="true" style={{ marginLeft: 4 }} />
-                        : <ArrowDown size={11} aria-hidden="true" style={{ marginLeft: 4 }} />
+                        ? <ArrowUp size={16} aria-hidden="true" style={{ marginLeft: 4 }} />
+                        : <ArrowDown size={16} aria-hidden="true" style={{ marginLeft: 4 }} />
                     )}
                   </th>
                 );

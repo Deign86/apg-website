@@ -288,10 +288,10 @@ export default function InquiriesManager() {
         description="Every contact, listing, and feedback form from all APG sites, plus newsletter sign-ups. Each one is also emailed to the team."
         actions={<>
           <button type="button" className="admin-btn admin-btn-secondary" onClick={() => setReloadKey((k) => k + 1)} disabled={loading}>
-            <RotateCw size={14} aria-hidden="true" /> Refresh
+            <RotateCw size={16} aria-hidden="true" /> Refresh
           </button>
           <a className="admin-btn admin-btn-primary" href={`${API}?action=export&${query}`} download>
-            <Download size={14} aria-hidden="true" /> Export CSV
+            <Download size={16} aria-hidden="true" /> Export CSV
           </a>
         </>}
       />
@@ -310,7 +310,7 @@ export default function InquiriesManager() {
 
       <div className="admin-toolbar">
         <label className="admin-search">
-          <Search size={14} aria-hidden="true" />
+          <Search size={16} aria-hidden="true" />
           <span className="sr-only">Search inquiries</span>
           <input
             type="search"
@@ -356,12 +356,12 @@ export default function InquiriesManager() {
             {filters.status === 'archived' ? (
               can('delete') && (
                 <button type="button" className="admin-btn admin-btn-ghost admin-btn-sm admin-btn-ghost-danger" onClick={() => setBulk('delete_archived')} disabled={loading || rows.length === 0}>
-                  <Trash2 size={14} aria-hidden="true" /> Delete archived
+                  <Trash2 size={16} aria-hidden="true" /> Delete archived
                 </button>
               )
             ) : (
               <button type="button" className="admin-btn admin-btn-secondary admin-btn-sm" onClick={() => setBulk('archive_replied')} disabled={loading} title="Move every replied inquiry in this view to Archived">
-                <Archive size={14} aria-hidden="true" /> Archive replied
+                <Archive size={16} aria-hidden="true" /> Archive replied
               </button>
             )}
           </>
@@ -394,7 +394,7 @@ export default function InquiriesManager() {
                   <td>
                     {can('delete') && (
                       <button type="button" className="admin-icon-btn admin-icon-btn-danger" title="Remove subscriber" aria-label={`Remove ${r.email}`} onClick={() => setDeleteTarget(r)}>
-                        <Trash2 size={15} aria-hidden="true" />
+                        <Trash2 size={16} aria-hidden="true" />
                       </button>
                     )}
                   </td>
@@ -443,11 +443,11 @@ export default function InquiriesManager() {
                   <td>
                     <div className="admin-row-actions">
                       <button type="button" className="admin-icon-btn" title="Open" aria-label={`Open inquiry from ${r.name}`} onClick={() => openDetail(r)}>
-                        <Eye size={15} aria-hidden="true" />
+                        <Eye size={16} aria-hidden="true" />
                       </button>
                       {can('delete') && (
                         <button type="button" className="admin-icon-btn admin-icon-btn-danger" title="Delete" aria-label={`Delete inquiry from ${r.name}`} onClick={() => setDeleteTarget(r)}>
-                          <Trash2 size={15} aria-hidden="true" />
+                          <Trash2 size={16} aria-hidden="true" />
                         </button>
                       )}
                     </div>
@@ -483,9 +483,9 @@ export default function InquiriesManager() {
             </div>
             <div className="admin-modal-body inquiries-detail">
               <div className="inquiries-contact">
-                <a className="inquiries-link" href={`mailto:${active.email}`}><Mail size={14} aria-hidden="true" /> {active.email}</a>
+                <a className="inquiries-link" href={`mailto:${active.email}`}><Mail size={16} aria-hidden="true" /> {active.email}</a>
                 {active.phone && (
-                  <a className="inquiries-link" href={`tel:${String(active.phone).replace(/[^\d+]/g, '')}`}><Phone size={14} aria-hidden="true" /> {active.phone}</a>
+                  <a className="inquiries-link" href={`tel:${String(active.phone).replace(/[^\d+]/g, '')}`}><Phone size={16} aria-hidden="true" /> {active.phone}</a>
                 )}
               </div>
 
@@ -565,7 +565,7 @@ export default function InquiriesManager() {
             <div className="admin-modal-footer">
               {can('delete') && (
                 <button type="button" className="admin-btn admin-btn-danger" onClick={() => setDeleteTarget(active)}>
-                  <Trash2 size={14} aria-hidden="true" /> Delete
+                  <Trash2 size={16} aria-hidden="true" /> Delete
                 </button>
               )}
               {active.kind !== 'newsletter' && (replyOpen ? (
@@ -574,14 +574,14 @@ export default function InquiriesManager() {
                     Cancel
                   </button>
                   <button type="submit" form="inquiry-reply-form" className="admin-btn admin-btn-primary" disabled={sending || !replyText.trim()}>
-                    <Send size={14} aria-hidden="true" /> {sending ? 'Sending…' : 'Send reply'}
+                    <Send size={16} aria-hidden="true" /> {sending ? 'Sending…' : 'Send reply'}
                   </button>
                 </>
               ) : (
                 <>
                   <OpenInMailMenu email={active.email} subject={replySubject} label="Open in mail app" />
                   <button type="button" className="admin-btn admin-btn-primary" onClick={() => setReplyOpen(true)}>
-                    <Reply size={14} aria-hidden="true" /> Reply
+                    <Reply size={16} aria-hidden="true" /> Reply
                   </button>
                 </>
               ))}
