@@ -10,7 +10,7 @@ const TAG = 'deploy-test-1';
 
 // The update script runs on the server (Linux); Windows has no flock or mysqldump to stand in for.
 describe('hostinger-update.sh', { skip: process.platform === 'win32' }, () => {
-  it('finishes when the next minute\'s cron job empties the script while it runs', () => {
+  it('finishes when cron empties the script while it runs and the download breaks once', () => {
     const home = mkdtempSync(join(tmpdir(), 'apg-update-'));
     try {
       const site = join(home, 'domains/alphapremiergroup.com');
@@ -29,8 +29,17 @@ describe('hostinger-update.sh', { skip: process.platform === 'win32' }, () => {
       const script = join(home, 'hostinger-update.sh');
       copyFileSync(new URL('../../tools/hostinger-update.sh', import.meta.url), script);
       const stub = (name, body) => writeFileSync(join(bin, name), `#!/bin/bash\n${body}\n`, { mode: 0o755 });
-      // Stands in for the download, and for the cron job that empties the script during it.
-      stub('curl', `: > "${script}"\nwhile [ "$1" != "-o" ]; do shift; done\ncp "${home}/bundle.tar.gz" "$2"`);
+      // Stands in for the cron job that empties the script during the download, and for a download that
+      // breaks halfway the first time, as curl's error 92 did on Dec 28, 2026.
+      stub('curl', [
+        `: > "${script}"`,
+        `[[ " $* " == *" -C - "* ]] || exit 2`,
+        'while [ "$1" != "-o" ]; do shift; done',
+        `size=$(stat -c %s "${home}/bundle.tar.gz"); have=$(stat -c %s "$2" 2>/dev/null || echo 0)`,
+        `if [ "$have" = 0 ]; then head -c $((size / 2)) "${home}/bundle.tar.gz" > "$2"; exit 92; fi`,
+        `tail -c +$((have + 1)) "${home}/bundle.tar.gz" >> "$2"`,
+      ].join('\n'));
+      stub('sleep', 'true');
       stub('mysqldump', 'echo dump');
       stub('php', 'true');
 

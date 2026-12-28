@@ -26,8 +26,15 @@ echo "== $TAG start $(date -u)"
 
 tar -czf "releases/pre-$TAG.tar.gz" --exclude=public_html/uploads public_html
 rm -rf releases/stage && mkdir releases/stage
-# GitHub sometimes accepts the connection and sends nothing: give up on that after a minute and try again.
-curl -fsSL --speed-limit 1 --speed-time 60 --retry 4 --retry-delay 10 -o releases/stage.tar.gz "$URL"
+# The bundle is about 200 MB, and the connection to GitHub can stall or break partway: go on from where it
+# stopped, up to 8 times. curl's own --retry covers only some of these errors. HTTP/1.1, as HTTP/2 streams broke.
+rm -f releases/stage.tar.gz
+for try in 1 2 3 4 5 6 7 8; do
+  if curl -fsSL --http1.1 --connect-timeout 30 --speed-limit 1 --speed-time 60 -C - -o releases/stage.tar.gz "$URL"; then break; fi
+  echo "download stopped (try $try of 8)"
+  [ "$try" -lt 8 ] || exit 1
+  sleep 5
+done
 tar -xzf releases/stage.tar.gz -C releases/stage
 test -f releases/stage/index.html && test -f releases/stage/.htaccess && test -f releases/stage/api/config.php
 
