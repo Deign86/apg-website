@@ -4,6 +4,9 @@
 #   usage: hostinger-update.sh <release-tag>
 # Keeps server-only state (public_html/.env, public_html/uploads/). Snapshots the current
 # docroot (minus uploads) to ../releases/pre-<tag>.tar.gz first, so a bad deploy can be undone.
+# The cron job downloads this file again every minute, over the copy that is running. The braces make bash
+# read all of it before it starts; without them it can find the file empty and stop, without an error.
+{
 set -euo pipefail
 shopt -s dotglob nullglob
 
@@ -23,7 +26,8 @@ echo "== $TAG start $(date -u)"
 
 tar -czf "releases/pre-$TAG.tar.gz" --exclude=public_html/uploads public_html
 rm -rf releases/stage && mkdir releases/stage
-curl -fsSL -o releases/stage.tar.gz "$URL"
+# GitHub sometimes accepts the connection and sends nothing: give up on that after a minute and try again.
+curl -fsSL --speed-limit 1 --speed-time 60 --retry 4 --retry-delay 10 -o releases/stage.tar.gz "$URL"
 tar -xzf releases/stage.tar.gz -C releases/stage
 test -f releases/stage/index.html && test -f releases/stage/.htaccess && test -f releases/stage/api/config.php
 
@@ -60,3 +64,5 @@ rm -f "$CNF"
 
 touch "releases/$TAG.done"
 echo "== $TAG done $(date -u)"
+exit 0
+}
