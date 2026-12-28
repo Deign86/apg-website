@@ -131,7 +131,7 @@ export default function Login() {
           >
             {error && (
               <div className="admin-login-error" role="alert">
-                <CircleAlert size={15} aria-hidden="true" style={{ flexShrink: 0, marginTop: 1 }} />
+                <CircleAlert size={16} aria-hidden="true" style={{ flexShrink: 0, marginTop: 1 }} />
                 <span>{error}</span>
               </div>
             )}
@@ -140,13 +140,13 @@ export default function Login() {
               <>
                 {mode === 'login' && sessionExpired && !error && (
                   <div role="status" style={{ ...noticeStyle, color: 'var(--admin-gold-soft)' }}>
-                    <CircleAlert size={15} aria-hidden="true" style={{ flexShrink: 0, marginTop: 1 }} />
+                    <CircleAlert size={16} aria-hidden="true" style={{ flexShrink: 0, marginTop: 1 }} />
                     <span>Your session expired. Please sign in again.</span>
                   </div>
                 )}
                 {mode === 'done' && (
                   <div role="status" style={noticeStyle}>
-                    <CheckCircle2 size={15} aria-hidden="true" style={{ flexShrink: 0, marginTop: 1 }} />
+                    <CheckCircle2 size={16} aria-hidden="true" style={{ flexShrink: 0, marginTop: 1 }} />
                     <span>Password updated. Sign in with your new password.</span>
                   </div>
                 )}
@@ -185,7 +185,7 @@ export default function Login() {
             {mode === 'reset' && (
               <>
                 <div role="status" style={noticeStyle}>
-                  <MailCheck size={15} aria-hidden="true" style={{ flexShrink: 0, marginTop: 1 }} />
+                  <MailCheck size={16} aria-hidden="true" style={{ flexShrink: 0, marginTop: 1 }} />
                   <span>If {email} is an admin account, a code was sent to the company security inbox. It expires in 10 minutes.</span>
                 </div>
                 {resetField('code', '6-digit code', { type: 'text', inputMode: 'numeric', autoComplete: 'one-time-code', pattern: '\\d{6}', maxLength: 6 })}

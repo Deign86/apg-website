@@ -11,12 +11,12 @@ export default function Topbar({ onToggleSidebar }) {
   return (
     <header className="admin-topbar">
       <button className="admin-drawer-toggle" onClick={onToggleSidebar} aria-label="Toggle navigation menu">
-        <Menu size={18} aria-hidden="true" />
+        <Menu size={20} aria-hidden="true" />
       </button>
       <div className="admin-topbar-title">Admin Panel</div>
       <div className="admin-topbar-right">
         <Link to="/" className="admin-view-site" rel="noopener noreferrer" target="_blank" aria-label="View site">
-          <ExternalLink size={13} aria-hidden="true" /> <span className="admin-topbar-label">View site</span>
+          <ExternalLink size={16} aria-hidden="true" /> <span className="admin-topbar-label">View site</span>
         </Link>
         {profile && (
           <>
@@ -25,7 +25,7 @@ export default function Topbar({ onToggleSidebar }) {
               {profile.name || profile.email}
             </span>
             <button type="button" className="admin-btn admin-btn-ghost admin-btn-sm" onClick={() => setPwOpen(true)} aria-label="Change password">
-              <KeyRound size={13} aria-hidden="true" /> <span className="admin-topbar-label">Change password</span>
+              <KeyRound size={16} aria-hidden="true" /> <span className="admin-topbar-label">Change password</span>
             </button>
           </>
         )}

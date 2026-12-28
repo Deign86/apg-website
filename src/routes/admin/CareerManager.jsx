@@ -486,7 +486,7 @@ export default function CareerManager() {
                   {form.requirements.length > 0 && (
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 6, maxHeight: 150, overflowY: 'auto' }}>
                       {form.requirements.map((req, idx) => (
-                        <div key={idx} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'rgba(18, 14, 5, 0.9)', padding: '6px 10px', borderRadius: 8, fontSize: '0.8rem', color: 'var(--admin-text-1)', border: '1px solid rgba(212, 175, 55, 0.3)' }}>
+                        <div key={idx} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'rgba(18, 14, 5, 0.9)', padding: '6px 10px', borderRadius: 8, fontSize: '0.8125rem', color: 'var(--admin-text-1)', border: '1px solid rgba(212, 175, 55, 0.3)' }}>
                           <span style={{ minWidth: 0, overflowWrap: 'anywhere' }}>&bull; {req}</span>
                           <button type="button" onClick={() => handleRemoveRequirement(idx)} aria-label="Remove requirement" style={{ background: 'none', border: 'none', color: 'var(--admin-red)', cursor: 'pointer', fontSize: '1rem', flexShrink: 0, minWidth: 40, minHeight: 40 }}>&times;</button>
                         </div>
@@ -511,7 +511,7 @@ export default function CareerManager() {
                   {form.responsibilities.length > 0 && (
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 6, maxHeight: 150, overflowY: 'auto' }}>
                       {form.responsibilities.map((item, idx) => (
-                        <div key={idx} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'rgba(18, 14, 5, 0.9)', padding: '6px 10px', borderRadius: 8, fontSize: '0.8rem', color: 'var(--admin-text-1)', border: '1px solid rgba(212, 175, 55, 0.3)' }}>
+                        <div key={idx} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'rgba(18, 14, 5, 0.9)', padding: '6px 10px', borderRadius: 8, fontSize: '0.8125rem', color: 'var(--admin-text-1)', border: '1px solid rgba(212, 175, 55, 0.3)' }}>
                           <span style={{ minWidth: 0, overflowWrap: 'anywhere' }}>&bull; {item}</span>
                           <button type="button" onClick={() => handleRemoveResponsibility(idx)} aria-label="Remove responsibility" style={{ background: 'none', border: 'none', color: 'var(--admin-red)', cursor: 'pointer', fontSize: '1rem', flexShrink: 0, minWidth: 40, minHeight: 40 }}>&times;</button>
                         </div>
@@ -521,7 +521,7 @@ export default function CareerManager() {
                 </div>
               </div>
 
-              <label style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--admin-text-2)', fontSize: '0.85rem' }}>
+              <label style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--admin-text-2)', fontSize: '0.875rem' }}>
                 <input
                   type="checkbox"
                   checked={form.is_featured}
@@ -529,7 +529,7 @@ export default function CareerManager() {
                 />
                 Feature this opening (highlighted on the enterprise careers page)
               </label>
-              <label style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--admin-text-2)', fontSize: '0.85rem' }}>
+              <label style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--admin-text-2)', fontSize: '0.875rem' }}>
                 <input
                   type="checkbox"
                   checked={form.require_photo}
@@ -537,7 +537,7 @@ export default function CareerManager() {
                 />
                 Require a 2x2 photo (square ID photo, at least 600×600 px)
               </label>
-              <label style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--admin-text-2)', fontSize: '0.85rem' }}>
+              <label style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--admin-text-2)', fontSize: '0.875rem' }}>
                 <input
                   type="checkbox"
                   checked={form.ask_portfolio}

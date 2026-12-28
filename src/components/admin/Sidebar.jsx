@@ -129,7 +129,7 @@ export default function Sidebar({ open, onClose }) {
       </nav>
       <div className="admin-sidebar-footer">
         <button className="admin-logout-btn" onClick={() => setConfirmLogout(true)}>
-          <LogOut size={15} aria-hidden="true" /> Log out
+          <LogOut size={16} aria-hidden="true" /> Log out
         </button>
       </div>
     </aside>

@@ -6,9 +6,9 @@ const ToastContext = createContext(null);
 let toastId = 0;
 
 function ToastIcon({ type }) {
-  if (type === 'success') return <CheckCircle2 size={15} className="admin-toast-icon admin-toast-icon-success" aria-hidden="true" />;
-  if (type === 'error') return <CircleAlert size={15} className="admin-toast-icon admin-toast-icon-error" aria-hidden="true" />;
-  return <Info size={15} className="admin-toast-icon admin-toast-icon-info" aria-hidden="true" />;
+  if (type === 'success') return <CheckCircle2 size={16} className="admin-toast-icon admin-toast-icon-success" aria-hidden="true" />;
+  if (type === 'error') return <CircleAlert size={16} className="admin-toast-icon admin-toast-icon-error" aria-hidden="true" />;
+  return <Info size={16} className="admin-toast-icon admin-toast-icon-info" aria-hidden="true" />;
 }
 
 export function ToastProvider({ children }) {

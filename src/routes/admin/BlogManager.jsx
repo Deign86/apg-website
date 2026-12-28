@@ -602,7 +602,7 @@ export default function BlogManager() {
                       {uploadingCover ? `Uploading... ${uploadPct}%` : 'Upload image file'}
                       <input type="file" accept="image/jpeg,image/png,image/webp" style={{ display: 'none' }} onChange={handleCoverFile} disabled={uploadingCover} />
                     </label>
-                    {uploadingCover && <span style={{ color: 'var(--admin-text-3)', fontSize: '0.8rem' }}>{uploadPct}%</span>}
+                    {uploadingCover && <span style={{ color: 'var(--admin-text-3)', fontSize: '0.8125rem' }}>{uploadPct}%</span>}
                   </div>
                   {form.cover_image_url ? (
                     <img
@@ -642,8 +642,8 @@ export default function BlogManager() {
                     required
                   />
                   <div style={{ border: '1px solid var(--admin-line)', borderRadius: 6, padding: 10, minHeight: 120, maxHeight: 320, overflowY: 'auto', background: 'var(--admin-surface-3)' }}>
-                    <div style={{ color: 'var(--admin-text-3)', fontSize: '0.7rem', marginBottom: 6 }}>LIVE PREVIEW</div>
-                    <div style={{ color: 'var(--admin-text-1)', fontSize: '0.85rem', overflowWrap: 'anywhere' }}>{renderArticlePreview(form.content)}</div>
+                    <div style={{ color: 'var(--admin-text-3)', fontSize: '0.75rem', marginBottom: 6 }}>LIVE PREVIEW</div>
+                    <div style={{ color: 'var(--admin-text-1)', fontSize: '0.875rem', overflowWrap: 'anywhere' }}>{renderArticlePreview(form.content)}</div>
                   </div>
                 </div>
               </div>
@@ -672,7 +672,7 @@ export default function BlogManager() {
                 </div>
               </div>
 
-              <label style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--admin-text-2)', fontSize: '0.85rem' }}>
+              <label style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--admin-text-2)', fontSize: '0.875rem' }}>
                 <input
                   type="checkbox"
                   checked={form.is_featured}

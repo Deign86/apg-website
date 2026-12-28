@@ -9,6 +9,7 @@ import ChatText from '@/components/ChatText';
 import { ENTERPRISE_TABS } from '@/data/enterprises';
 import {
   RefreshCw,
+  Search,
   Bot,
   Hourglass,
   Zap,
@@ -75,7 +76,7 @@ const SessionItem = React.memo(function SessionItem({ session: s, isSelected, on
         <span className="admin-chat-enterprise">{ENTERPRISE_NAMES[s.enterprise_slug] || s.enterprise_slug}</span>
         {isWaiting ? (
           <span className="admin-chat-wait-time tabular-nums">
-            <Hourglass className="size-3.5" aria-hidden="true" /> Waiting {formatWaitTime(s.wait_seconds)}
+            <Hourglass className="size-4" aria-hidden="true" /> Waiting {formatWaitTime(s.wait_seconds)}
           </span>
         ) : (
           <StatusPill status={pillStatus(s.status)} />
@@ -466,7 +467,7 @@ export default function LiveChat() {
         description="Real-time triage and live broker handoff across all Alpha Premier enterprises."
         actions={
           <button className="admin-btn admin-btn-secondary" onClick={() => { fetchSessions(false); if (showsClosed) loadClosed(0); }}>
-            <RefreshCw className="size-3.5" aria-hidden="true" /> Refresh
+            <RefreshCw className="size-4" aria-hidden="true" /> Refresh
           </button>
         }
       />
@@ -490,7 +491,7 @@ export default function LiveChat() {
                   className={`admin-chat-tab-btn${isActive ? ' active' : ''}`}
                   onClick={() => setActiveTab(tab.id)}
                 >
-                  <tab.Icon className="size-3.5" aria-hidden="true" />
+                  <tab.Icon className="size-4" aria-hidden="true" />
                   <span>{tab.label}</span>
                   <span className={`admin-chat-tab-count tabular-nums ${tab.id === 'waiting_for_agent' && count > 0 ? 'waiting' : ''}`}>
                     {count}
@@ -502,15 +503,17 @@ export default function LiveChat() {
 
           {/* Search box */}
           <div style={{ padding: '8px 12px', borderBottom: '1px solid var(--admin-border)' }}>
-            <input
-              type="search"
-              aria-label="Search conversations"
-              placeholder="Search visitor or message"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="admin-form-input"
-              style={{ width: '100%' }}
-            />
+            <div className="admin-search" style={{ maxWidth: 'none' }}>
+              <Search size={16} aria-hidden="true" />
+              <input
+                type="search"
+                aria-label="Search conversations"
+                placeholder="Search visitor or message"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="admin-form-input"
+              />
+            </div>
           </div>
 
           {/* Sessions List */}
@@ -521,7 +524,7 @@ export default function LiveChat() {
                 <small>Loading conversations...</small>
               </div>
             ) : filteredSessions.length === 0 ? (
-              <div style={{ padding: 30, textAlign: 'center', color: 'var(--admin-text-3)', fontSize: '0.85rem' }}>
+              <div style={{ padding: 30, textAlign: 'center', color: 'var(--admin-text-3)', fontSize: '0.875rem' }}>
                 <MessageCircle className="mx-auto mb-2 size-7 opacity-50" aria-hidden="true" />
                 No conversations in this view
               </div>
@@ -559,7 +562,7 @@ export default function LiveChat() {
                 <div className="admin-chat-main-info">
                   <h3>
                     <span>{selectedSession.visitor_name || `Visitor #${selectedSession.id}`}</span>
-                    <span className="admin-chat-enterprise" style={{ fontSize: '0.8rem' }}>
+                    <span className="admin-chat-enterprise" style={{ fontSize: '0.8125rem' }}>
                       {ENTERPRISE_NAMES[selectedSession.enterprise_slug] || selectedSession.enterprise_slug}
                     </span>
                     <StatusPill status={pillStatus(selectedSession.status)} />
@@ -581,11 +584,11 @@ export default function LiveChat() {
                           disabled={claiming}
                           title="Connect to visitor and take over the conversation"
                         >
-                          <Zap className="size-3.5" aria-hidden="true" /> {claiming ? 'Connecting...' : (selectedSession.status === 'waiting_for_agent' ? 'Claim & Connect' : 'Connect & Take Over')}
+                          <Zap className="size-4" aria-hidden="true" /> {claiming ? 'Connecting...' : (selectedSession.status === 'waiting_for_agent' ? 'Claim & Connect' : 'Connect & Take Over')}
                         </button>
                       ) : (
                         <span style={{ fontSize: '0.75rem', color: 'var(--admin-green)', display: 'flex', alignItems: 'center', gap: 6, marginRight: 4, background: 'rgba(70, 184, 124, 0.12)', padding: '4px 8px', borderRadius: 4 }}>
-                          <CheckCircle2 className="size-3.5" aria-hidden="true" /> Live with {selectedSession.assigned_admin_name || 'Admin'}
+                          <CheckCircle2 className="size-4" aria-hidden="true" /> Live with {selectedSession.assigned_admin_name || 'Admin'}
                         </span>
                       )}
                       <button
@@ -593,7 +596,7 @@ export default function LiveChat() {
                         onClick={() => setCloseConfirmOpen(true)}
                         title="Mark session as resolved and closed"
                       >
-                        <X className="size-3.5" aria-hidden="true" /> Close Chat
+                        <X className="size-4" aria-hidden="true" /> Close Chat
                       </button>
                     </>
                   )}
@@ -636,12 +639,12 @@ export default function LiveChat() {
                     disabled={sending || !replyText.trim()}
                     style={{ height: 44, padding: '0 20px' }}
                   >
-                    <Send className="size-3.5" aria-hidden="true" /> {sending ? 'Sending...' : 'Send'}
+                    <Send className="size-4" aria-hidden="true" /> {sending ? 'Sending...' : 'Send'}
                   </button>
                 </div>
               ) : (
-                <div style={{ padding: 14, textAlign: 'center', background: 'var(--admin-surface-2)', borderTop: '1px solid var(--admin-border)', color: 'var(--admin-text-3)', fontSize: '0.85rem' }}>
-                  <Lock className="mr-1.5 inline size-3.5" aria-hidden="true" /> This conversation is closed.
+                <div style={{ padding: 14, textAlign: 'center', background: 'var(--admin-surface-2)', borderTop: '1px solid var(--admin-border)', color: 'var(--admin-text-3)', fontSize: '0.875rem' }}>
+                  <Lock className="mr-1.5 inline size-4" aria-hidden="true" /> This conversation is closed.
                 </div>
               )}
             </>

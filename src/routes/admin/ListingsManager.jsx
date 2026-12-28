@@ -53,7 +53,7 @@ function SyncBanner({ status }) {
   const failed = !status.ok;
   return (
     <div className={`admin-alert listings-sync${failed ? ' admin-alert-error' : ''}`} role={failed ? 'alert' : 'status'}>
-      {failed ? <TriangleAlert size={15} aria-hidden="true" /> : <RefreshCw size={15} aria-hidden="true" />}
+      {failed ? <TriangleAlert size={16} aria-hidden="true" /> : <RefreshCw size={16} aria-hidden="true" />}
       <div>
         {failed ? (
           <>
@@ -82,7 +82,7 @@ function Toggle({ on, label, onClick, disabled, Icon }) {
       onClick={onClick}
       disabled={disabled}
     >
-      <Icon size={13} aria-hidden="true" /> {label}
+      <Icon size={16} aria-hidden="true" /> {label}
     </button>
   );
 }
@@ -230,15 +230,15 @@ export default function ListingsManager() {
         description="Alpha Premier Realty listings from the APR Google Drive. Hide, feature, reorder, or re-price them on the website."
         actions={<>
           <button type="button" className="admin-btn admin-btn-secondary" onClick={load} disabled={loading}>
-            <RotateCw size={14} aria-hidden="true" /> Refresh
+            <RotateCw size={16} aria-hidden="true" /> Refresh
           </button>
           {driveRoot && (
             <a className="admin-btn admin-btn-secondary" href={driveFolderUrl(driveRoot)} target="_blank" rel="noopener noreferrer">
-              <FolderOpen size={14} aria-hidden="true" /> Open Drive folder
+              <FolderOpen size={16} aria-hidden="true" /> Open Drive folder
             </a>
           )}
           <a className="admin-btn admin-btn-primary" href={PUBLIC_PAGE} target="_blank" rel="noopener noreferrer">
-            <ExternalLink size={14} aria-hidden="true" /> View on site
+            <ExternalLink size={16} aria-hidden="true" /> View on site
           </a>
         </>}
       />
@@ -246,7 +246,7 @@ export default function ListingsManager() {
       <SyncBanner status={status} />
 
       <section className="admin-card admin-notice listings-notice">
-        <h4><Building2 size={14} aria-hidden="true" /> Where listings come from</h4>
+        <h4><Building2 size={16} aria-hidden="true" /> Where listings come from</h4>
         <p>
           New listings, photos, details and SOLD moves are managed in the APR Google Drive folder and reach the
           website on the next sync. Settings here only change how a listing appears on the website (and in the chat
@@ -262,7 +262,7 @@ export default function ListingsManager() {
           options={VIEWS.map((v) => ({ value: v.id, label: v.label, count: counts[v.id] }))}
         />
         <label className="admin-search">
-          <Search size={14} aria-hidden="true" />
+          <Search size={16} aria-hidden="true" />
           <span className="sr-only">Search listings</span>
           <input
             type="search"
@@ -338,16 +338,16 @@ export default function ListingsManager() {
                     <td>
                       <div className="admin-row-actions">
                         <button type="button" className="admin-icon-btn" title="Edit order, price and note" aria-label={`Edit ${l.ref}`} onClick={() => openEdit(l)}>
-                          <Pen size={15} aria-hidden="true" />
+                          <Pen size={16} aria-hidden="true" />
                         </button>
                         {l.drive_folder && (
                           <a className="admin-icon-btn" href={driveFolderUrl(l.drive_folder)} target="_blank" rel="noopener noreferrer" title="Open this listing's Drive folder" aria-label={`Open Drive folder for ${l.ref}`}>
-                            <FolderOpen size={15} aria-hidden="true" />
+                            <FolderOpen size={16} aria-hidden="true" />
                           </a>
                         )}
                         {!o.hidden && (
                           <a className="admin-icon-btn" href={`${PUBLIC_PAGE}/${encodeURIComponent(l.ref)}`} target="_blank" rel="noopener noreferrer" title="View on site" aria-label={`View ${l.ref} on site`}>
-                            <ExternalLink size={15} aria-hidden="true" />
+                            <ExternalLink size={16} aria-hidden="true" />
                           </a>
                         )}
                       </div>

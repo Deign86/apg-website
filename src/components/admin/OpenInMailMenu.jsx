@@ -40,8 +40,8 @@ export default function OpenInMailMenu({ email, subject, label, compact = false 
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
       >
-        <Mail size={compact ? 13 : 14} aria-hidden="true" /> {label}
-        <ChevronDown size={13} aria-hidden="true" />
+        <Mail size={16} aria-hidden="true" /> {label}
+        <ChevronDown size={16} aria-hidden="true" />
       </button>
       {open && (
         <ul className="mail-menu-list" role="menu" aria-label="Open the reply in">
