@@ -43,7 +43,7 @@ database are never touched.
      never by Apache/LiteSpeed in production, and is off by default.
    - `:8002` with production limits: `tests/api/rate-limits.test.mjs` proves the caps still work.
    - Mail goes through PHP's `mail()` to `tests/support/sendmail.mjs`, which writes `.eml` files to
-     `MAIL_SINK_DIR` or drops them when it is unset, so a test run can never send real email. Gemini and Turnstile are off.
+     `MAIL_SINK_DIR` or drops them when it is unset, so a test run can never send real email. Claude, Gemini and Turnstile are off.
 3. **Browser targets** (e2e only): a production build (`vite build --mode test`, so the live Turnstile
    site key in `.env.production` stays out) served by `vite preview` on `:5180`, plus a Vite dev server on
    `:5181` for the dev-only checks (`dev-server.spec.mjs`: unbundled modules and the `/api` proxy rules

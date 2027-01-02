@@ -6,7 +6,7 @@
 require_once __DIR__ . '/../config.php';
 require_once __DIR__ . '/../db.php';
 require_once __DIR__ . '/../lib/Mailer.php';
-require_once __DIR__ . '/../lib/Gemini.php';
+require_once __DIR__ . '/../lib/Claude.php';
 require_once __DIR__ . '/../lib/Profanity.php';
 require_once __DIR__ . '/live-context.php';
 
@@ -47,7 +47,7 @@ $messageLength = preg_match_all('/./us', $messageText);
 if ($messageLength === false || $messageLength > 2000) {
     sendJson(['success' => false, 'error' => 'Message must be valid UTF-8 and no more than 2000 characters'], 400);
 }
-// Masked before it is stored, sent to Gemini or quoted in the handoff email.
+// Masked before it is stored, sent to the AI or quoted in the handoff email.
 $messageText = censorProfanity($messageText);
 
 // Fetch current session
@@ -337,7 +337,7 @@ function matchFaqReply($slug, $text, bool $generic = true) {
 }
 
 /**
- * Answers a visitor message with Gemini grounded in api/data/knowledge.md.
+ * Answers a visitor message with Claude (or Gemini, its fallback) grounded in api/data/knowledge.md.
  * Visitor text only ever travels in user turns; the system prompt is fixed text + the KB.
  * Returns ['reply' => string, 'needs_human' => bool, 'reason' => string, 'business' => ?string slug]
  * or null to fall back.
@@ -499,7 +499,7 @@ function askChatAssistant(string $siteSlug, array $titles, array $history, strin
     foreach (array_slice(array_slice($history, 0, -1), -10) as $h) {
         $role = $h['sender'] === 'visitor' ? 'user' : 'model';
         if ($turns === [] && $role === 'model') {
-            continue; // Gemini conversations must open with a user turn.
+            continue; // Conversations must open with a user turn.
         }
         $last = count($turns) - 1;
         if ($last >= 0 && $turns[$last]['role'] === $role) {
@@ -524,7 +524,7 @@ function askChatAssistant(string $siteSlug, array $titles, array $history, strin
         'required' => ['reply', 'needs_human', 'reason'],
     ];
 
-    $result = geminiGenerate($system, [['text' => $messageText]], $schema, $turns, 20);
+    $result = aiGenerate($system, [['text' => $messageText]], $schema, $turns, 20);
     if (!is_array($result) || !is_string($result['reply'] ?? null) || !is_bool($result['needs_human'] ?? null)) {
         if ($result !== null) {
             error_log('Chat assistant: model reply missing required fields');
@@ -629,7 +629,7 @@ $handoffMsg = "Connecting you to a live representative. Our team has been notifi
 // question is asked on SwiftClear, so the alert reaches the right team.
 $handoffSlug = (string)$session['enterprise_slug'];
 $aiReply = null;
-$aiAnswer = (!$isExplicitHandoff && geminiEnabled() && chatAiAllowed($sessionId, $messageText))
+$aiAnswer = (!$isExplicitHandoff && aiEnabled() && chatAiAllowed($sessionId, $messageText))
     ? askChatAssistant(resolveEnterpriseSlug((string)$session['enterprise_slug'], 'corporate'), $enterpriseTitles, $history, $messageText)
     : null;
 

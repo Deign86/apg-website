@@ -6,6 +6,16 @@
  */
 
 function googleDriveToken(): ?string {
+    return googleToken(['scope' => 'https://www.googleapis.com/auth/drive.readonly'], 'access_token');
+}
+
+/** A token that says which service account this is, good only at $audience and for an hour; null on failure. */
+function googleIdentityToken(string $audience): ?string {
+    return googleToken(['target_audience' => $audience], 'id_token');
+}
+
+/** Signs in as the service account in GOOGLE_SA_KEY_B64, asking for $claim; returns the token Google gives as $field. */
+function googleToken(array $claim, string $field): ?string {
     $key = json_decode((string)base64_decode((string)getenv('GOOGLE_SA_KEY_B64'), true), true);
     if (!is_array($key) || empty($key['client_email']) || empty($key['private_key'])) {
         error_log('GoogleDrive: GOOGLE_SA_KEY_B64 missing or invalid');
@@ -16,11 +26,10 @@ function googleDriveToken(): ?string {
     $now = time();
     $unsigned = $b64url(json_encode(['alg' => 'RS256', 'typ' => 'JWT'])) . '.' . $b64url(json_encode([
         'iss' => $key['client_email'],
-        'scope' => 'https://www.googleapis.com/auth/drive.readonly',
         'aud' => $tokenUri,
         'iat' => $now,
         'exp' => $now + 3600,
-    ]));
+    ] + $claim));
     if (!openssl_sign($unsigned, $signature, $key['private_key'], OPENSSL_ALGO_SHA256)) {
         error_log('GoogleDrive: could not sign JWT');
         return null;
@@ -30,7 +39,7 @@ function googleDriveToken(): ?string {
         'assertion' => $unsigned . '.' . $b64url($signature),
     ]);
     $json = $response === null ? null : json_decode($response, true);
-    return is_string($json['access_token'] ?? null) ? $json['access_token'] : null;
+    return is_string($json[$field] ?? null) ? $json[$field] : null;
 }
 
 /** GET (or form POST when $form is given) with an optional bearer token; returns the body or null. */
