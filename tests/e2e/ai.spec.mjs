@@ -44,12 +44,14 @@ test('careers: HR reads Claude\'s score and reasons on an application', async ({
   } });
   expect(job.status, job.text).toBe(201);
   const email = `${uid('screened')}@apg.test`;
+  // Letters only, and its own in each run: HR finds the applicant by name.
+  const name = `Liza ${uid().replace(/[^a-z0-9]/gi, '').replace(/\d/g, (d) => 'abcdefghij'[d])}`;
   try {
     await withAi(page, '**/api/applicants.php*');
     await page.goto(`/careers/apply?job=${job.data.id}`, { waitUntil: 'networkidle' });
     const opened = Date.now();
     const form = page.getByRole('main');
-    await form.getByRole('textbox', { name: /full name/i }).fill('Liza Ramos');
+    await form.getByRole('textbox', { name: /full name/i }).fill(name);
     await form.getByRole('textbox', { name: /email address/i }).fill(email);
     await form.getByRole('textbox', { name: /mobile number/i }).fill('0917 555 0101');
     await form.locator('input[name="resume"]').setInputFiles({ name: 'cv.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.4\n%%EOF\n') });
@@ -60,7 +62,7 @@ test('careers: HR reads Claude\'s score and reasons on an application', async ({
 
     await signIn(page, 'recruiter');
     await page.goto('/admin/applicants', { waitUntil: 'networkidle' });
-    await page.getByRole('button', { name: 'Review Liza Ramos' }).click();
+    await page.getByRole('button', { name: `Review ${name}` }).click();
     await expect(page.getByText(SUMMARY)).toBeVisible();
     await expect(page.getByText('91/100').first()).toBeVisible();
     await expect(page.getByText('No listing experience')).toBeVisible();
