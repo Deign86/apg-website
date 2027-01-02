@@ -138,6 +138,19 @@ test('Virtual Office: a reservation that could not be stored says so and keeps w
   await expect(page.getByPlaceholder('Juan Dela Cruz')).toHaveValue('QA Reservation');
 });
 
+test('Realty properties: a filter set straight after another keeps both', async ({ page }) => {
+  await page.goto('/subsidiaries/realty/properties', { waitUntil: 'networkidle' });
+  // Both in one go, before the page has drawn the first: what a quick tap does on a slow phone.
+  await page.evaluate(() => {
+    const press = (group, name) => [...document.querySelectorAll(`[role="group"][aria-label="${group}"] button`)].find((b) => b.textContent.trim().startsWith(name)).click();
+    press('Property type', 'Warehouse');
+    press('Lease or sale', 'For Lease');
+  });
+  await expect(page).toHaveURL(/\?type=warehouse&deal=lease$/);
+  await expect(page.getByRole('group', { name: 'Property type' }).getByRole('button', { name: /^Warehouse/ })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('group', { name: 'Lease or sale' }).getByRole('button', { name: 'For Lease', exact: true })).toHaveAttribute('aria-pressed', 'true');
+});
+
 test('Realty properties: filters, listing detail deep link, and a listing inquiry with its ref', async ({ page }) => {
   const problems = watchPage(page);
   await page.goto('/subsidiaries/realty/properties', { waitUntil: 'networkidle' });
