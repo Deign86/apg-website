@@ -25,7 +25,7 @@ if (empty($token)) {
     $raw = file_get_contents('php://input');
     if (!empty($raw)) {
         $json = json_decode($raw, true);
-        if (!empty($json['session_token'])) $token = trim($json['session_token']);
+        if (is_string($json['session_token'] ?? null) && $json['session_token'] !== '') $token = trim($json['session_token']);
         if (!empty($json['token'])) $token = trim($json['token']);
         if (isset($json['after_id'])) $afterId = (int)$json['after_id'];
     }

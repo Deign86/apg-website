@@ -41,9 +41,11 @@ database are never touched.
    - `:8001` with `APG_TEST_MODE=1`: `rateLimit()` lifts every cap so suites can submit many forms
      from 127.0.0.1. The flag is honoured only by PHP's built-in server (`PHP_SAPI === 'cli-server'`),
      never by Apache/LiteSpeed in production, and is off by default.
+   - `:8003` as `:8001`, with the AI on. `tests/support/claude.mjs` stands in for Google's sign-in and for Keystone's
+     server, which asks Claude for the site, and answers by what it is asked: `tests/api/ai.test.mjs`, `tests/e2e/ai.spec.mjs`.
    - `:8002` with production limits: `tests/api/rate-limits.test.mjs` proves the caps still work.
    - Mail goes through PHP's `mail()` to `tests/support/sendmail.mjs`, which writes `.eml` files to
-     `MAIL_SINK_DIR` or drops them when it is unset, so a test run can never send real email. Claude, Gemini and Turnstile are off.
+     `MAIL_SINK_DIR` or drops them when it is unset, so a test run can never send real email. Gemini and Turnstile are off, and Claude is on `:8003` alone.
 3. **Browser targets** (e2e only): a production build (`vite build --mode test`, so the live Turnstile
    site key in `.env.production` stays out) served by `vite preview` on `:5180`, plus a Vite dev server on
    `:5181` for the dev-only checks (`dev-server.spec.mjs`: unbundled modules and the `/api` proxy rules
@@ -52,7 +54,7 @@ database are never touched.
 Tests create their own uniquely named rows (`uid()`), delete them afterwards, and never depend on
 another test's data or on run order. Global edits made by the admin specs (Contact page title, Gold plan
 price, one listing's visibility, the announcement banner) are restored in `finally` blocks.
-Ports are configurable: `APG_TEST_PHP_PORT`, `APG_TEST_PHP_STRICT_PORT`, `APG_TEST_VITE_PORT`,
+Ports are configurable: `APG_TEST_PHP_PORT`, `APG_TEST_PHP_STRICT_PORT`, `APG_TEST_PHP_AI_PORT`, `APG_TEST_CLAUDE_PORT`, `APG_TEST_VITE_PORT`,
 `APG_TEST_VITE_DEV_PORT`, `APG_TEST_DB`.
 
 ## In CI

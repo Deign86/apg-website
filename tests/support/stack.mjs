@@ -3,6 +3,7 @@
 //      + seeded admin accounts; its migrate output is kept in test-results/migrate.log
 //   2. PHP built-in servers on that DB: PORTS.php with APG_TEST_MODE=1 (rate limits lifted) and
 //      PORTS.phpStrict with production limits; each gets its own temp dir (rate-limit buckets, sessions)
+//      a third, PORTS.phpAi, has the AI on, with a stand-in for Google and Keystone's server behind it (claude.mjs)
 //   3. for the browser suite, a production build served by `vite preview` (PORTS.vite) plus a Vite dev
 //      server (PORTS.viteDev), both proxying /api to PORTS.php
 // Mail never leaves the machine: PHP's mail() hands it to sendmail.mjs (kept in MAIL_SINK_DIR, or dropped).
@@ -14,6 +15,7 @@ import fs from 'node:fs';
 import net from 'node:net';
 import os from 'node:os';
 import path from 'node:path';
+import { aiEnv, startClaude } from './claude.mjs';
 import { ROOT, PORTS, TEST_DB, MAIL_SINK_DIR, env } from './env.mjs';
 
 const PHP = env('PHP_BINARY', 'php');
@@ -97,7 +99,7 @@ function useQaListings() {
   return () => fs.rmSync(FEED, { force: true });
 }
 
-function startPhp(port, testMode) {
+function startPhp(port, testMode, extraEnv = {}) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), `apg-php-${port}-`));
   const child = spawn(PHP, [
     '-d', 'variables_order=EGPCS',
@@ -107,7 +109,7 @@ function startPhp(port, testMode) {
     '-S', `127.0.0.1:${port}`, '-t', ROOT,
   ], {
     cwd: ROOT,
-    env: { ...process.env, ...phpEnv(), TMP: tmp, TEMP: tmp, APG_TEST_MODE: testMode ? '1' : '0' },
+    env: { ...process.env, ...phpEnv(), TMP: tmp, TEMP: tmp, APG_TEST_MODE: testMode ? '1' : '0', ...extraEnv },
     stdio: ['ignore', 'ignore', 'pipe'],
   });
   const log = fs.createWriteStream(path.join(RESULTS, `php-${port}.log`));
@@ -150,7 +152,7 @@ function kill(child) {
  * run) so test processes spawned afterwards can log in as the seeded role accounts.
  */
 export async function startStack({ vite = false } = {}) {
-  for (const port of [PORTS.php, PORTS.phpStrict, ...(vite ? [PORTS.vite, PORTS.viteDev] : [])]) {
+  for (const port of [PORTS.php, PORTS.phpStrict, PORTS.phpAi, PORTS.claude, ...(vite ? [PORTS.vite, PORTS.viteDev] : [])]) {
     if (await portOpen(port)) throw new Error(`Port ${port} is already in use; stop that process or set APG_TEST_*_PORT.`);
   }
   process.env.APG_TEST_ROLE_PASSWORD ||= `Qa-${crypto.randomBytes(12).toString('hex')}`;
@@ -159,14 +161,18 @@ export async function startStack({ vite = false } = {}) {
 
   const children = [];
   let removeFeed = () => {};
+  let claude;
   try {
     if (MAIL_SINK_DIR) fs.mkdirSync(MAIL_SINK_DIR, { recursive: true });
     removeFeed = useQaListings();
     const main = startPhp(PORTS.php, true);
     const strict = startPhp(PORTS.phpStrict, false);
-    children.push(main, strict);
+    const ai = startPhp(PORTS.phpAi, true, aiEnv());
+    children.push(main, strict, ai);
+    claude = await startClaude();
     await waitForPort(PORTS.php, 'PHP test server', main);
     await waitForPort(PORTS.phpStrict, 'PHP strict server', strict);
+    await waitForPort(PORTS.phpAi, 'PHP server with the AI on', ai);
     if (vite) {
       buildSite();
       const preview = startVite('preview');
@@ -177,12 +183,14 @@ export async function startStack({ vite = false } = {}) {
     }
   } catch (error) {
     children.forEach(kill);
+    claude?.close();
     removeFeed();
     throw error;
   }
 
   return async function stop() {
     children.forEach(kill);
+    claude.close();
     removeFeed();
     for (const child of children) {
       if (child.tmp) fs.rmSync(child.tmp, { recursive: true, force: true });

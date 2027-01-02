@@ -26,12 +26,15 @@ export const env = (key, fallback = '') => process.env[key] ?? fileEnv[key] ?? f
 export const PORTS = {
   php: Number(env('APG_TEST_PHP_PORT', '8001')),        // APG_TEST_MODE=1: rate limits lifted
   phpStrict: Number(env('APG_TEST_PHP_STRICT_PORT', '8002')), // production limits, same test DB
+  phpAi: Number(env('APG_TEST_PHP_AI_PORT', '8003')),   // as php, with the AI on, asking claude.mjs
+  claude: Number(env('APG_TEST_CLAUDE_PORT', '8004')),  // the stand-in for Google's sign-in and Keystone's server
   vite: Number(env('APG_TEST_VITE_PORT', '5180')),        // vite preview of the production build
   viteDev: Number(env('APG_TEST_VITE_DEV_PORT', '5181')), // vite dev server
 };
 
 export const TEST_DB = env('APG_TEST_DB', 'apg_test');
 export const API = `http://127.0.0.1:${PORTS.php}`;
+export const API_AI = `http://127.0.0.1:${PORTS.phpAi}`;
 export const API_STRICT = `http://127.0.0.1:${PORTS.phpStrict}`;
 // "localhost", not 127.0.0.1: Chrome stores the admin session's Secure cookie on http://localhost only.
 export const WEB = `http://localhost:${PORTS.vite}`;
