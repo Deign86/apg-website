@@ -1248,7 +1248,7 @@ export const VirtualOfficeSection: React.FC = () => {
                         {p.name.replace('PREMIER ', '')}
                       </div>
                       <div className="font-mono text-[11px] sm:text-xs font-extrabold mt-0.5 text-[#d4af37] truncate">
-                        {p.priceText.replace('/mo', '')}
+                        {p.priceText.replace(/\/mo$/, '')}
                       </div>
                     </button>
                   ))}
