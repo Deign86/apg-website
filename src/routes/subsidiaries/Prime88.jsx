@@ -1,4 +1,4 @@
-import { getTurnstileToken } from '@/lib/turnstile';
+import { getTurnstileToken, submitErrorMessage } from '@/lib/turnstile';
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { EnterpriseSeo } from '../../components/Seo';
@@ -982,8 +982,8 @@ function CareersView() {
       } else {
         setFormErrors({ submit: result.error || 'Submission failed. Please try again.' });
       }
-    } catch {
-      setFormErrors({ submit: 'Network error. Please try again.' });
+    } catch (err) {
+      setFormErrors({ submit: submitErrorMessage(err, 'Network error. Please try again.') });
     } finally {
       setSubmitting(false);
     }

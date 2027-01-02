@@ -1,4 +1,4 @@
-import { getTurnstileToken } from '@/lib/turnstile';
+import { getTurnstileToken, submitErrorMessage } from '@/lib/turnstile';
 import { useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
@@ -177,8 +177,8 @@ export default function Careers() {
       } else {
         setFormErrors({ submit: result.error || 'Submission failed. Please try again.' });
       }
-    } catch {
-      setFormErrors({ submit: 'Network error. Please try again.' });
+    } catch (err) {
+      setFormErrors({ submit: submitErrorMessage(err, 'Network error. Please try again.') });
     } finally {
       setSubmitting(false);
     }

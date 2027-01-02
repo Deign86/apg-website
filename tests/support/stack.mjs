@@ -96,13 +96,28 @@ function resetDatabase() {
   if (seed.status !== 0) throw new Error(`Test DB seed failed:\n${seed.stderr}`);
 }
 
-const FEED = path.join(ROOT, 'api/data/listings.generated.json');
+/**
+ * The chatbot's listings as api/cron/drive-sync.php writes them: two warehouses, and more offices than the 60 listings
+ * one answer is given, so a visitor who turns to offices leaves no room for the warehouses by their words alone.
+ */
+const chatListings = () => [
+  '# APR listings (made up, for tests)', '',
+  '## WAREHOUSE > FOR LEASE (2)',
+  '- [APR-B0B001] Marikina, 900 sqm — Rate: ₱200/sqm/month',
+  '- [APR-B0B002] Marikina, 1,400 sqm — Rate: ₱180/sqm/month', '',
+  '## OFFICE > FOR LEASE (70)',
+  ...Array.from({ length: 70 }, (_, i) => `- [APR-0FF${String(i).padStart(3, '0')}] Makati, ${100 + i} sqm — Rate: ₱900/sqm/month`), '',
+].join('\n');
 
-/** Puts the QA listings where api/lib/Listings.php reads the Drive feed, unless one is there; returns its removal. */
+/** Puts the QA listings where the site and the chatbot read the Drive feed, unless one is there; returns their removal. */
 function useQaListings() {
-  if (fs.existsSync(FEED)) return () => {};
-  fs.copyFileSync(path.join(ROOT, 'tests/support/qa-listings.json'), FEED);
-  return () => fs.rmSync(FEED, { force: true });
+  const files = {
+    'listings.generated.json': fs.readFileSync(path.join(ROOT, 'tests/support/qa-listings.json')),
+    'listings.generated.md': chatListings(),
+  };
+  const added = Object.keys(files).map((name) => path.join(ROOT, 'api/data', name)).filter((file) => !fs.existsSync(file));
+  for (const file of added) fs.writeFileSync(file, files[path.basename(file)]);
+  return () => added.forEach((file) => fs.rmSync(file, { force: true }));
 }
 
 function startPhp(port, testMode, extraEnv = {}) {

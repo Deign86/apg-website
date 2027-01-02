@@ -1,4 +1,4 @@
-import { getTurnstileToken } from '@/lib/turnstile';
+import { getTurnstileToken, submitErrorMessage } from '@/lib/turnstile';
 import { submitPublicForm } from '@/lib/publicForm';
 import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
@@ -334,8 +334,8 @@ export const CareersView: React.FC = () => {
       } else {
         setFormErrors({ submit: result.error || 'Failed to submit application. Please try again.' });
       }
-    } catch {
-      setFormErrors({ submit: 'Network error. Please check your connection and retry.' });
+    } catch (err) {
+      setFormErrors({ submit: submitErrorMessage(err, 'Network error. Please check your connection and retry.') });
     } finally {
       setSubmitting(false);
     }

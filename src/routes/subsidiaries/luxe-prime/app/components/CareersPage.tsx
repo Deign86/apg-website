@@ -5,7 +5,7 @@ import { useCareers } from '@/hooks/useCareers';
 import { useContent } from '@/hooks/useContent';
 import { emailError, nameError, phoneError, textError } from '@/lib/formValidation';
 import { resumeFileError } from '@/lib/resumeFile';
-import { getTurnstileToken } from '@/lib/turnstile';
+import { getTurnstileToken, submitErrorMessage } from '@/lib/turnstile';
 import ClosingPanel from './ClosingPanel';
 import { motion } from 'motion/react';
 import { Reveal, rise, SectionHeading } from './headings';
@@ -294,8 +294,8 @@ function ApplicationPage({ positions, initial, onBack }: ApplicationPageProps) {
       } else {
         setErrors({ submit: result.error ? String(result.error) : 'Submission failed. Please try again.' });
       }
-    } catch {
-      setErrors({ submit: 'Network error. Please try again.' });
+    } catch (err) {
+      setErrors({ submit: submitErrorMessage(err, 'Network error. Please try again.') });
     } finally {
       setSubmitting(false);
     }

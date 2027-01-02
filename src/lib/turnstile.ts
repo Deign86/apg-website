@@ -19,7 +19,13 @@ interface TurnstileApi {
 
 const SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY ?? '';
 const SCRIPT_URL = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
-const FAILED = 'Security check failed. Please refresh the page and try again.';
+const FAILED = 'The security check did not finish. Please submit again, and tick "Verify you are human" if it appears.';
+
+class SecurityCheckError extends Error {}
+
+/** What a form says when sending it threw: that the security check failed, or `fallback` for anything else. */
+export const submitErrorMessage = (err: unknown, fallback: string): string =>
+  err instanceof SecurityCheckError ? err.message : fallback;
 
 let scriptPromise: Promise<TurnstileApi> | null = null;
 
@@ -31,12 +37,12 @@ function loadTurnstile(): Promise<TurnstileApi> {
     script.onload = () => {
       const api = (window as Window & { turnstile?: TurnstileApi }).turnstile;
       if (api) resolve(api);
-      else reject(new Error(FAILED));
+      else reject(new SecurityCheckError(FAILED));
     };
     script.onerror = () => {
       scriptPromise = null;
       script.remove();
-      reject(new Error(FAILED));
+      reject(new SecurityCheckError(FAILED));
     };
     document.head.appendChild(script);
   });
@@ -64,8 +70,8 @@ export async function getTurnstileToken(): Promise<string> {
       sitekey: SITE_KEY,
       appearance: 'interaction-only',
       callback: (token) => finish(() => resolve(token)),
-      'error-callback': () => finish(() => reject(new Error(FAILED))),
-      'timeout-callback': () => finish(() => reject(new Error(FAILED))),
+      'error-callback': () => finish(() => reject(new SecurityCheckError(FAILED))),
+      'timeout-callback': () => finish(() => reject(new SecurityCheckError(FAILED))),
     });
   });
 }

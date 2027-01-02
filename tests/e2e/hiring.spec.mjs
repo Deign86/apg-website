@@ -1,6 +1,8 @@
 // Hiring pipeline in the browser: an opening that requires a 2x2 photo and asks for portfolio links
 // (Careers Manager flags), the apply form's inline validation and photo check, the admin's view of
-// the photo/links, and accepting the applicant for an interview. Also the inquiry forms' validation.
+// the photo/links, and accepting the applicant for an interview. Also the inquiry forms' validation, and what an
+// application says when Cloudflare's human check fails.
+import { WEB_DEV } from '../support/env.mjs';
 import { as, pngOf, uid } from '../support/http.mjs';
 import { expect, signIn, skipCookieBanner, test, waitForFormTimer, watchPage } from './helpers.mjs';
 
@@ -150,4 +152,71 @@ test('Realty careers: the photo field shows for photo openings, portfolio for po
   await openApply(linksTitle);
   await expect(page.getByLabel('Portfolio Links (optional)')).toBeVisible();
   await expect(page.getByLabel('2x2 Photo *')).toHaveCount(0);
+});
+
+// The test build has no Turnstile site key, so these run on the dev server, where the module that holds the key is a
+// file of its own. Cloudflare's script is replaced by one that fails the check until the page says window.qaHuman.
+test.describe('the human check', () => {
+  test.use({ baseURL: WEB_DEV });
+  const FAILED = /security check did not finish/i;
+
+  test.beforeEach(async ({ page }) => {
+    await page.route('**/src/lib/turnstile.ts*', async (route) => {
+      const response = await route.fetch();
+      await route.fulfill({ response, body: (await response.text()).replace(/const SITE_KEY = [^;]+;/, 'const SITE_KEY = "qa-site-key";') });
+    });
+    await page.route('https://challenges.cloudflare.com/**', (route) => route.fulfill({ contentType: 'text/javascript', body: `
+      window.turnstile = {
+        render: (host, options) => { setTimeout(() => (window.qaHuman ? options.callback('qa-token') : options['timeout-callback']())); return 'qa'; },
+        remove: () => {},
+      };` }));
+  });
+
+  const fillApplication = async (form, email) => {
+    await form.getByRole('textbox', { name: /full name/i }).fill('Maria Santos');
+    await form.getByRole('textbox', { name: /email/i }).fill(email);
+    await form.getByRole('textbox', { name: /(mobile|contact) number/i }).fill('0917 555 0101');
+    await form.locator('input[type="file"]').first().setInputFiles({ name: 'cv.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.4\n%%EOF\n') });
+  };
+
+  test('an application says the check failed, keeps what was typed, and goes through once it passes', async ({ page }) => {
+    let posted = 0;
+    page.on('request', (req) => { if (req.url().includes('/api/applicants.php')) posted += 1; });
+    await page.goto('/careers/apply?job=general', { waitUntil: 'networkidle' });
+    const opened = Date.now();
+    const form = page.getByRole('main');
+    const email = `${uid('check')}@apg.test`;
+    applicantEmails.push(email);
+    await fillApplication(form, email);
+    await waitForFormTimer(opened);
+    const submit = page.getByRole('button', { name: 'SUBMIT APPLICATION' });
+    await submit.click();
+    await expect(form.getByRole('alert')).toHaveText(FAILED);
+    await expect(form.getByRole('textbox', { name: /email/i })).toHaveValue(email);
+    expect(posted).toBe(0);
+
+    await page.evaluate(() => { window.qaHuman = true; });
+    await submit.click();
+    await expect(page.getByRole('heading', { name: 'Application Received!' })).toBeVisible({ timeout: 30000 });
+    const rows = (await sa.get(`/api/admin/applicants.php?search=${encodeURIComponent(email)}`)).data.data;
+    expect(rows).toHaveLength(1);
+  });
+
+  for (const site of ['realty', 'luxe-prime', 'swiftclear', '88prime', 'alta-venture', 'dynamic-tree']) {
+    test(`${site}: an application says the check failed, not the network`, async ({ page }) => {
+      // Another test's opening can ask for a photo; this one is about the check alone.
+      await page.route('**/api/careers.php*', async (route) => {
+        const response = await route.fetch();
+        const json = await response.json();
+        await route.fulfill({ response, json: { ...json, data: json.data.map((job) => ({ ...job, require_photo: 0 })) } });
+      });
+      await page.goto(`/subsidiaries/${site}/careers`, { waitUntil: 'networkidle' });
+      await page.getByRole('button', { name: /^apply (now|for)/i }).first().click();
+      const form = page.locator('form').filter({ has: page.getByRole('textbox', { name: /full name/i }) });
+      await fillApplication(form, 'maria@apg.test');
+      await form.getByRole('button', { name: /^submit/i }).click();
+      await expect(form.getByText(FAILED)).toBeVisible();
+      await expect(form.getByText(/network error/i)).toHaveCount(0);
+    });
+  }
 });

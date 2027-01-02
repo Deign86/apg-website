@@ -36,6 +36,23 @@ test('chat: Claude answers a visitor, the FAQ does when it is away, and a team m
   expect(problems).toEqual([]);
 });
 
+test('chat: a listing named earlier is still given to Claude when the visitor asks about it again', async ({ page }) => {
+  const problems = watchPage(page);
+  await withAi(page, '**/api/chat/**');
+  await page.goto('/', { waitUntil: 'networkidle' });
+  await page.getByRole('button', { name: 'Open Concierge Chat' }).click();
+  const input = page.getByRole('textbox', { name: 'Ask Alpha Premier Group...' });
+  await input.fill('LISTINGS: do you have a warehouse in Marikina?');
+  await page.getByRole('button', { name: 'Send message' }).click();
+  await expect(page.getByText(/\[APR-[0-9A-F]{6}\] QA listing/)).toHaveCount(2, { timeout: 15000 });
+
+  // None of these words is in the warehouses' lines, and 70 offices match them: more than one answer is given.
+  await input.fill('RECALL: how much is the second one, or an office in Makati instead?');
+  await page.getByRole('button', { name: 'Send message' }).click();
+  await expect(page.getByText('Of 2 named, given again: 2')).toBeVisible({ timeout: 15000 });
+  expect(problems).toEqual([]);
+});
+
 test('careers: HR reads Claude\'s score and reasons on an application', async ({ page }) => {
   const sa = await as('superadmin');
   const job = await sa.post('/api/admin/careers.php', { json: {
