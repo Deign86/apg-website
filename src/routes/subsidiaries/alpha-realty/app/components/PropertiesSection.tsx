@@ -144,12 +144,11 @@ export default function PropertiesSection({ listingRef, hubPath, onOpenListing, 
   const shownCount = shown.key === listKey ? shown.count : PAGE;
 
   const setParam = (key: string, value: string, replace = false) => {
-    setParams((prev) => {
-      const next = new URLSearchParams(prev);
-      if (value) next.set(key, value);
-      else next.delete(key);
-      return next;
-    }, { replace });
+    // From the address bar, not the router's last render, which can still be without a filter set a moment ago.
+    const next = new URLSearchParams(window.location.search);
+    if (value) next.set(key, value);
+    else next.delete(key);
+    setParams(next, { replace });
   };
 
   const types = useMemo(() => {
