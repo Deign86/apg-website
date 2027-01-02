@@ -164,13 +164,12 @@ test('Property Listings: hiding a listing removes it from the Realty site; unhid
   }
 });
 
-// Known bug, on main since the page was redesigned (a8e7290): /virtual-office shows prices written into the page, not
-// the ones saved here. The test is marked as expected to fail, so the run goes red when that is fixed: drop `.fail` then.
-test.fail('Services & Packages: a Virtual Office price edit shows on /virtual-office, then is restored', async ({ page }) => {
+test('Services & Packages: a Virtual Office price edit shows on /virtual-office, then is restored', async ({ page }) => {
   await signIn(page, 'editor');
   // The 2026 plans (fix:virtual-office-2026-plans): Alpha Premier was the Gold suite.
   const gold = (await sa.get('/api/admin/services.php?category=virtual-office')).data.data.find((s) => s.title === 'Alpha Premier');
-  const price = `₱7,${Math.floor(100 + Math.random() * 899)} / mo`;
+  const amount = `7,${Math.floor(100 + Math.random() * 899)}`;
+  const price = `₱${amount} / mo`;
   try {
     await page.goto('/admin/services', { waitUntil: 'networkidle' });
     await page.getByRole('button', { name: `Edit ${gold.title}` }).click();
@@ -182,7 +181,17 @@ test.fail('Services & Packages: a Virtual Office price edit shows on /virtual-of
     await expect(priceField).toBeHidden();
     await expect(page.getByRole('row').filter({ has: page.getByRole('cell', { name: gold.title, exact: true }) })).toContainText(price);
     await page.goto('/virtual-office', { waitUntil: 'networkidle' });
-    await expect(page.getByText(price).first()).toBeVisible();
+    await expect(page.getByText(amount, { exact: true })).toBeVisible(); // the plan's card
+    await page.getByRole('button', { name: 'Choose ALPHA PREMIER' }).click();
+    await expect(page.getByRole('button', { name: `ALPHA PREMIER PHP ${amount}` })).toBeVisible(); // the reservation form
+    await expect(page.getByText('4,999')).toHaveCount(0);
+
+    // A price in words shows as written, never as the old amount.
+    await sa.put('/api/admin/services.php', { json: { ...gold, price: 'Contact for Price' } });
+    await page.goto('/virtual-office', { waitUntil: 'networkidle' });
+    await expect(page.getByText('Contact for Price', { exact: true }).first()).toBeVisible();
+    await expect(page.getByText('4,999')).toHaveCount(0);
+    await expect(page.getByRole('link', { name: 'View Packages from PHP 2,899' })).toBeVisible();
   } finally {
     await sa.put('/api/admin/services.php', { json: gold });
   }

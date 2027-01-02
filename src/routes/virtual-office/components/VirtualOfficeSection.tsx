@@ -2,6 +2,8 @@ import React, { useRef, useState } from 'react';
 import { useFieldErrors } from '@/hooks/useFieldErrors';
 import { emailError, nameError, phoneError, textError } from '@/lib/formValidation';
 import { submitPublicForm } from '@/lib/publicForm';
+import { useServices } from '@/hooks/useServices';
+import { VO_FALLBACK_PACKAGES } from '@/data/virtualOffice';
 import { PageBackground } from './PageBackground';
 import logoImg from '../assets/logo.png';
 import ap2Img from '../assets/images/AP2.JPG';
@@ -46,12 +48,12 @@ export interface VirtualOfficePlan {
   badge?: string;
   image: string;
   imageAlt: string;
-  monthlyPrice: number;
   idealFor?: string;
   highlighted?: boolean;
   packageInclusions: string[];
 }
 
+// Prices are not kept here: they come from /admin/services (see pricedPlans).
 const PLANS: VirtualOfficePlan[] = [
   {
     id: 'premier-access',
@@ -60,7 +62,6 @@ const PLANS: VirtualOfficePlan[] = [
     badge: 'Starter',
     image: pa1Img,
     imageAlt: 'Premier Access - Shared Coworking Space at Unit 3104C',
-    monthlyPrice: 2899,
     idealFor: 'Ideal for startups, freelancers & remote businesses',
     packageInclusions: [
       'Use of Prestigious Business Address',
@@ -78,7 +79,6 @@ const PLANS: VirtualOfficePlan[] = [
     highlighted: true,
     image: pp1Img,
     imageAlt: 'Premier Prestige - Executive Board Room at Alpha Premier Unit 3104C',
-    monthlyPrice: 3499,
     idealFor: 'Ideal for growing SMEs & professional consultancies',
     packageInclusions: [
       'Use of Prestigious Business Address',
@@ -98,7 +98,6 @@ const PLANS: VirtualOfficePlan[] = [
     badge: 'Executive Suite',
     image: ap2Img,
     imageAlt: 'Alpha Premier - Private CEO Office for Contract Signing at Unit 3104C',
-    monthlyPrice: 4999,
     idealFor: 'Ideal for corporations, high-stakes signings & C-level executives',
     packageInclusions: [
       'Use of Prestigious Business Address',
@@ -112,6 +111,23 @@ const PLANS: VirtualOfficePlan[] = [
     ]
   }
 ];
+
+interface PricedPlan extends VirtualOfficePlan {
+  /** Pesos a month, or null when the admin's price is words ("Contact for Price") or not a plain monthly amount. */
+  monthlyPrice: number | null;
+  /** The price as a phrase: "PHP 2,899/mo", or the admin's own words. */
+  priceText: string;
+}
+
+/** The plans with the prices saved in the admin, matched by plan title. */
+function pricedPlans(rows: Array<{ title: string; price?: string | null }>): PricedPlan[] {
+  return PLANS.map((plan) => {
+    const price = rows.find((row) => row.title.trim().toUpperCase() === plan.name)?.price?.trim() || 'Contact for Price';
+    const amount = price.match(/^(?:₱|PHP)?\s*(\d[\d,]*(?:\.\d+)?)\s*(?:(?:\/|per)\s*(?:mo|month)\.?)?$/i)?.[1];
+    const monthlyPrice = amount ? Number(amount.replace(/,/g, '')) : null;
+    return { ...plan, monthlyPrice, priceText: monthlyPrice === null ? price : `PHP ${monthlyPrice.toLocaleString()}/mo` };
+  });
+}
 
 export interface AmenityItem {
   id: 'front-desk' | 'board-room' | 'lobby' | 'working-space' | 'private-office' | 'kitchen-pantry' | 'stockroom';
@@ -281,7 +297,11 @@ const AMENITY_DETAILS: AmenityItem[] = [
 ];
 
 export const VirtualOfficeSection: React.FC = () => {
-  const [selectedPlan, setSelectedPlan] = useState<VirtualOfficePlan>(PLANS[1]);
+  const { services } = useServices('virtual-office', VO_FALLBACK_PACKAGES);
+  const plans = pricedPlans(services);
+  const prices = plans.flatMap((plan) => plan.monthlyPrice ?? []);
+  const [selectedPlanId, setSelectedPlanId] = useState(PLANS[1].id);
+  const selectedPlan = plans.find((plan) => plan.id === selectedPlanId) ?? plans[1];
   const [hoveredPlanId, setHoveredPlanId] = useState<string | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [activeAmenityTab, setActiveAmenityTab] = useState<
@@ -293,8 +313,7 @@ export const VirtualOfficeSection: React.FC = () => {
   // Calculator states
   const [teamSize, setTeamSize] = useState<number>(5);
   const traditionalCost = (teamSize * 7500) + (teamSize * 2200) + 24000;
-  const currentPlanCost = selectedPlan.monthlyPrice;
-  const savingsMonthly = traditionalCost - currentPlanCost;
+  const savingsMonthly = selectedPlan.monthlyPrice === null ? null : traditionalCost - selectedPlan.monthlyPrice;
 
   // Form submission state
   const [formSubmitted, setFormSubmitted] = useState(false);
@@ -324,7 +343,7 @@ export const VirtualOfficeSection: React.FC = () => {
     fields.errors[key] && <p id={fields.errorId(key)} className="mt-1 text-xs font-semibold text-red-400">{fields.errors[key]}</p>;
 
   const handleOpenPlan = (plan: VirtualOfficePlan) => {
-    setSelectedPlan(plan);
+    setSelectedPlanId(plan.id);
     setSubmitError('');
     formStartedAt.current = Date.now();
     setIsModalOpen(true);
@@ -347,7 +366,7 @@ export const VirtualOfficeSection: React.FC = () => {
         service: selectedPlan.name,
         subject: `Virtual Office reservation: ${selectedPlan.name}`,
         message: [
-          `Reservation request for ${selectedPlan.name}, shown at PHP ${selectedPlan.monthlyPrice.toLocaleString()}/mo.`,
+          `Reservation request for ${selectedPlan.name}, shown at ${selectedPlan.priceText}.`,
           `Physical tour of Unit 3104C: ${formData.bookTour ? 'yes, please schedule one' : 'not requested'}.`,
         ].join('\n'),
       }, formStartedAt.current);
@@ -437,7 +456,7 @@ export const VirtualOfficeSection: React.FC = () => {
                   href="#pricing-plans"
                   className="w-full sm:w-auto text-center px-6 py-3.5 sm:py-3 rounded-xl bg-gradient-to-r from-[#d4af37] via-[#e8c558] to-[#c59b27] hover:brightness-110 text-black text-xs font-bold uppercase tracking-wider shadow-lg shadow-[#d4af37]/25 transition-all cursor-pointer whitespace-nowrap"
                 >
-                  View Packages from PHP 2,899
+                  View Packages{prices.length > 0 && ` from PHP ${Math.min(...prices).toLocaleString()}`}
                 </a>
                 <button
                   onClick={() => handleOpenPlan(selectedPlan)}
@@ -536,7 +555,7 @@ export const VirtualOfficeSection: React.FC = () => {
             className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 items-stretch pt-6 sm:pt-8"
             onMouseLeave={() => setHoveredPlanId(null)}
           >
-            {PLANS.map((plan) => {
+            {plans.map((plan) => {
               // Active spotlight: whichever card is hovered; defaults to Most Popular (Premier Prestige) when idle
               const isCardActive = hoveredPlanId !== null ? hoveredPlanId === plan.id : Boolean(plan.highlighted);
 
@@ -611,11 +630,17 @@ export const VirtualOfficeSection: React.FC = () => {
                       {/* Price - PHP Format */}
                       <div className="mb-5 sm:mb-6 pb-4 sm:pb-5 border-b border-white/10 transition-colors">
                         <div className="flex items-baseline gap-1.5">
-                          <span className="text-xs sm:text-sm font-bold text-[#d4af37] tracking-wider">PHP</span>
-                          <span className="font-mono text-3xl sm:text-5xl font-extrabold text-white tabular-nums tracking-tight">
-                            {plan.monthlyPrice.toLocaleString()}
-                          </span>
-                          <span className="text-xs text-zinc-400 font-medium">/ month</span>
+                          {plan.monthlyPrice === null ? (
+                            <span className="text-xl sm:text-2xl font-extrabold text-white">{plan.priceText}</span>
+                          ) : (
+                            <>
+                              <span className="text-xs sm:text-sm font-bold text-[#d4af37] tracking-wider">PHP</span>
+                              <span className="font-mono text-3xl sm:text-5xl font-extrabold text-white tabular-nums tracking-tight">
+                                {plan.monthlyPrice.toLocaleString()}
+                              </span>
+                              <span className="text-xs text-zinc-400 font-medium">/ month</span>
+                            </>
+                          )}
                         </div>
                       </div>
 
@@ -1033,7 +1058,7 @@ export const VirtualOfficeSection: React.FC = () => {
                       Annual Capital Retained
                     </div>
                     <div className="text-xl sm:text-2xl md:text-3xl font-black font-mono text-transparent bg-clip-text bg-gradient-to-r from-[#d4af37] via-[#f7e7a9] to-[#c59b27] tabular-nums break-words">
-                      PHP {(savingsMonthly * 12).toLocaleString()}
+                      {savingsMonthly === null ? 'Ask for a quote' : `PHP ${(savingsMonthly * 12).toLocaleString()}`}
                     </div>
                     <div className="text-[11px] text-zinc-300 flex items-center justify-center sm:justify-start gap-1">
                       <TrendingUp className="w-3.5 h-3.5 text-[#d4af37]" />
@@ -1057,7 +1082,7 @@ export const VirtualOfficeSection: React.FC = () => {
                       <span className="text-[#d4af37] font-bold">{selectedPlan.name}:</span>
                     </div>
                     <span className="font-mono text-[#d4af37] font-extrabold text-sm">
-                      PHP {currentPlanCost.toLocaleString()} / mo
+                      {selectedPlan.priceText}
                     </span>
                   </div>
                 </div>
@@ -1090,7 +1115,7 @@ export const VirtualOfficeSection: React.FC = () => {
                 onClick={() => handleOpenPlan(PLANS[1])}
                 className="w-full sm:w-auto text-center px-6 py-3.5 sm:py-3 rounded-xl bg-gradient-to-r from-[#d4af37] via-[#f7e7a9] to-[#c59b27] hover:brightness-110 text-black font-extrabold text-xs uppercase tracking-wider shadow-lg shadow-[#d4af37]/30 transition-all cursor-pointer whitespace-nowrap min-h-[44px] flex items-center justify-center"
               >
-                Activate PREMIER PRESTIGE &bull; PHP 3,499/mo
+                Activate PREMIER PRESTIGE &bull; {plans[1].priceText}
               </button>
               <button
                 onClick={() => handleOpenPlan(selectedPlan)}
@@ -1165,7 +1190,7 @@ export const VirtualOfficeSection: React.FC = () => {
                 </div>
                 <h3 className="text-xl font-bold text-white">Reservation Request Logged</h3>
                 <p className="text-xs text-zinc-300 max-w-md mx-auto leading-relaxed">
-                  Thank you, <strong className="text-white">{formData.fullName || 'Executive'}</strong>. Your inquiry for <strong className="text-[#d4af37]">{selectedPlan.name}</strong> (PHP {selectedPlan.monthlyPrice.toLocaleString()}/mo) has been received.
+                  Thank you, <strong className="text-white">{formData.fullName || 'Executive'}</strong>. Your inquiry for <strong className="text-[#d4af37]">{selectedPlan.name}</strong> ({selectedPlan.priceText}) has been received.
                 </p>
                 <div className="p-4 rounded-xl bg-black/60 backdrop-blur-md border border-white/15 text-left text-xs space-y-2">
                   {ticket && (
@@ -1209,10 +1234,10 @@ export const VirtualOfficeSection: React.FC = () => {
 
                 {/* Plan Picker Tabs */}
                 <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
-                  {PLANS.map((p) => (
+                  {plans.map((p) => (
                     <button
                       key={p.id}
-                      onClick={() => setSelectedPlan(p)}
+                      onClick={() => setSelectedPlanId(p.id)}
                       className={`p-2 sm:p-3 rounded-xl border text-left transition-all cursor-pointer ${
                         selectedPlan.id === p.id
                           ? 'border-[#d4af37] bg-[#d4af37]/20 text-white font-bold ring-1 ring-[#d4af37]/40 shadow-md backdrop-blur-md'
@@ -1223,7 +1248,7 @@ export const VirtualOfficeSection: React.FC = () => {
                         {p.name.replace('PREMIER ', '')}
                       </div>
                       <div className="font-mono text-[11px] sm:text-xs font-extrabold mt-0.5 text-[#d4af37] truncate">
-                        PHP {p.monthlyPrice.toLocaleString()}
+                        {p.priceText.replace(/\/mo$/, '')}
                       </div>
                     </button>
                   ))}
