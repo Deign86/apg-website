@@ -467,6 +467,10 @@ function askChatAssistant(string $siteSlug, array $titles, array $history, strin
         . "(e.g. \"- [APR-XXXXXX] Office space, Ortigas, 100 sqm, ₱850/sqm/month\"), then any closing sentence after a blank line. "
         . "Never run several items together in one sentence.\n"
         . "- Listings can change; when quoting a listing price or availability, say it is subject to confirmation by the team.\n"
+        . "- Never work out a peso amount yourself (a total, rate times size, VAT, a deposit). Write the sum in double braces, in numbers and "
+        . "+ - * / only with no brackets, and the website fills in the result: a ₱40,455 rent with 12% VAT on the rent and ₱5,843.50 dues is "
+        . "\"₱{{40455 * 1.12 + 5843.50}} per month\"; ₱600 to ₱650/sqm for 287 sqm is \"₱{{287 * 600}} to ₱{{287 * 650}}\". Never write a guess of the "
+        . "result beside it, say what the total covers, and name any charge whose amount is not in the knowledge base as not included.\n"
         . "- Listing questions: when the knowledge base lists matching listings, you MUST name 3 to 5 of them, each with its [APR-XXXXXX] ref, "
         . "area, size and rate, best match first; never answer with only a general statement or only a link when matches exist. Then point to "
         . "https://realty.alphapremiergroup.com/properties for photos and more (for a single listing, its own page "
@@ -558,7 +562,7 @@ function askChatAssistant(string $siteSlug, array $titles, array $history, strin
         );
         $result['reply'] = "Our sister company {$businessName} can help with this. " . $reply;
     }
-    $reply = guardAssistantReply(trim($result['reply']), $knowledge);
+    $reply = guardAssistantReply(trim(fillSums($result['reply'])), $knowledge);
     if ($reply === null || ($reply === '' && !$result['needs_human'])) {
         error_log('Chat assistant: reply rejected by the output guard: ' . mb_substr($result['reply'], 0, 300));
         return null;
@@ -569,6 +573,31 @@ function askChatAssistant(string $siteSlug, array $titles, array $history, strin
         'reason' => mb_substr(trim(is_string($result['reason'] ?? null) ? $result['reason'] : ''), 0, 200),
         'business' => $business,
     ];
+}
+
+/** Replaces each sum the assistant wrote as {{40455 * 1.12 + 5843.50}} with its result in pesos: models add up wrongly. */
+function fillSums(string $reply): string {
+    return preg_replace_callback('/₱?\s*\{\{([^{}]*)\}\}/u', static function (array $m): string {
+        $lead = preg_match('/^\s/u', $m[0]) ? ' ' : '';
+        $sum = preg_replace('/[\s,₱]+/u', '', str_replace('×', '*', $m[1]));
+        if (!preg_match('~^\d+(?:\.\d+)?(?:[-+*/]\d+(?:\.\d+)?)*$~', $sum)) {
+            return $lead . 'an amount our team will confirm';
+        }
+        $total = 0.0;
+        preg_match_all('~([-+]?)([\d.*/]+)~', $sum, $terms, PREG_SET_ORDER);
+        foreach ($terms as [, $sign, $term]) {
+            $value = 1.0;
+            preg_match_all('~([*/]?)([\d.]+)~', $term, $factors, PREG_SET_ORDER);
+            foreach ($factors as [, $operator, $number]) {
+                if ($operator === '/' && (float)$number === 0.0) {
+                    return $lead . 'an amount our team will confirm';
+                }
+                $value = $operator === '/' ? $value / (float)$number : $value * (float)$number;
+            }
+            $total += $sign === '-' ? -$value : $value;
+        }
+        return $lead . '₱' . preg_replace('/\.00$/', '', number_format($total, 2));
+    }, $reply) ?? $reply;
 }
 
 /**

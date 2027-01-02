@@ -20,7 +20,7 @@ ini_set('error_log', $root . '/api/data/chat-eval.log');
 
 // Load only the helper functions from message.php; its top level handles an HTTP request.
 $src = str_replace("\r\n", "\n", file_get_contents($root . '/api/chat/message.php'));
-foreach (['listingSearchWords', 'relevantListings', 'askChatAssistant', 'guardAssistantReply'] as $fn) {
+foreach (['listingSearchWords', 'relevantListings', 'askChatAssistant', 'fillSums', 'guardAssistantReply'] as $fn) {
     if (!preg_match('/^function ' . $fn . '\(.*?^}\n/ms', $src, $m)) {
         fwrite(STDERR, "chat-eval: $fn not found in message.php\n");
         exit(1);
@@ -80,6 +80,7 @@ $cases = [
     ['realty', ['I want to list my condo for rent with you'], []],
     ['realty', ['APR-125675 is it still available?'], []],
     ['realty', ['what is the cheapest warehouse you have anywhere?'], ['refs' => true]],
+    ['realty', ['office spaces for rent in Ortigas', 'how much is the second one in total per month?'], ['human' => false, 'refs' => true, 'absent' => ['/[{}]/']]],
 ];
 
 echo 'Model: ' . (getenv('CLAUDE_MODEL') ?: 'default in Claude.php') . ', then Gemini' . ' | ' . date('Y-m-d H:i') . "\n";
