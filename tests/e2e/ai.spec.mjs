@@ -53,6 +53,18 @@ test('chat: a listing named earlier is still given to Claude when the visitor as
   expect(problems).toEqual([]);
 });
 
+test('chat: the website works out a monthly total, not Claude', async ({ page }) => {
+  const problems = watchPage(page);
+  await withAi(page, '**/api/chat/**');
+  await page.goto('/', { waitUntil: 'networkidle' });
+  await page.getByRole('button', { name: 'Open Concierge Chat' }).click();
+  await page.getByRole('textbox', { name: 'Ask Alpha Premier Group...' }).fill('TOTAL: how much is it per month with VAT and dues?');
+  await page.getByRole('button', { name: 'Send message' }).click();
+  // The last one is no sum, so no number is made up for it.
+  await expect(page.getByText('In all ₱51,153.10 a month, or ₱172,200; parking is an amount our team will confirm.')).toBeVisible({ timeout: 15000 });
+  expect(problems).toEqual([]);
+});
+
 test('careers: HR reads Claude\'s score and reasons on an application', async ({ page }) => {
   const sa = await as('superadmin');
   const job = await sa.post('/api/admin/careers.php', { json: {
