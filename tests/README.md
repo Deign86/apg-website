@@ -22,7 +22,7 @@ Extra arguments pass through, e.g. `npm run test:api -- --test-name-pattern=inqu
 | MySQL reachable with the `DB_*` values in `.env` | the user must be allowed to `CREATE`/`DROP DATABASE apg_test` |
 | `.env.local` with `LOCAL_QA_ADMIN_EMAIL` / `LOCAL_QA_ADMIN_PASSWORD` | becomes the superadmin of the test database (never printed) |
 | Google Chrome installed | Playwright uses `channel: 'chrome'`; install deps with `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install` |
-| `api/data/listings.generated.json` (optional) | your own copy of the Drive feed. Without it the stack puts `tests/support/qa-listings.json` (made-up refs `APR-A0A000..09`) in its place for the run and removes it after |
+| `api/data/listings.generated.json` (optional) | your own copy of the Drive feed. Without it the stack puts `tests/support/qa-listings.json` (made-up refs `APR-A0A000..09`) in its place for the run and removes it after; the chatbot's `listings.generated.md` likewise, made in `stack.mjs` |
 | `MAIL_SINK_DIR` (optional) | folder for captured emails; mail assertions are skipped when unset |
 
 Nothing else needs to be running: the developer servers (`:5173`, `:8000`) and the `apg_website`

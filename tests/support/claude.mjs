@@ -2,6 +2,8 @@
 // stack starts it, so neither real one is reached and no test needs a key. It answers by what it is asked, the same each
 // time, so tests running side by side don't disturb each other:
 //   a chat message      "Claude read: <the message>"; one with PERSON in it asks for a team member
+//   one with LISTINGS   the first two listings it was given; one with RECALL, which of the listings it named before in
+//                       the chat it was given again: it can answer only for those
 //   a job application   a score of 91 and the summary below
 //   anything with AWAY  Keystone's refusal, as when the month's limit is used up
 import { generateKeyPairSync, randomUUID } from 'node:crypto';
@@ -27,7 +29,15 @@ function answerTo(body) {
   if (body.output_config.format.schema.properties.score) {
     return { score: 91, summary: SUMMARY, strengths: ['Social media content'], gaps: ['No listing experience'], recommendation: 'shortlist' };
   }
-  return { reply: `Claude read: ${asked}`, needs_human: asked.includes('PERSON'), reason: 'Asked for a person', business: 'corporate' };
+  const listings = (text) => [...new Set(text.match(/APR-[0-9A-F]{6}/g) ?? [])];
+  const given = listings(textOf(body.system));
+  let reply = `Claude read: ${asked}`;
+  if (asked.includes('LISTINGS')) reply = `Here are two:\n\n${given.slice(0, 2).map((ref) => `- [${ref}] QA listing`).join('\n')}`;
+  if (asked.includes('RECALL')) {
+    const named = listings(body.messages.filter((m) => m.role === 'assistant').map((m) => textOf(m.content)).join('\n'));
+    reply = `Of ${named.length} named, given again: ${named.filter((ref) => given.includes(ref)).length}`;
+  }
+  return { reply, needs_human: asked.includes('PERSON'), reason: 'Asked for a person', business: 'corporate' };
 }
 
 export async function startClaude() {
