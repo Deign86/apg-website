@@ -45,12 +45,18 @@ export function php(args, extraEnv) {
   return result;
 }
 
-/** A directory with the php.ini line that makes mail() run sendmail.mjs instead of the machine's own sendmail. */
+let mailIni;
+/**
+ * A directory with the php.ini line that makes mail() run sendmail.mjs instead of the machine's own sendmail. Written
+ * once: written again for the next server, it is empty for a moment, and a server starting then loses all its mail.
+ */
 function mailIniDir() {
+  if (mailIni) return mailIni;
   const dir = path.join(RESULTS, 'php-ini');
   const command = [process.execPath, path.join(ROOT, 'tests/support/sendmail.mjs')].map((p) => `\\"${p.replaceAll('\\', '/')}\\"`).join(' ');
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'mail.ini'), `sendmail_path = "${command}"\n`);
+  mailIni = dir;
   return dir;
 }
 
