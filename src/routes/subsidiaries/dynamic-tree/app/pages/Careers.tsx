@@ -1,4 +1,4 @@
-import { getTurnstileToken } from "@/lib/turnstile";
+import { getTurnstileToken, submitErrorMessage } from "@/lib/turnstile";
 import React, { useRef, useState } from "react";
 import SakuraBurst from "../components/SakuraBurst";
 import { MapPin, Clock, Briefcase, ArrowRight, Heart, Users, Zap, Target } from "lucide-react";
@@ -148,8 +148,8 @@ export default function Careers({ onNavigate }: { onNavigate?: (page: string) =>
       } else {
         setFormErrors({ submit: result.error || 'Submission failed. Please try again.' });
       }
-    } catch {
-      setFormErrors({ submit: 'Network error. Please try again.' });
+    } catch (err) {
+      setFormErrors({ submit: submitErrorMessage(err, 'Network error. Please try again.') });
     } finally {
       setSubmitting(false);
     }

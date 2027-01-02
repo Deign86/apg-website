@@ -368,9 +368,11 @@ function listingSearchWords(string $text): array {
  * The listings file trimmed to what this conversation is about: up to $limit listing lines ranked by
  * matches on the current message (double weight) and earlier visitor messages, grouped under their
  * Drive category, followed by every category's count and areas so "what do you have in X" still works.
+ * The listings $named (refs already mentioned in the chat) always come first: a follow-up like "how much is
+ * the second one?" shares no words with them, and without them the assistant takes a live listing back.
  * Listings an admin hid from the website (admin "Property Listings") are left out entirely.
  */
-function relevantListings(string $md, string $message, string $earlier, int $limit = 60): string {
+function relevantListings(string $md, string $message, string $earlier, array $named = [], int $limit = 60): string {
     require_once __DIR__ . '/../lib/Listings.php';
     $hidden = array_flip(hiddenListingRefs(getDbConnection()));
     $parts = preg_split('/^## /m', $md);
@@ -387,7 +389,8 @@ function relevantListings(string $md, string $message, string $earlier, int $lim
         $isSold = stripos($heading, 'SOLD') === 0;
         $areas = [];
         foreach ($lines as $j => $line) {
-            if (!str_starts_with($line, '- ') || (preg_match('/^- \[(APR-[0-9A-F]{6})\]/', $line, $ref) && isset($hidden[$ref[1]]))) {
+            $ref = preg_match('/^- \[(APR-[0-9A-F]{6})\]/', $line, $m) ? $m[1] : '';
+            if (!str_starts_with($line, '- ') || isset($hidden[$ref])) {
                 continue;
             }
             if (preg_match('/^- (?:\[[^\]]+\] )?([^,—]+)/u', $line, $m)) {
@@ -401,7 +404,11 @@ function relevantListings(string $md, string $message, string $earlier, int $lim
             foreach ($context as $w) {
                 $score += str_contains($hay, $w) ? 1 : 0;
             }
-            if ($score > 0 && (!$isSold || $wantsSold)) {
+            $isNamed = in_array($ref, $named, true);
+            if ($isNamed) {
+                $score += 1000;
+            }
+            if ($score > 0 && (!$isSold || $wantsSold || $isNamed)) {
                 $scored[] = [$score, $i, $j, $heading, $line];
             }
         }
@@ -437,7 +444,9 @@ function askChatAssistant(string $siteSlug, array $titles, array $history, strin
     $driveListings = @file_get_contents(__DIR__ . '/../data/listings.generated.md');
     if (is_string($driveListings) && trim($driveListings) !== '') {
         $earlier = array_column(array_filter(array_slice($history, -7, 6), static fn($h) => $h['sender'] === 'visitor'), 'body');
-        $knowledge .= "\n\n" . relevantListings($driveListings, $messageText, implode(' ', $earlier));
+        // The same messages the model is shown below, so every listing it can read about is one it is given.
+        preg_match_all('/APR-[0-9A-F]{6}/', strtoupper(implode(' ', array_column(array_slice($history, -11), 'body'))), $named);
+        $knowledge .= "\n\n" . relevantListings($driveListings, $messageText, implode(' ', $earlier), $named[0]);
     }
     // Live admin-managed data: open jobs, published services/plans with prices, contact settings
     // and the team's private assistant notes (api/chat/live-context.php).

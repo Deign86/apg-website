@@ -1,4 +1,4 @@
-import { getTurnstileToken } from '@/lib/turnstile';
+import { getTurnstileToken, submitErrorMessage } from '@/lib/turnstile';
 import { submitPublicForm } from '@/lib/publicForm';
 import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
@@ -370,8 +370,8 @@ export default function CareersSection({ onApplySuccess }: CareersSectionProps) 
       } else {
         setFormErrors({ submit: result.error ? String(result.error) : 'Submission failed. Please try again.' });
       }
-    } catch {
-      setFormErrors({ submit: 'Network error. Please retry.' });
+    } catch (err) {
+      setFormErrors({ submit: submitErrorMessage(err, 'Network error. Please retry.') });
     } finally {
       setSubmitting(false);
     }

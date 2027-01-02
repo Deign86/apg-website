@@ -1,4 +1,4 @@
-import { getTurnstileToken } from "@/lib/turnstile";
+import { getTurnstileToken, submitErrorMessage } from "@/lib/turnstile";
 import { useState, useRef, useEffect } from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";
 import { BrowserRouter, Routes, Route, Link, useNavigate, useParams } from "react-router-dom";
@@ -1266,8 +1266,8 @@ function CareersFormPage({ position: propPosition, onBack, setPage }: { position
       } else {
         setErrors({ submit: result.error || "Submission failed. Please try again." });
       }
-    } catch {
-      setErrors({ submit: "Network error. Please retry." });
+    } catch (err) {
+      setErrors({ submit: submitErrorMessage(err, "Network error. Please retry.") });
     } finally {
       setSubmitting(false);
     }
