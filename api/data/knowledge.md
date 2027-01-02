@@ -18,7 +18,7 @@ Rule for the assistant: listings, prices and availability change often. Always s
 - Licensed real estate broker (Alpha Premier Realty): Nasser A. Dugasan, PRC Real Estate Broker Reg. No. 0017620, valid until May 1, 2028.
 - Hiring / HR: HR@alphapremiergroup.com.
 - Brokerage commission is paid by the property owner; tenants pay no commission. Leases: 1 month's rent for each year of the lease, charged again for each renewal year. Sales: typically 3–5%.
-- Office hours: Monday to Friday 8:30 AM to 5:30 PM; Saturday 9:00 AM to 1:00 PM.
+- Office hours: Monday to Friday, 8:00 AM to 5:00 PM. Closed on Saturday and Sunday.
 - Website pages: Inquire form (/inquire) for formal consultation requests, Careers (/careers), Properties (/properties), Virtual Office (/virtual-office), Contact (/contact), Blogs (/blogs), Pay Online (/pay).
 - Payments: clients pay at alphapremiergroup.com/pay — choose GCash, Maya or bank transfer, scan the QR code shown there, then submit the proof of payment (screenshot or PDF) with the amount and reference number on the same page. The team verifies it and emails an acknowledgement within one business day. Never quote account numbers from memory; point to the page.
 - Social: Facebook facebook.com/alphapremierRealty, Instagram @the.alphapremiergroup (instagram.com/the.alphapremiergroup), TikTok @alphapremiergroup (tiktok.com/@alphapremiergroup). No LinkedIn page yet.

@@ -208,7 +208,7 @@ function matchFaqReply($slug, $text, bool $generic = true) {
     }
 
     if (preg_match('/office hours?|operating hours?|\bhours\b|\bopen\b|what time/', $q)) {
-        return "Our corporate headquarters and concierge desk operate Monday through Friday from 8:30 AM to 5:30 PM, and Saturday from 9:00 AM to 1:00 PM.";
+        return "Our corporate headquarters and concierge desk are open Monday to Friday, 8:00 AM to 5:00 PM, and closed on weekends.";
     }
 
     if (str_contains($q, 'location') || str_contains($q, 'where are you') || str_contains($q, 'directions') || str_contains($q, 'tektite') || preg_match('/\b(your|office|hq|headquarters?) address\b/', $q)) {

@@ -4,6 +4,7 @@
 //   a chat message      "Claude read: <the message>"; one with PERSON in it asks for a team member
 //   one with LISTINGS   the first two listings it was given; one with RECALL, which of the listings it named before in
 //                       the chat it was given again: it can answer only for those
+//   one with HOURS      the office hours it was given
 //   one with TOTAL      a monthly total as the site's rules ask for it: the sum in double braces, for the site to work out
 //   a job application   a score of 91 and the summary below
 //   anything with AWAY  Keystone's refusal, as when the month's limit is used up
@@ -34,6 +35,7 @@ function answerTo(body) {
   const given = listings(textOf(body.system));
   let reply = `Claude read: ${asked}`;
   if (asked.includes('LISTINGS')) reply = `Here are two:\n\n${given.slice(0, 2).map((ref) => `- [${ref}] QA listing`).join('\n')}`;
+  if (asked.includes('HOURS')) reply = `Given: ${textOf(body.system).match(/Office hours: (.+)/)?.[1]}`;
   if (asked.includes('TOTAL')) {
     reply = textOf(body.system).includes('₱{{') ? 'In all ₱{{40455 * 1.12 + 5843.50}} a month, or ₱{{287 * 600}}; parking is {{rate + dues}}.' : 'In all about ₱48,000 a month.';
   }

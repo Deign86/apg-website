@@ -65,6 +65,23 @@ test('chat: the website works out a monthly total, not Claude', async ({ page })
   expect(problems).toEqual([]);
 });
 
+test('chat: the office hours are the ones on the Virtual Office page, from Claude and from the FAQ', async ({ page }) => {
+  await page.goto('/virtual-office', { waitUntil: 'networkidle' });
+  await expect(page.getByText('Monday – Friday, 8:00 AM – 5:00 PM')).toHaveCount(1);
+
+  await withAi(page, '**/api/chat/**');
+  await page.goto('/', { waitUntil: 'networkidle' });
+  await page.getByRole('button', { name: 'Open Concierge Chat' }).click();
+  const input = page.getByRole('textbox', { name: 'Ask Alpha Premier Group...' });
+  await input.fill('HOURS: when are you open?');
+  await page.getByRole('button', { name: 'Send message' }).click();
+  await expect(page.getByText('Given: Monday to Friday, 8:00 AM to 5:00 PM. Closed on Saturday and Sunday.')).toBeVisible({ timeout: 15000 });
+
+  await input.fill('AWAY: what are your office hours?');
+  await page.getByRole('button', { name: 'Send message' }).click();
+  await expect(page.getByText(/open Monday to Friday, 8:00 AM to 5:00 PM, and closed on weekends/)).toBeVisible({ timeout: 15000 });
+});
+
 test('careers: HR reads Claude\'s score and reasons on an application', async ({ page }) => {
   const sa = await as('superadmin');
   const job = await sa.post('/api/admin/careers.php', { json: {
