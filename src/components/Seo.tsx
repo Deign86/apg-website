@@ -219,7 +219,7 @@ export const WEBSITE_JSONLD = {
 };
 
 // The priced Virtual Office plans as offers, so search engines and AI answers can quote the monthly rates.
-// Same plans and prices as the landing page's pricing cards (VirtualOfficeSection.tsx).
+// Written here, not read from the admin: the landing page's cards (VirtualOfficeSection.tsx) show the admin's prices.
 function virtualOfficeOffers() {
   return VO_FALLBACK_PACKAGES.flatMap((pkg) => {
     const price = planPrice(pkg);
