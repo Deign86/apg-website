@@ -35,7 +35,7 @@ if ($method === 'POST' && $action === 'rescreen') {
     if (!rateLimit('ats-rescreen-' . $_SESSION['admin_id'], 30, 600)) {
         sendJson(['success' => false, 'error' => 'Too many re-screen requests. Please wait a few minutes.'], 429);
     }
-    // Screening reads the resume and may call Gemini (up to 40 s): release the session lock so the
+    // Screening reads the resume and may ask the AI (up to 40 s, twice with the fallback): release the session lock so the
     // admin's other requests don't queue behind it. Nothing below writes $_SESSION.
     session_write_close();
     // Re-scoring never re-emails HR (applications are emailed once, on submission).

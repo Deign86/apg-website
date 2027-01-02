@@ -4,7 +4,7 @@
  *
  * Default scorer is deterministic keyword/rules matching of the resume + form
  * fields against the job opening (or the enterprise profile for general
- * applications). With ATS_USE_AI=1 and a Gemini key the AI scorer runs first
+ * applications). With ATS_USE_AI=1 the AI scorer runs first
  * and the keyword scorer is the fallback. Callers must have loaded config.php.
  *
  * Score breakdown (keyword method, 100 total):
@@ -15,7 +15,7 @@
  *    5  application completeness (readable resume, cover note)
  */
 require_once __DIR__ . '/Mailer.php';
-require_once __DIR__ . '/Gemini.php';
+require_once __DIR__ . '/Claude.php';
 require_once __DIR__ . '/EmailTemplate.php';
 require_once __DIR__ . '/ContentRegistry.php';
 require_once __DIR__ . '/JobSchema.php';
@@ -770,7 +770,7 @@ function atsRecommendation(int $score): string {
 }
 
 // ---------------------------------------------------------------------------
-// Optional AI scorer (Gemini)
+// Optional AI scorer (Claude, or Gemini as its fallback)
 // ---------------------------------------------------------------------------
 
 function atsAiScore(array $ctx, ?string $file, string $resumeText, array $applicant): ?array {
@@ -808,7 +808,7 @@ function atsAiScore(array $ctx, ?string $file, string $resumeText, array $applic
         'required' => ['score', 'summary', 'strengths', 'gaps', 'recommendation'],
     ];
 
-    $reply = geminiGenerate($system, $parts, $schema, [], 40);
+    $reply = aiGenerate($system, $parts, $schema, [], 40);
     if (!is_array($reply) || !isset($reply['score']) || !is_numeric($reply['score']) || !is_string($reply['summary'] ?? null)) {
         return null;
     }
@@ -858,7 +858,7 @@ function atsScreenApplicant(PDO $pdo, int $applicantId, bool $notify = true): ?a
 
     $keyword = atsKeywordScore($ctx, $resumeText, $applicant);
     $result = $keyword;
-    if (getenv('ATS_USE_AI') === '1' && geminiEnabled()) {
+    if (getenv('ATS_USE_AI') === '1' && aiEnabled()) {
         try {
             $ai = atsAiScore($ctx, $file, $resumeText, $applicant);
             if ($ai !== null) {
@@ -973,7 +973,7 @@ function atsNotifyHr(array $applicant, array $ctx, ?array $result, ?string $file
         $badge = $recommendation === 'shortlist'
             ? ["ATS {$score}/100 · Shortlist", 'good']
             : ($recommendation === 'maybe' ? ["ATS {$score}/100 · Maybe", 'warn'] : ["ATS {$score}/100", 'neutral']);
-        $rows[] = emailRow('Screened by', emailEsc(($result['method'] === 'ai' ? 'AI (Gemini)' : 'Keyword rules') . " · shortlist threshold {$threshold}"));
+        $rows[] = emailRow('Screened by', emailEsc(($result['method'] === 'ai' ? 'AI' : 'Keyword rules') . " · shortlist threshold {$threshold}"));
         if (!empty($result['keywords'])) {
             $rows[] = emailRow('Matched keywords', emailEsc(implode(', ', array_slice($result['keywords'], 0, 15))));
         }

@@ -4,7 +4,7 @@
  *   php api/cron/selftest.php [--mail]
  *
  * Reports whether required settings are present (never their values), checks the
- * database, makes one real Gemini call grounded in the chat knowledge base, and with
+ * database, asks Claude (through Keystone) and Gemini, its fallback, one real question each grounded in the chat knowledge base, and with
  * --mail sends one test email to MAIL_TO_EMAIL through the site mailer.
  */
 if (PHP_SAPI !== 'cli') {
@@ -16,14 +16,14 @@ if (PHP_SAPI !== 'cli') {
 
 require_once __DIR__ . '/../config.php';
 require_once __DIR__ . '/../db.php';
-require_once __DIR__ . '/../lib/Gemini.php';
+require_once __DIR__ . '/../lib/Claude.php';
 require_once __DIR__ . '/../lib/Mailer.php';
 
 $line = static fn(string $label, $ok, string $detail = '') =>
     print(str_pad($label, 22) . ($ok ? 'OK  ' : 'FAIL') . ($detail !== '' ? "  $detail" : '') . "\n");
 
 echo 'APG self-test ' . date('c') . "\n";
-foreach (['DB_PASS', 'SMTP_PASS', 'GEMINI_API_KEY', 'SETUP_TOKEN'] as $key) {
+foreach (['DB_PASS', 'SMTP_PASS', 'GOOGLE_SA_KEY_B64', 'GEMINI_API_KEY', 'SETUP_TOKEN'] as $key) {
     $line("env $key", (string)getenv($key) !== '', (string)getenv($key) !== '' ? 'set' : 'missing');
 }
 
@@ -41,9 +41,9 @@ if ($pdo) {
 $knowledge = @file_get_contents(__DIR__ . '/../data/knowledge.md');
 $line('knowledge base', is_string($knowledge) && $knowledge !== '', is_string($knowledge) ? strlen($knowledge) . ' bytes' : 'missing');
 
-if (geminiEnabled() && is_string($knowledge)) {
+$ask = static function (string $name, callable $generate) use ($knowledge, $line): bool {
     $schema = ['type' => 'OBJECT', 'properties' => ['reply' => ['type' => 'STRING'], 'needs_human' => ['type' => 'BOOLEAN']], 'required' => ['reply', 'needs_human']];
-    $answer = geminiGenerate(
+    $answer = $generate(
         "You are APG's website assistant. Answer only from the knowledge base, at most 60 words.\n<knowledge_base>\n$knowledge\n</knowledge_base>",
         [['text' => 'What virtual office packages do you offer and where is the office?']],
         $schema,
@@ -51,7 +51,21 @@ if (geminiEnabled() && is_string($knowledge)) {
         30
     );
     $ok = is_array($answer) && is_string($answer['reply'] ?? null) && $answer['reply'] !== '';
-    $line('gemini (grounded)', $ok, $ok ? 'reply: ' . mb_substr(preg_replace('/\s+/', ' ', $answer['reply']), 0, 160) : 'no reply');
+    $line("$name (grounded)", $ok, $ok ? 'reply: ' . mb_substr(preg_replace('/\s+/', ' ', $answer['reply']), 0, 160) : 'no reply (see error_log)');
+    return $ok;
+};
+
+if (claudeEnabled() && is_string($knowledge)) {
+    // Keystone answers this account only; its address is no secret.
+    $account = json_decode((string)base64_decode((string)getenv('GOOGLE_SA_KEY_B64')), true)['client_email'] ?? 'unreadable';
+    $line('service account', $account !== 'unreadable', $account);
+    $ask('claude', 'claudeGenerate');
+} else {
+    $line('claude (grounded)', false, claudeEnabled() ? 'knowledge base missing' : 'GOOGLE_SA_KEY_B64 not set');
+}
+
+if (geminiEnabled() && is_string($knowledge)) {
+    $ok = $ask('gemini', 'geminiGenerate');
     if (!$ok) {
         // Diagnose with Google's own error message (the key itself is never printed).
         $model = getenv('GEMINI_MODEL') ?: 'gemini-3.6-flash';

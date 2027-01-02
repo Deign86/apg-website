@@ -6,7 +6,7 @@ Server-side CLI jobs: `data-fixes.php`, run by `tools/hostinger-update.sh` on ev
 
 ## Design
 
-- `ats-digest.php` requires `../config.php`, `../db.php`, and `../lib/Ats.php` (which brings in `Mailer` and `Gemini`). It writes progress to stdout, errors to stderr, and exits non-zero on DB failure or when an HR email from the last 24h is still undelivered.
+- `ats-digest.php` requires `../config.php`, `../db.php`, and `../lib/Ats.php` (which brings in `Mailer` and `Claude`). It writes progress to stdout, errors to stderr, and exits non-zero on DB failure or when an HR email from the last 24h is still undelivered.
 - Backfilled applicants submitted more than 24h ago are scored with `$notify = false`, so a first run over historical rows does not flood HR.
 
 ## Flow

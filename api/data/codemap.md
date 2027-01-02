@@ -17,7 +17,7 @@ Server-side reference data. Currently one file: `knowledge.md`, the chatbot know
 
 ## Flow
 
-1. `api/chat/message.php` `askChatAssistant()` reads the whole file on each AI-eligible message and embeds it in the Gemini system prompt inside `<knowledge_base>` tags, marked as data rather than instructions.
+1. `api/chat/message.php` `askChatAssistant()` reads the whole file on each AI-eligible message and embeds it in the AI's system prompt inside `<knowledge_base>` tags, marked as data rather than instructions.
 2. `guardAssistantReply()` checks model output against the same text: any email or Philippine phone number not found in the file voids the AI reply, and the chat falls back to the FAQ path.
 3. If the file is missing or empty, the assistant is skipped and `matchFaqReply()` answers.
 

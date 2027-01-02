@@ -4,7 +4,7 @@
  * Drive listings live):  php tools/chat-eval.php [docroot] > out.txt
  *
  * Calls askChatAssistant() from api/chat/message.php directly with scripted conversations, so it
- * uses the production prompt, listings retrieval, Gemini model and output guard, but creates no
+ * uses the production prompt, listings retrieval, AI model and output guard, but creates no
  * chat sessions, sends no handoff emails and spends no visitor rate limits. Each case prints the
  * reply plus automatic checks; "FAIL" lines are what to look at.
  */
@@ -13,8 +13,8 @@ if (PHP_SAPI !== 'cli') {
 }
 $root = rtrim($argv[1] ?? dirname(__DIR__), '/');
 require_once $root . '/api/config.php';
-require_once $root . '/api/lib/Gemini.php';
-// Gemini and guard errors for this run, readable next to the results (api/data is not web-served).
+require_once $root . '/api/lib/Claude.php';
+// AI and guard errors for this run, readable next to the results (api/data is not web-served).
 ini_set('error_log', $root . '/api/data/chat-eval.log');
 @unlink($root . '/api/data/chat-eval.log');
 
@@ -82,7 +82,7 @@ $cases = [
     ['realty', ['what is the cheapest warehouse you have anywhere?'], ['refs' => true]],
 ];
 
-echo 'Model: ' . (getenv('GEMINI_MODEL') ?: 'default in Gemini.php') . ' | ' . date('Y-m-d H:i') . "\n";
+echo 'Model: ' . (getenv('CLAUDE_MODEL') ?: 'default in Claude.php') . ', then Gemini' . ' | ' . date('Y-m-d H:i') . "\n";
 $fails = 0;
 $calls = 0;
 foreach ($cases as $n => [$site, $turns, $expect]) {
@@ -100,7 +100,7 @@ foreach ($cases as $n => [$site, $turns, $expect]) {
     $reply = (string)($answer['reply'] ?? '');
     $checks = [];
     if ($answer === null) {
-        $checks[] = 'FAIL null answer (Gemini error or guard rejection; FAQ fallback would run)';
+        $checks[] = 'FAIL null answer (AI error or guard rejection; FAQ fallback would run)';
     } else {
         if (array_key_exists('human', $expect) && $answer['needs_human'] !== $expect['human']) {
             $checks[] = 'FAIL needs_human=' . var_export($answer['needs_human'], true);
